@@ -1,0 +1,31 @@
+{
+  "dataset": "eval_1000/data/test_random_1000_no_rag_overlap.csv",
+  "evaluation_size": 1000,
+  "fresh_cohort": true,
+  "corpus": "dataset/rag/rag_corpus_2000.csv",
+  "model_key": "claude_haiku55_anthropic",
+  "replication_model": {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "execution": "remote",
+    "provider": "openrouter",
+    "routing_provider": "anthropic",
+    "client": "openai_compatible",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "temperature": 0.0,
+    "max_output_tokens": 16384,
+    "timeout_seconds": 600,
+    "params": {}
+  },
+  "results_dir": "eval_1000/results/claude_haiku55_anthropic",
+  "embedding_model": "openai/text-embedding-3-small",
+  "embedding_dimensions": 1536,
+  "embedding_batch_size": 32,
+  "embedding_max_tokens": 8192,
+  "embedding_price_per_million": 0.02,
+  "context_window": 200000,
+  "top_k": 2,
+  "candidate_k": 20,
+  "rrf_k": 60,
+  "near_duplicate_threshold": 0.8,
+  "validation_timeout": 60
+}

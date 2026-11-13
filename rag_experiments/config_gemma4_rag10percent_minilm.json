@@ -1,0 +1,33 @@
+{
+  "dataset": "experiments/rag_retrieval/data/test_random_500_no_rag_overlap.csv",
+  "evaluation_size": 500,
+  "fresh_cohort": true,
+  "corpus": "dataset/rag/rag10percent_categories/corpus.csv",
+  "corpus_validation_attestation": {
+    "policy": "user_confirmed_prevalidated",
+    "corpus_sha256": "06f8be27e769dec90cac039c30929eb428596decda92d577d8f98d106303dbed"
+  },
+  "model_key": "gemma4_31b_deepinfra",
+  "replication_model": {
+    "model_id": "google/gemma-4-31b-it",
+    "execution": "remote",
+    "provider": "openrouter",
+    "routing_provider": "deepinfra",
+    "client": "openai_compatible",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "temperature": 0.0,
+    "max_output_tokens": 16384,
+    "timeout_seconds": 600,
+    "params": {}
+  },
+  "results_dir": "rag_experiments/results/rag10percent_categories_minilm/gemma4_31b_deepinfra",
+  "local_embeddings": true,
+  "embedding_cache_dir": "rag_experiments/cache/rag10percent_categories_minilm",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "context_window": 262144,
+  "top_k": 2,
+  "candidate_k": 20,
+  "rrf_k": 60,
+  "near_duplicate_threshold": 0.8,
+  "validation_timeout": 60
+}

@@ -1,0 +1,32 @@
+{
+  "dataset": "experiments/rag_retrieval/data/test_random_500_no_rag_overlap.csv",
+  "evaluation_size": 500,
+  "fresh_cohort": true,
+  "corpus": "dataset/rag/rag50percent/corpus.csv",
+  "model_key": "gemma4_31b_deepinfra",
+  "replication_model": {
+    "model_id": "google/gemma-4-31b-it",
+    "execution": "remote",
+    "provider": "openrouter",
+    "routing_provider": "deepinfra",
+    "client": "openai_compatible",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "temperature": 0.0,
+    "max_output_tokens": 16384,
+    "timeout_seconds": 600,
+    "params": {}
+  },
+  "results_dir": "rag_experiments/results/rag50percent/gemma4_31b_deepinfra",
+  "embedding_cache_dir": "rag_experiments/cache/rag50percent",
+  "embedding_model": "openai/text-embedding-3-small",
+  "embedding_dimensions": 1536,
+  "embedding_batch_size": 32,
+  "embedding_max_tokens": 8192,
+  "embedding_price_per_million": 0.02,
+  "context_window": 262144,
+  "top_k": 2,
+  "candidate_k": 20,
+  "rrf_k": 60,
+  "near_duplicate_threshold": 0.8,
+  "validation_timeout": 60
+}

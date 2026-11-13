@@ -1,0 +1,45 @@
+root ::= package
+
+package ::= "package " identifier " {" newline declaration-list optional-blank-line flow-list "}" optional-newline
+
+declaration-list ::= declaration declaration*
+
+declaration ::= action-declaration | decision-declaration | fork-declaration | join-declaration
+
+action-declaration ::= indent "action " identifier " {" newline double-indent "desc = " quoted-description ";" newline indent "}" newline
+
+decision-declaration ::= indent "decision " identifier ";" newline
+
+fork-declaration ::= indent "fork " identifier ";" newline
+
+join-declaration ::= indent "join " identifier ";" newline
+
+flow-list ::= flow flow*
+
+flow ::= sequential-flow | decision-start | if-flow | else-flow
+
+sequential-flow ::= indent "first " endpoint " then " endpoint ";" newline
+
+decision-start ::= indent "first " identifier ";" newline
+
+if-flow ::= indent "if " identifier ".success then " endpoint ";" newline
+
+else-flow ::= indent "else " endpoint ";" newline
+
+endpoint ::= "start" | "done" | identifier
+
+identifier ::= [a-z] [a-z0-9_]{0,63}
+
+quoted-description ::= "\"" description-character+ "\""
+
+description-character ::= [^"\\\n\r]
+
+indent ::= "    "
+
+double-indent ::= "        "
+
+newline ::= "\n"
+
+optional-newline ::= newline?
+
+optional-blank-line ::= newline?

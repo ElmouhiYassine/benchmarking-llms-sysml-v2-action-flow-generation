@@ -1,0 +1,14 @@
+# Generation, dataset utilities, retrieval, and evaluation.
+# Separate training stacks have their own requirements files.
+requests
+numpy
+pandas
+scipy
+scikit-learn
+sentence-transformers
+jupyter-client
+python-dotenv
+jsonschema
+tqdm
+openai
+-r rag_experiments/requirements.txt

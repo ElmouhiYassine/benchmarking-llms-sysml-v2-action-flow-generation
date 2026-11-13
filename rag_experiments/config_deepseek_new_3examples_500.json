@@ -1,0 +1,31 @@
+{
+  "dataset": "dataset/rag/rag_new_split/test_500.csv",
+  "evaluation_size": 500,
+  "fresh_cohort": true,
+  "corpus": "dataset/rag/rag_new_split/corpus.csv",
+  "retrieval_policy": "rag_stratified",
+  "stratum_counts": {"sequential": 2, "complex": 1},
+  "model_key": "deepseek_relace",
+  "replication_model": {
+    "model_id": "deepseek/deepseek-v4.1-flash",
+    "execution": "remote",
+    "provider": "openrouter",
+    "routing_provider": "relace",
+    "client": "openai_compatible",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "temperature": 0.0,
+    "max_output_tokens": 16384,
+    "timeout_seconds": 600,
+    "params": {}
+  },
+  "results_dir": "rag_experiments/results/deepseek_new_3examples_500",
+  "local_embeddings": true,
+  "embedding_cache_dir": "rag_experiments/cache/gemma4_new_split_500",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "context_window": 1048576,
+  "top_k": 3,
+  "candidate_k": 20,
+  "rrf_k": 60,
+  "near_duplicate_threshold": 0.8,
+  "validation_timeout": 60
+}

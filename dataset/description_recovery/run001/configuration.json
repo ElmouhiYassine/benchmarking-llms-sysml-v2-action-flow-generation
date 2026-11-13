@@ -1,0 +1,8 @@
+{
+  "source_sha256": "082f3fbd7cbd0f97aca60fe3978412434b83014bb4b4ceb21dfbc99107647efe",
+  "prompt_sha256": "dd438e536fa5ef0dfaa9e31732322fae40d1ec0399d29824cf09bdf884be3fed",
+  "model": "nvidia/nemotron-3.5-super-vl",
+  "provider": "together",
+  "max_tokens": 16384,
+  "validation": "stop-only; plain text; >= max(8, 3 * parsed actions) words; sentence ending; CSV round-trip"
+}

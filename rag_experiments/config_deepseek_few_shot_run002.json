@@ -1,0 +1,33 @@
+{
+  "dataset": "experiments/rag_retrieval/data/test_random_500_no_rag_overlap.csv",
+  "corpus": "dataset/rag/rag_corpus_2000.csv",
+  "model_key": "deepseek_relace",
+  "native_replication": true,
+  "replication_model": {
+    "model_id": "deepseek/deepseek-v4.1-flash",
+    "execution": "remote",
+    "provider": "openrouter",
+    "routing_provider": "relace",
+    "client": "openai_compatible",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "temperature": 0.0,
+    "max_output_tokens": 32768,
+    "timeout_seconds": 300,
+    "params": {
+      "extra_body": {
+        "reasoning": {
+          "effort": "none"
+        }
+      }
+    }
+  },
+  "prompt_anchor": "experiments/rag_retrieval/results/deepseek_k2_parallel_v2",
+  "baselines": {
+    "C": "experiments/rag_retrieval/results/deepseek_k2_parallel_v2"
+  },
+  "results_dir": "rag_experiments/results/deepseek_relace_few_shot_run002",
+  "top_k": 2,
+  "candidate_k": 20,
+  "near_duplicate_threshold": 0.8,
+  "validation_timeout": 60
+}

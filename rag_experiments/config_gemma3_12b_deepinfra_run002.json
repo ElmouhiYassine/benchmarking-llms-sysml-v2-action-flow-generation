@@ -1,0 +1,39 @@
+{
+  "dataset": "experiments/rag_retrieval/data/test_random_500_no_rag_overlap.csv",
+  "corpus": "dataset/rag/rag_corpus_2000.csv",
+  "model_key": "gemma3_12b_deepinfra",
+  "replication_model": {
+    "model_id": "google/gemma-3-12b-it",
+    "execution": "remote",
+    "provider": "openrouter",
+    "routing_provider": "deepinfra",
+    "client": "openai_compatible",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "temperature": 0.0,
+    "max_output_tokens": 16384,
+    "timeout_seconds": 300,
+    "params": {}
+  },
+  "results_dir": "rag_experiments/results/gemma3_12b_deepinfra_run002",
+  "native_replication": true,
+  "prompt_anchor": "experiments/rag_retrieval/results/deepseek_k2_parallel_v2",
+  "embedding_model": "openai/text-embedding-3-small",
+  "embedding_dimensions": 1536,
+  "embedding_batch_size": 32,
+  "embedding_max_tokens": 8192,
+  "embedding_price_per_million": 0.02,
+  "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "candidate_k": 20,
+  "rrf_k": 60,
+  "top_k": 2,
+  "near_duplicate_threshold": 0.8,
+  "seed": 42,
+  "bootstrap_samples": 10000,
+  "validation_timeout": 60,
+  "baselines": {
+    "A": "rag_experiments/results/gemma3_12b_deepinfra_run002/zero_shot_500",
+    "B": "rag_experiments/results/gemma3_12b_deepinfra_run002/few_shot_500",
+    "C": "rag_experiments/results/gemma3_12b_deepinfra_run002/minilm_500"
+  }
+}
