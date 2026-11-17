@@ -1,0 +1,1277 @@
+{
+  "0": {
+    "label": "Golden compared with itself",
+    "activity_similarity": 1.0,
+    "property_similarity": 1.0,
+    "flow_similarity": 1.0,
+    "category_similarities": {
+      "init": 1.0,
+      "fin": 1.0,
+      "des": 1.0,
+      "frk": 1.0,
+      "join": 1.0,
+      "aa": 1.0
+    },
+    "category_weights": {
+      "init": 0.1,
+      "fin": 0.2,
+      "des": 0.2,
+      "frk": 0.2,
+      "join": 0.2,
+      "aa": 0.1
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        1
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  "11": {
+    "label": "Same structure, different semantics",
+    "activity_similarity": 0.3097,
+    "property_similarity": 0.1714,
+    "flow_similarity": 0.4479,
+    "category_similarities": {
+      "init": 0.0344,
+      "fin": 0.1461,
+      "des": 0.7029,
+      "frk": 0.7757,
+      "join": 0.5644,
+      "aa": 0.0667
+    },
+    "category_weights": {
+      "init": 0.1,
+      "fin": 0.2,
+      "des": 0.2,
+      "frk": 0.2,
+      "join": 0.2,
+      "aa": 0.1
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        1
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "serve dinner",
+          "similarity": 0.1484
+        },
+        {
+          "from": "validate request",
+          "best": "inspect produce",
+          "similarity": 0.099
+        },
+        {
+          "from": "reject request",
+          "best": "discard produce",
+          "similarity": 0.1374
+        },
+        {
+          "from": "process payment",
+          "best": "serve dinner",
+          "similarity": 0.1994
+        },
+        {
+          "from": "arrange shipment",
+          "best": "gather ingredients",
+          "similarity": 0.2518
+        },
+        {
+          "from": "notify customer",
+          "best": "serve dinner",
+          "similarity": 0.1548
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "gather ingredients",
+          "best": "arrange shipment",
+          "similarity": 0.2518
+        },
+        {
+          "from": "inspect produce",
+          "best": "process payment",
+          "similarity": 0.1415
+        },
+        {
+          "from": "discard produce",
+          "best": "arrange shipment",
+          "similarity": 0.2516
+        },
+        {
+          "from": "boil water",
+          "best": "process payment",
+          "similarity": 0.1198
+        },
+        {
+          "from": "chop vegetables",
+          "best": "arrange shipment",
+          "similarity": 0.086
+        },
+        {
+          "from": "serve dinner",
+          "best": "arrange shipment",
+          "similarity": 0.2158
+        }
+      ]
+    }
+  },
+  "12": {
+    "label": "Inverted decision branches",
+    "activity_similarity": 0.9748,
+    "property_similarity": 1.0,
+    "flow_similarity": 0.9497,
+    "category_similarities": {
+      "init": 1.0,
+      "fin": 1.0,
+      "des": 0.8742,
+      "frk": 0.8742,
+      "join": 1.0,
+      "aa": 1.0
+    },
+    "category_weights": {
+      "init": 0.1,
+      "fin": 0.2,
+      "des": 0.2,
+      "frk": 0.2,
+      "join": 0.2,
+      "aa": 0.1
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        1
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  "13": {
+    "label": "Opposite action semantics (cancelPayment)",
+    "activity_similarity": 0.956,
+    "property_similarity": 0.9324,
+    "flow_similarity": 0.9797,
+    "category_similarities": {
+      "init": 1.0,
+      "fin": 1.0,
+      "des": 1.0,
+      "frk": 0.9493,
+      "join": 0.9493,
+      "aa": 1.0
+    },
+    "category_weights": {
+      "init": 0.1,
+      "fin": 0.2,
+      "des": 0.2,
+      "frk": 0.2,
+      "join": 0.2,
+      "aa": 0.1
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        1
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "cancel payment",
+          "similarity": 0.5941
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "cancel payment",
+          "best": "process payment",
+          "similarity": 0.5941
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  "14": {
+    "label": "Extra intermediate action",
+    "activity_similarity": 0.9017,
+    "property_similarity": 0.8712,
+    "flow_similarity": 0.9322,
+    "category_similarities": {
+      "init": 1.0,
+      "fin": 1.0,
+      "des": 1.0,
+      "frk": 1.0,
+      "join": 1.0,
+      "aa": 0.5256
+    },
+    "category_weights": {
+      "init": 0.0952,
+      "fin": 0.1905,
+      "des": 0.1905,
+      "frk": 0.1905,
+      "join": 0.1905,
+      "aa": 0.1429
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        2
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "save documents",
+          "best": "arrange shipment",
+          "similarity": 0.0984
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  "15": {
+    "label": "Incorrect execution dependencies",
+    "activity_similarity": 0.9442,
+    "property_similarity": 1.0,
+    "flow_similarity": 0.8884,
+    "category_similarities": {
+      "init": 0.5535,
+      "fin": 1.0,
+      "des": 0.8884,
+      "frk": 1.0,
+      "join": 1.0,
+      "aa": 0.5535
+    },
+    "category_weights": {
+      "init": 0.1,
+      "fin": 0.2,
+      "des": 0.2,
+      "frk": 0.2,
+      "join": 0.2,
+      "aa": 0.1
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        1
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  "16": {
+    "label": "Notification inside parallel branch",
+    "activity_similarity": 0.8973,
+    "property_similarity": 1.0,
+    "flow_similarity": 0.7947,
+    "category_similarities": {
+      "init": 1.0,
+      "fin": 0.54,
+      "des": 1.0,
+      "frk": 1.0,
+      "join": 0.6511,
+      "aa": 0.6412
+    },
+    "category_weights": {
+      "init": 0.0952,
+      "fin": 0.1905,
+      "des": 0.1905,
+      "frk": 0.1905,
+      "join": 0.1905,
+      "aa": 0.1429
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        2
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  "17": {
+    "label": "Incorrect synchronization",
+    "activity_similarity": 0.9581,
+    "property_similarity": 1.0,
+    "flow_similarity": 0.9162,
+    "category_similarities": {
+      "init": 1.0,
+      "fin": 0.7267,
+      "des": 1.0,
+      "frk": 1.0,
+      "join": 0.8969,
+      "aa": 1.0
+    },
+    "category_weights": {
+      "init": 0.1,
+      "fin": 0.25,
+      "des": 0.2,
+      "frk": 0.2,
+      "join": 0.15,
+      "aa": 0.1
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        3
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        1
+      ],
+      "aa": [
+        1,
+        1
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  "18": {
+    "label": "Duplicated payment activity",
+    "activity_similarity": 0.9436,
+    "property_similarity": 0.9503,
+    "flow_similarity": 0.9368,
+    "category_similarities": {
+      "init": 1.0,
+      "fin": 1.0,
+      "des": 1.0,
+      "frk": 1.0,
+      "join": 0.9565,
+      "aa": 0.6156
+    },
+    "category_weights": {
+      "init": 0.0952,
+      "fin": 0.1905,
+      "des": 0.1905,
+      "frk": 0.1905,
+      "join": 0.1905,
+      "aa": 0.1429
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        2
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "reprocess payment",
+          "best": "process payment",
+          "similarity": 0.6523
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  "19": {
+    "label": "Related but incorrect action (verifyPayment)",
+    "activity_similarity": 0.9686,
+    "property_similarity": 0.9517,
+    "flow_similarity": 0.9855,
+    "category_similarities": {
+      "init": 1.0,
+      "fin": 1.0,
+      "des": 1.0,
+      "frk": 0.9638,
+      "join": 0.9638,
+      "aa": 1.0
+    },
+    "category_weights": {
+      "init": 0.1,
+      "fin": 0.2,
+      "des": 0.2,
+      "frk": 0.2,
+      "join": 0.2,
+      "aa": 0.1
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        2
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        1
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "verify payment",
+          "similarity": 0.7104
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "verify payment",
+          "best": "process payment",
+          "similarity": 0.7104
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  },
+  "20": {
+    "label": "Redundant decision",
+    "activity_similarity": 0.9498,
+    "property_similarity": 1.0,
+    "flow_similarity": 0.8995,
+    "category_similarities": {
+      "init": 1.0,
+      "fin": 1.0,
+      "des": 0.7983,
+      "frk": 1.0,
+      "join": 0.75,
+      "aa": 1.0
+    },
+    "category_weights": {
+      "init": 0.0909,
+      "fin": 0.1818,
+      "des": 0.2727,
+      "frk": 0.1818,
+      "join": 0.1818,
+      "aa": 0.0909
+    },
+    "category_counts": {
+      "init": [
+        1,
+        1
+      ],
+      "fin": [
+        2,
+        2
+      ],
+      "des": [
+        2,
+        4
+      ],
+      "frk": [
+        2,
+        2
+      ],
+      "join": [
+        2,
+        2
+      ],
+      "aa": [
+        1,
+        1
+      ]
+    },
+    "ignored_categories": [],
+    "action_best_matches": {
+      "reference_to_generated": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ],
+      "generated_to_reference": [
+        {
+          "from": "receive request",
+          "best": "receive request",
+          "similarity": 1.0
+        },
+        {
+          "from": "validate request",
+          "best": "validate request",
+          "similarity": 1.0
+        },
+        {
+          "from": "reject request",
+          "best": "reject request",
+          "similarity": 1.0
+        },
+        {
+          "from": "process payment",
+          "best": "process payment",
+          "similarity": 1.0
+        },
+        {
+          "from": "arrange shipment",
+          "best": "arrange shipment",
+          "similarity": 1.0
+        },
+        {
+          "from": "notify customer",
+          "best": "notify customer",
+          "similarity": 1.0
+        }
+      ]
+    }
+  }
+}

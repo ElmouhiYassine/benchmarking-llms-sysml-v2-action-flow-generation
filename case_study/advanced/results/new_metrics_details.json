@@ -1,0 +1,2417 @@
+{
+  "0": {
+    "label": "Golden compared with itself",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "processPayment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 1.0
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "end": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "action_to_action": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "generated": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      },
+      "action_to_object": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "generated": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "generated": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 4
+      },
+      "object_to_object": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 1.0
+  },
+  "11": {
+    "label": "Same structure, different semantics",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "chopVegetables",
+        "similarity": 0.025956541299819946
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "boilWater",
+        "similarity": 0.08305187523365021
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "discardProduce",
+        "similarity": 0.1374099850654602
+      },
+      {
+        "gold": "processPayment",
+        "generated": "inspectProduce",
+        "similarity": 0.14146260917186737
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "gatherIngredients",
+        "similarity": 0.251750648021698
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "serveDinner",
+        "similarity": 0.15482597053050995
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 0.28435249626636505,
+        "recall": 0.28435249626636505,
+        "f1": 0.28435249626636505,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "qualityDecision",
+            "similarity": 0.28435249626636505
+          }
+        ]
+      },
+      "fork": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "cookingFork",
+            "similarity": 0.5
+          }
+        ]
+      },
+      "join": {
+        "precision": 0.07741298526525497,
+        "recall": 0.07741298526525497,
+        "f1": 0.07741298526525497,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "cookingJoin",
+            "similarity": 0.07741298526525497
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "end": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fork": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "join": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "action_to_action": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "gold_edges": 1,
+        "generated_edges": 1
+      },
+      "action_to_object": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 0.0818,
+        "recall": 0.0818,
+        "f1": 0.0818,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "qualityDecision",
+              "discardProduce"
+            ],
+            "similarity": 0.21088124066591263
+          },
+          {
+            "gold": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "generated": [
+              "cookingJoin",
+              "serveDinner"
+            ],
+            "similarity": 0.11611947789788246
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 4
+      },
+      "object_to_object": {
+        "precision": 0.3922,
+        "recall": 0.3922,
+        "f1": 0.3922,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "qualityDecision",
+              "cookingFork"
+            ],
+            "similarity": 0.3921762481331825
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 0.386
+  },
+  "12": {
+    "label": "Inverted decision branches",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "processPayment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 1.0
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "end": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "decision": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "action_to_action": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "generated": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      },
+      "action_to_object": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "generated": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "matches": [
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "generated": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 4
+      },
+      "object_to_object": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 0.75
+  },
+  "13": {
+    "label": "Opposite action semantics (cancelPayment)",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "cancelPayment",
+        "similarity": 0.5941401124000549
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "fork": {
+        "precision": 0.8985350281000137,
+        "recall": 0.8985350281000137,
+        "f1": 0.8985350281000137,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 0.8985350281000137
+          }
+        ]
+      },
+      "join": {
+        "precision": 0.8985350281000137,
+        "recall": 0.8985350281000137,
+        "f1": 0.8985350281000137,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 0.8985350281000137
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "end": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "action_to_action": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "generated": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      },
+      "action_to_object": {
+        "precision": 0.8985,
+        "recall": 0.8985,
+        "f1": 0.8985,
+        "matches": [
+          {
+            "gold": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "generated": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "cancelPayment",
+              "parallelJoin"
+            ],
+            "similarity": 0.7463375702500343
+          },
+          {
+            "gold": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "similarity": 0.9492675140500069
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 0.9112,
+        "recall": 0.9112,
+        "f1": 0.9112,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "cancelPayment"
+            ],
+            "similarity": 0.7463375702500343
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 0.9492675140500069
+          },
+          {
+            "gold": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "generated": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "similarity": 0.9492675140500069
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 4
+      },
+      "object_to_object": {
+        "precision": 0.9493,
+        "recall": 0.9493,
+        "f1": 0.9493,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "similarity": 0.9492675140500069
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 0.9732
+  },
+  "14": {
+    "label": "Extra intermediate action",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "processPayment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 1.0
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "end": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "action_to_action": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "gold_edges": 1,
+        "generated_edges": 2
+      },
+      "action_to_object": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "generated": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "generated": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 4
+      },
+      "object_to_object": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 0.8889
+  },
+  "15": {
+    "label": "Incorrect execution dependencies",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "processPayment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 0.5
+          }
+        ]
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 1.0
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "end": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "action_to_action": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "gold_edges": 1,
+        "generated_edges": 1
+      },
+      "action_to_object": {
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667,
+        "matches": [
+          {
+            "gold": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "f1": 0.9375,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "similarity": 0.75
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "generated": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 4
+      },
+      "object_to_object": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "similarity": 0.75
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 0.706
+  },
+  "16": {
+    "label": "Notification inside parallel branch",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "processPayment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "join": {
+        "precision": 0.25,
+        "recall": 0.25,
+        "f1": 0.25,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 0.25
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "end": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 0.25,
+        "recall": 0.25,
+        "f1": 0.25
+      },
+      "action_to_action": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "matches": [
+          {
+            "gold": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "generated": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 2
+      },
+      "action_to_object": {
+        "precision": 0.5417,
+        "recall": 0.5417,
+        "f1": 0.5417,
+        "matches": [
+          {
+            "gold": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "generated": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "similarity": 0.625
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 3
+      },
+      "object_to_object": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 0.7573
+  },
+  "17": {
+    "label": "Incorrect synchronization",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "processPayment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "join": {
+        "precision": 0.8333333333333333,
+        "recall": 0.8333333333333333,
+        "f1": 0.8333333333333333,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 0.8333333333333333
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "end": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "f1": 0.8333
+      },
+      "action_to_action": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "generated": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      },
+      "action_to_object": {
+        "precision": 0.9583,
+        "recall": 0.6389,
+        "f1": 0.7667,
+        "matches": [
+          {
+            "gold": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "generated": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "similarity": 0.9166666666666666
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 2
+      },
+      "object_to_action": {
+        "precision": 0.9792,
+        "recall": 0.9792,
+        "f1": 0.9792,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "generated": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "similarity": 0.9166666666666666
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 4
+      },
+      "object_to_object": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 0.931
+  },
+  "18": {
+    "label": "Duplicated payment activity",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "processPayment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "join": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 0.75
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "end": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "action_to_action": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "matches": [
+          {
+            "gold": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "generated": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 2
+      },
+      "action_to_object": {
+        "precision": 0.625,
+        "recall": 0.625,
+        "f1": 0.625,
+        "matches": [
+          {
+            "gold": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "generated": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "similarity": 0.875
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 0.9688,
+        "recall": 0.9688,
+        "f1": 0.9688,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "generated": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "similarity": 0.875
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 4
+      },
+      "object_to_object": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 0.9178
+  },
+  "19": {
+    "label": "Related but incorrect action (verifyPayment)",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "verifyPayment",
+        "similarity": 0.7104035019874573
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "fork": {
+        "precision": 0.9276008754968643,
+        "recall": 0.9276008754968643,
+        "f1": 0.9276008754968643,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 0.9276008754968643
+          }
+        ]
+      },
+      "join": {
+        "precision": 0.9276008754968643,
+        "recall": 0.9276008754968643,
+        "f1": 0.9276008754968643,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 0.9276008754968643
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "end": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "decision": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "action_to_action": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "generated": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      },
+      "action_to_object": {
+        "precision": 0.9276,
+        "recall": 0.9276,
+        "f1": 0.9276,
+        "matches": [
+          {
+            "gold": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "generated": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "verifyPayment",
+              "parallelJoin"
+            ],
+            "similarity": 0.8190021887421608
+          },
+          {
+            "gold": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "similarity": 0.9638004377484322
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 0.9367,
+        "recall": 0.9367,
+        "f1": 0.9367,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "verifyPayment"
+            ],
+            "similarity": 0.8190021887421608
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 0.9638004377484322
+          },
+          {
+            "gold": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "generated": [
+              "parallelJoin",
+              "notifyCustomer"
+            ],
+            "similarity": 0.9638004377484322
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 4
+      },
+      "object_to_object": {
+        "precision": 0.9638,
+        "recall": 0.9638,
+        "f1": 0.9638,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "similarity": 0.9638004377484322
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      }
+    },
+    "workflow_similarity": 0.9809
+  },
+  "20": {
+    "label": "Redundant decision",
+    "action_matches": [
+      {
+        "gold": "receiveRequest",
+        "generated": "receiveRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "validateRequest",
+        "generated": "validateRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "rejectRequest",
+        "generated": "rejectRequest",
+        "similarity": 1.0
+      },
+      {
+        "gold": "processPayment",
+        "generated": "processPayment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "arrangeShipment",
+        "generated": "arrangeShipment",
+        "similarity": 1.0
+      },
+      {
+        "gold": "notifyCustomer",
+        "generated": "notifyCustomer",
+        "similarity": 1.0
+      }
+    ],
+    "object_matches": {
+      "decision": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "matches": [
+          {
+            "gold": "validityDecision",
+            "generated": "validityDecision",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": "parallelFork",
+            "generated": "parallelFork",
+            "similarity": 1.0
+          }
+        ]
+      },
+      "join": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "matches": [
+          {
+            "gold": "parallelJoin",
+            "generated": "parallelJoin",
+            "similarity": 0.5
+          }
+        ]
+      }
+    },
+    "components": {
+      "start": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "end": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "decision": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "fork": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "join": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "action_to_action": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "gold": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "generated": [
+              "receiveRequest",
+              "validateRequest"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 1
+      },
+      "action_to_object": {
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "f1": 0.8333,
+        "matches": [
+          {
+            "gold": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "generated": [
+              "validateRequest",
+              "validityDecision"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "processPayment",
+              "parallelJoin"
+            ],
+            "similarity": 0.75
+          },
+          {
+            "gold": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "generated": [
+              "arrangeShipment",
+              "parallelJoin"
+            ],
+            "similarity": 0.75
+          }
+        ],
+        "gold_edges": 3,
+        "generated_edges": 3
+      },
+      "object_to_action": {
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6667,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "generated": [
+              "validityDecision",
+              "rejectRequest"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "generated": [
+              "parallelFork",
+              "processPayment"
+            ],
+            "similarity": 1.0
+          },
+          {
+            "gold": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "generated": [
+              "parallelFork",
+              "arrangeShipment"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 4,
+        "generated_edges": 5
+      },
+      "object_to_object": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "matches": [
+          {
+            "gold": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "generated": [
+              "validityDecision",
+              "parallelFork"
+            ],
+            "similarity": 1.0
+          }
+        ],
+        "gold_edges": 1,
+        "generated_edges": 2
+      }
+    },
+    "workflow_similarity": 0.8148
+  }
+}
