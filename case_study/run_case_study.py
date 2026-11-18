@@ -5,13 +5,21 @@ project's unchanged evaluation code (``eval.metrics.evaluate_sysml_similarity`` 
 arguments, i.e. the configuration used for the benchmark). Nothing under ``eval/`` is modified,
 no threshold or weight is overridden, and syntactic validity never zeroes a score.
 
-The workflows as given use ``first X then decide D;`` and ``first X then join J;``. The SysML
-kernel rejects both forms (and the project parser drops their edges), so the only change made is
-the mechanical rewrite to the repository's canonical form (see ``correct_syntax``). Corrected
-copies are written to ``workflows_corrected/`` and every rewritten line is reported.
+Lexical-bias control (profile A): every variant except the unrelated cooking workflow expresses
+the same activities with paraphrased names (``collectRequest``, ``verifyRequest``,
+``handlePayment``, ``scheduleShipment``; ``rejectRequest`` and ``notifyCustomer`` are kept,
+except in case 1 where the notification is also renamed to ``informCustomer``),
+so no case benefits from reusing the reference wording.
+
+The workflows are written in the repository's canonical syntax (``decide D; first X then D;
+first D; ...`` and ``join J; first X then J;``), which the SysML kernel accepts and the project
+parser reads fully. ``correct_syntax`` is kept as a safeguard: it would rewrite the unsupported
+inline forms ``first X then decide D;`` / ``first X then join J;`` and reports every change
+(none are expected). Copies are written to ``workflows_corrected/``.
 
 Usage: python case_study/run_case_study.py [--skip-kernel]
 """
+
 from __future__ import annotations
 
 import argparse
@@ -33,16 +41,16 @@ MOSAICO = ROOT / "library" / "MOSAICO.sysml"
 
 CASES = [
     (0, "Golden compared with itself", "case_00_reference"),
-    (1, "Same workflow, different wording", "case_01_paraphrased"),
-    (2, "Completely unrelated workflow", "case_02_cooking"),
-    (3, "Extra action at beginning", "case_03_extra_start"),
-    (4, "Extra action at end", "case_04_extra_end"),
-    (5, "Missing validity decision", "case_05_no_decision"),
-    (6, "Parallel activities sequentialized", "case_06_sequential"),
+    (1, "Same workflow, different wording", "case_01_paraphrased_equivalent"),
+    (2, "Completely unrelated workflow", "case_02_unrelated_workflow"),
+    (3, "Extra action at beginning", "case_03_extra_action_beginning"),
+    (4, "Extra action at end", "case_04_extra_action_end"),
+    (5, "Missing validity decision", "case_05_missing_validity_decision"),
+    (6, "Parallel activities sequentialized", "case_06_sequential_instead_parallel"),
     (7, "Missing action", "case_07_missing_action"),
     (8, "Extra decision", "case_08_extra_decision"),
     (9, "Extra fork/join", "case_09_extra_fork"),
-    (10, "Reversed execution order", "case_10_reversed"),
+    (10, "Reversed execution order", "case_10_reversed_execution"),
 ]
 REFERENCE_FILE = "case_00_reference"
 
@@ -61,38 +69,40 @@ REF_EDGES = {
 }
 RENAMES = {
     "receiveRequest": "collectRequest", "validateRequest": "verifyRequest",
-    "rejectRequest": "declineRequest", "processPayment": "handlePayment",
-    "arrangeShipment": "scheduleShipment", "notifyCustomer": "informCustomer",
+    "processPayment": "handlePayment", "arrangeShipment": "scheduleShipment",
 }
+# Reference graph in the paraphrased vocabulary shared by every case except 0 and 2.
+PARA_EDGES = {(RENAMES.get(a, a), RENAMES.get(b, b)) for a, b in REF_EDGES}
 CHAIN = ["start", "washVegetables", "chopVegetables", "heatOven", "bakeDish", "serveMeal", "done"]
 
 
 def intended(case):
     """Return (edges, decisions, forks, joins) for a case id."""
     decisions, forks, joins = {"validityDecision"}, {"parallelFork"}, {"parallelJoin"}
-    edges = set(REF_EDGES)
+    edges = set(REF_EDGES if case == 0 else PARA_EDGES)
     if case == 1:
-        edges = {(RENAMES.get(a, a), RENAMES.get(b, b)) for a, b in REF_EDGES}
+        edges = {("informCustomer" if a == "notifyCustomer" else a,
+                  "informCustomer" if b == "notifyCustomer" else b) for a, b in edges}
     elif case == 2:
         edges = set(zip(CHAIN, CHAIN[1:]))
         decisions, forks, joins = set(), set(), set()
     elif case == 3:
-        edges -= {("start", "receiveRequest")}
-        edges |= {("start", "recordSession"), ("recordSession", "receiveRequest")}
+        edges -= {("start", "collectRequest")}
+        edges |= {("start", "recordSession"), ("recordSession", "collectRequest")}
     elif case == 4:
         edges -= {("notifyCustomer", "done")}
         edges |= {("notifyCustomer", "saveDocuments"), ("saveDocuments", "done")}
     elif case == 5:
-        edges -= {("validateRequest", "validityDecision"), ("validityDecision", "parallelFork"),
+        edges -= {("verifyRequest", "validityDecision"), ("validityDecision", "parallelFork"),
                   ("validityDecision", "rejectRequest"), ("rejectRequest", "done")}
-        edges |= {("validateRequest", "rejectRequest"), ("rejectRequest", "parallelFork")}
+        edges |= {("verifyRequest", "rejectRequest"), ("rejectRequest", "parallelFork")}
         decisions = set()
     elif case == 6:
-        edges -= {("validityDecision", "parallelFork"), ("parallelFork", "processPayment"),
-                  ("parallelFork", "arrangeShipment"), ("processPayment", "parallelJoin"),
-                  ("arrangeShipment", "parallelJoin"), ("parallelJoin", "notifyCustomer")}
-        edges |= {("validityDecision", "processPayment"), ("processPayment", "arrangeShipment"),
-                  ("arrangeShipment", "notifyCustomer")}
+        edges -= {("validityDecision", "parallelFork"), ("parallelFork", "handlePayment"),
+                  ("parallelFork", "scheduleShipment"), ("handlePayment", "parallelJoin"),
+                  ("scheduleShipment", "parallelJoin"), ("parallelJoin", "notifyCustomer")}
+        edges |= {("validityDecision", "handlePayment"), ("handlePayment", "scheduleShipment"),
+                  ("scheduleShipment", "notifyCustomer")}
         forks, joins = set(), set()
     elif case == 7:
         edges -= {("parallelJoin", "notifyCustomer"), ("notifyCustomer", "done")}
@@ -103,19 +113,19 @@ def intended(case):
                   ("notificationDecision", "notifyCustomer"), ("notificationDecision", "done")}
         decisions = {"validityDecision", "notificationDecision"}
     elif case == 9:
-        edges -= {("start", "receiveRequest"), ("receiveRequest", "validateRequest"),
-                  ("validateRequest", "validityDecision")}
-        edges |= {("start", "initialFork"), ("initialFork", "receiveRequest"),
-                  ("initialFork", "validateRequest"), ("receiveRequest", "initialJoin"),
-                  ("validateRequest", "initialJoin"), ("initialJoin", "validityDecision")}
+        edges -= {("start", "collectRequest"), ("collectRequest", "verifyRequest"),
+                  ("verifyRequest", "validityDecision")}
+        edges |= {("start", "initialFork"), ("initialFork", "collectRequest"),
+                  ("initialFork", "verifyRequest"), ("collectRequest", "initialJoin"),
+                  ("verifyRequest", "initialJoin"), ("initialJoin", "validityDecision")}
         forks, joins = {"parallelFork", "initialFork"}, {"parallelJoin", "initialJoin"}
     elif case == 10:
         edges = {
             ("start", "notifyCustomer"), ("notifyCustomer", "parallelFork"),
-            ("parallelFork", "processPayment"), ("parallelFork", "arrangeShipment"),
-            ("processPayment", "parallelJoin"), ("arrangeShipment", "parallelJoin"),
-            ("parallelJoin", "validateRequest"), ("validateRequest", "receiveRequest"),
-            ("receiveRequest", "validityDecision"),
+            ("parallelFork", "handlePayment"), ("parallelFork", "scheduleShipment"),
+            ("handlePayment", "parallelJoin"), ("scheduleShipment", "parallelJoin"),
+            ("parallelJoin", "verifyRequest"), ("verifyRequest", "collectRequest"),
+            ("collectRequest", "validityDecision"),
             ("validityDecision", "done"), ("validityDecision", "rejectRequest"),
             ("rejectRequest", "done"),
         }

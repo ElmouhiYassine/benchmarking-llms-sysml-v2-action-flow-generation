@@ -1,50 +1,52 @@
 private import MOSAICO::*;
 private import ScalarValues::*;
 
-package ReferenceWorkflow {
+package ExtraActionEndWorkflow {
     action def ProcessRequest {
         solutionAgent : SolutionAgent;
 
-        action receiveRequest : Step {
+        action collectRequest : Step {
             agent = solutionAgent;
         }
-        action validateRequest : Step {
+        action verifyRequest : Step {
             out attribute isValid : Boolean;
             agent = solutionAgent;
         }
         action rejectRequest : Step {
             agent = solutionAgent;
         }
-        action processPayment : Step {
+        action handlePayment : Step {
             agent = solutionAgent;
         }
-        action arrangeShipment : Step {
+        action scheduleShipment : Step {
             agent = solutionAgent;
         }
         action notifyCustomer : Step {
             agent = solutionAgent;
         }
+        action saveDocuments : Step {
+            agent = solutionAgent;
+        }
 
-        first start then receiveRequest;
-        first receiveRequest then validateRequest;
+        first start then collectRequest;
+        first collectRequest then verifyRequest;
 
         decide validityDecision;
-        first validateRequest then validityDecision;
+        first verifyRequest then validityDecision;
         first validityDecision;
-            if validateRequest.isValid then parallelFork;
+            if verifyRequest.isValid then parallelFork;
             else rejectRequest;
-
         first rejectRequest then done;
 
         fork parallelFork;
-        first parallelFork then processPayment;
-        first parallelFork then arrangeShipment;
+        first parallelFork then handlePayment;
+        first parallelFork then scheduleShipment;
 
         join parallelJoin;
-        first processPayment then parallelJoin;
-        first arrangeShipment then parallelJoin;
-
+        first handlePayment then parallelJoin;
+        first scheduleShipment then parallelJoin;
         first parallelJoin then notifyCustomer;
-        first notifyCustomer then done;
+        first notifyCustomer then saveDocuments;
+        first saveDocuments then done;
     }
 }

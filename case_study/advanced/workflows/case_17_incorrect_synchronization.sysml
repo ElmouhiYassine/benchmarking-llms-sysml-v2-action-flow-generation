@@ -1,33 +1,34 @@
 private import ScalarValues::*;
 
-package SynchronizationWorkflow {
+package IncorrectSynchronizationWorkflow {
     action def ProcessRequest {
 
         attribute isValid : Boolean;
 
-        action receiveRequest;
-        action validateRequest;
+        action collectRequest;
+        action verifyRequest;
         action rejectRequest;
-        action processPayment;
-        action arrangeShipment;
+        action handlePayment;
+        action scheduleShipment;
         action notifyCustomer;
 
-        first start then receiveRequest;
-        first receiveRequest then validateRequest;
+        first start then collectRequest;
+        first collectRequest then verifyRequest;
 
-        first validateRequest then decide validityDecision;
+        decide validityDecision;
+        first verifyRequest then validityDecision;
+        first validityDecision;
             if isValid then parallelFork;
             else rejectRequest;
-
         first rejectRequest then done;
 
         fork parallelFork;
-        first parallelFork then processPayment;
-        first parallelFork then arrangeShipment;
+        first parallelFork then handlePayment;
+        first parallelFork then scheduleShipment;
 
-        first processPayment then join parallelJoin;
-        first arrangeShipment then done;
-
+        join parallelJoin;
+        first handlePayment then parallelJoin;
+        first scheduleShipment then done;
         first parallelJoin then notifyCustomer;
         first notifyCustomer then done;
     }

@@ -1,35 +1,36 @@
 private import ScalarValues::*;
 
-package DuplicateWorkflow {
+package DuplicatedPaymentWorkflow {
     action def ProcessRequest {
 
         attribute isValid : Boolean;
 
-        action receiveRequest;
-        action validateRequest;
+        action collectRequest;
+        action verifyRequest;
         action rejectRequest;
-        action processPayment;
-        action reprocessPayment;
-        action arrangeShipment;
+        action handlePayment;
+        action scheduleShipment;
         action notifyCustomer;
+        action reprocessPayment;
 
-        first start then receiveRequest;
-        first receiveRequest then validateRequest;
+        first start then collectRequest;
+        first collectRequest then verifyRequest;
 
-        first validateRequest then decide validityDecision;
+        decide validityDecision;
+        first verifyRequest then validityDecision;
+        first validityDecision;
             if isValid then parallelFork;
             else rejectRequest;
-
         first rejectRequest then done;
 
         fork parallelFork;
-        first parallelFork then processPayment;
-        first parallelFork then arrangeShipment;
+        first parallelFork then handlePayment;
+        first parallelFork then scheduleShipment;
+        first handlePayment then reprocessPayment;
 
-        first processPayment then reprocessPayment;
-        first reprocessPayment then join parallelJoin;
-        first arrangeShipment then parallelJoin;
-
+        join parallelJoin;
+        first reprocessPayment then parallelJoin;
+        first scheduleShipment then parallelJoin;
         first parallelJoin then notifyCustomer;
         first notifyCustomer then done;
     }

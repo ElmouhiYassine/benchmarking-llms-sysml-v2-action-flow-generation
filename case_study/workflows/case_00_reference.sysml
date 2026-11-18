@@ -28,19 +28,20 @@ package ReferenceWorkflow {
         first start then receiveRequest;
         first receiveRequest then validateRequest;
 
-        first validateRequest then decide validityDecision;
+        decide validityDecision;
+        first validateRequest then validityDecision;
+        first validityDecision;
             if validateRequest.isValid then parallelFork;
             else rejectRequest;
-
         first rejectRequest then done;
 
         fork parallelFork;
         first parallelFork then processPayment;
         first parallelFork then arrangeShipment;
 
-        first processPayment then join parallelJoin;
+        join parallelJoin;
+        first processPayment then parallelJoin;
         first arrangeShipment then parallelJoin;
-
         first parallelJoin then notifyCustomer;
         first notifyCustomer then done;
     }

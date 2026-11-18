@@ -2,9 +2,10 @@
 
 Reuses the unchanged helpers of ``case_study/run_case_study.py`` and the unchanged metrics
 (``eval.metrics.evaluate_sysml_similarity`` defaults; ``eval.different_approach_metrics``).
-Workflows live in ``case_study/advanced/workflows``; the only edit made to them is the mechanical
-``then decide`` / ``then join`` rewrite (``correct_syntax``), written to ``workflows_corrected``.
-Outputs: ``case_study/advanced/results/``.
+Workflows live in ``case_study/advanced/workflows`` and use the paraphrased vocabulary of
+profile A (see ``run_case_study.py``), so no case reuses the reference wording. They are
+already in canonical syntax; ``correct_syntax`` is a safeguard whose output goes to
+``workflows_corrected`` (no corrections are expected). Outputs: ``case_study/advanced/results/``.
 
 Usage: python case_study/advanced/run_advanced_case_study.py [--skip-kernel]
 """
@@ -32,12 +33,12 @@ REFERENCE_FILE = "case_00_reference"
 
 CASES = [
     (0, "Golden compared with itself", "case_00_reference"),
-    (11, "Same structure, different semantics", "case_11_same_structure_different_semantics"),
-    (12, "Inverted decision branches", "case_12_inverted_decision"),
-    (13, "Opposite action semantics (cancelPayment)", "case_13_opposite_action"),
-    (14, "Extra intermediate action", "case_14_extra_intermediate"),
+    (11, "Same structure, different semantics", "case_11_same_topology_unrelated_semantics"),
+    (12, "Inverted decision branches", "case_12_inverted_decision_branches"),
+    (13, "Opposite action semantics (cancelPayment)", "case_13_opposite_action_semantics"),
+    (14, "Extra intermediate action", "case_14_extra_intermediate_action"),
     (15, "Incorrect execution dependencies", "case_15_incorrect_dependencies"),
-    (16, "Notification inside parallel branch", "case_16_notification_in_branch"),
+    (16, "Notification inside parallel branch", "case_16_notification_before_synchronization"),
     (17, "Incorrect synchronization", "case_17_incorrect_synchronization"),
     (18, "Duplicated payment activity", "case_18_duplicated_payment"),
     (19, "Related but incorrect action (verifyPayment)", "case_19_related_incorrect_action"),
@@ -45,53 +46,55 @@ CASES = [
 ]
 
 REF_EDGES = base.REF_EDGES
+PARA_EDGES = base.PARA_EDGES
 REF_BRANCHES = {"validityDecision": {("if", "parallelFork"), ("else", "rejectRequest")}}
+# Case 11 keeps the reference control-node names and replaces only the actions.
 COOKING = {"receiveRequest": "gatherIngredients", "validateRequest": "inspectProduce",
            "rejectRequest": "discardProduce", "processPayment": "boilWater",
-           "arrangeShipment": "chopVegetables", "notifyCustomer": "serveDinner",
-           "validityDecision": "qualityDecision", "parallelFork": "cookingFork",
-           "parallelJoin": "cookingJoin"}
+           "arrangeShipment": "chopVegetables", "notifyCustomer": "serveDinner"}
 
 
 def intended(case):
     """Return (edges, decisions, forks, joins, branches) written independently of the parser."""
-    edges, branches = set(REF_EDGES), {k: set(v) for k, v in REF_BRANCHES.items()}
+    edges = set(REF_EDGES if case == 0 else PARA_EDGES)
+    branches = {k: set(v) for k, v in REF_BRANCHES.items()}
     decisions, forks, joins = {"validityDecision"}, {"parallelFork"}, {"parallelJoin"}
 
     def swap(old, pairs):
         nonlocal edges
         edges = (edges - set(old)) | set(pairs)
 
+    def rename(old, new):
+        nonlocal edges
+        edges = {(new if a == old else a, new if b == old else b) for a, b in edges}
+
     if case == 11:
         edges = {(COOKING.get(a, a), COOKING.get(b, b)) for a, b in REF_EDGES}
-        decisions, forks, joins = {"qualityDecision"}, {"cookingFork"}, {"cookingJoin"}
-        branches = {"qualityDecision": {("if", "cookingFork"), ("else", "discardProduce")}}
+        branches = {"validityDecision": {("if", "parallelFork"), ("else", "discardProduce")}}
     elif case == 12:
         branches = {"validityDecision": {("if", "rejectRequest"), ("else", "parallelFork")}}
     elif case == 13:
-        edges = {(("cancelPayment" if a == "processPayment" else a),
-                  ("cancelPayment" if b == "processPayment" else b)) for a, b in edges}
+        rename("handlePayment", "cancelPayment")
     elif case == 14:
-        swap({("receiveRequest", "validateRequest")}, {("receiveRequest", "saveDocuments"),
-                                                             ("saveDocuments", "validateRequest")})
+        swap({("collectRequest", "verifyRequest")}, {("collectRequest", "saveDocuments"),
+                                                     ("saveDocuments", "verifyRequest")})
     elif case == 15:
-        swap({("start", "receiveRequest"), ("receiveRequest", "validateRequest"),
-              ("validateRequest", "validityDecision")},
-             {("start", "validateRequest"), ("validateRequest", "receiveRequest"),
-              ("receiveRequest", "validityDecision")})
+        swap({("start", "collectRequest"), ("collectRequest", "verifyRequest"),
+              ("verifyRequest", "validityDecision")},
+             {("start", "verifyRequest"), ("verifyRequest", "collectRequest"),
+              ("collectRequest", "validityDecision")})
     elif case == 16:
-        swap({("processPayment", "parallelJoin"), ("parallelJoin", "notifyCustomer"),
+        swap({("handlePayment", "parallelJoin"), ("parallelJoin", "notifyCustomer"),
               ("notifyCustomer", "done")},
-             {("processPayment", "notifyCustomer"), ("notifyCustomer", "parallelJoin"),
+             {("handlePayment", "notifyCustomer"), ("notifyCustomer", "parallelJoin"),
               ("parallelJoin", "done")})
     elif case == 17:
-        swap({("arrangeShipment", "parallelJoin")}, {("arrangeShipment", "done")})
+        swap({("scheduleShipment", "parallelJoin")}, {("scheduleShipment", "done")})
     elif case == 18:
-        swap({("processPayment", "parallelJoin")},
-             {("processPayment", "reprocessPayment"), ("reprocessPayment", "parallelJoin")})
+        swap({("handlePayment", "parallelJoin")},
+             {("handlePayment", "reprocessPayment"), ("reprocessPayment", "parallelJoin")})
     elif case == 19:
-        edges = {(("verifyPayment" if a == "processPayment" else a),
-                  ("verifyPayment" if b == "processPayment" else b)) for a, b in edges}
+        rename("handlePayment", "verifyPayment")
     elif case == 20:
         swap({("parallelJoin", "notifyCustomer")},
              {("parallelJoin", "notificationDecision"), ("notificationDecision", "notifyCustomer")})

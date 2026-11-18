@@ -1,5 +1,12 @@
 # Advanced case study (cases 11–20) — sensitivity analysis
 
+> **Note (profile A re-run).** The workflows were replaced by profile A (all cases use paraphrased action names, no
+> `then decide` / `then join` shorthand, no syntax corrections needed; case 11 now keeps the reference control-node names).
+> The tables produced by the driver — `metrics.csv`, `details.json`, `diagnostic_report.md`, `fauzan_*`, `new_metrics*` and
+> the Part D tables below — reflect the new workflows. The narrative in Parts A–C (per-case analysis, limitations,
+> side-by-side numbers, Step 1) was written for the previous case set and still quotes its values; use the generated tables
+> as the source of truth.
+
 Part A analyses our metrics (Action, Workflow, Structural Similarity), Part B the Fauzan et al. (2018) metric on the same
 workflows, Part C compares them. All numbers are produced by `case_study/advanced/run_advanced_case_study.py`
 (`results/metrics.csv`, `details.json`, `diagnostic_report.md`, `fauzan_metrics.csv`, `fauzan_details.json`,
@@ -229,104 +236,106 @@ No implementation bugs found.
 - **Dynamic range:** ours 0.72–1.0 on Workflow (cases 12–20), Fauzan 0.89–0.98 on ActivitySim. Ours separates behavioural
   errors from harmless ones better, but has its own blind spots (cases 14, 18 on Workflow; 12, 15 on Structural).
 
-# Part D — New metric: nine-component Workflow Similarity
+# Part D — New metric: six-component match-based Workflow Similarity
 
 <!-- PART D TABLES START -->
 ## Results (cases 11–20)
 
 Action Similarity and Structural Similarity are the existing metrics, unchanged. Workflow Similarity (new) is the mean of the defined components of `eval/new_metrics.py`; "n/a" means the component is empty in both workflows and is excluded.
 
-| Case | Modification | Action Similarity | Workflow Similarity (new, 9 components) | Workflow Similarity (previous, 6 components) | Structural Similarity |
+| Case | Modification | Action Similarity | Workflow Similarity (match-based, 6 components) | Workflow Similarity (previous, 6 components) | Structural Similarity |
 |---|---|---|---|---|---|
 | 0 | Golden compared with itself | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
-| 11 | Same structure, different semantics | 0.1324 | 0.3860 | 0.5000 | 1.0000 |
-| 12 | Inverted decision branches | 1.0000 | 0.7500 | 0.8333 | 1.0000 |
-| 13 | Opposite action semantics (cancelPayment) | 0.9324 | 0.9732 | 1.0000 | 1.0000 |
-| 14 | Extra intermediate action | 0.9231 | 0.8889 | 1.0000 | 0.9310 |
-| 15 | Incorrect execution dependencies | 1.0000 | 0.7060 | 0.7222 | 1.0000 |
-| 16 | Notification inside parallel branch | 1.0000 | 0.7573 | 0.7765 | 0.7955 |
-| 17 | Incorrect synchronization | 1.0000 | 0.9310 | 0.9237 | 0.8813 |
-| 18 | Duplicated payment activity | 0.9231 | 0.9178 | 1.0000 | 0.9020 |
-| 19 | Related but incorrect action (verifyPayment) | 0.9517 | 0.9809 | 1.0000 | 1.0000 |
-| 20 | Redundant decision | 1.0000 | 0.8148 | 0.8611 | 0.8730 |
+| 11 | Same structure, different semantics | 0.1324 | 0.5000 | 0.5000 | 1.0000 |
+| 12 | Inverted decision branches | 0.8518 | 0.7924 | 0.8333 | 1.0000 |
+| 13 | Opposite action semantics (cancelPayment) | 0.8171 | 0.9591 | 1.0000 | 1.0000 |
+| 14 | Extra intermediate action | 0.7862 | 0.8333 | 1.0000 | 0.9310 |
+| 15 | Incorrect execution dependencies | 0.8518 | 0.6667 | 0.7222 | 1.0000 |
+| 16 | Notification inside parallel branch | 0.8518 | 0.7088 | 0.7765 | 0.7955 |
+| 17 | Incorrect synchronization | 0.8518 | 0.8980 | 0.9237 | 0.8813 |
+| 18 | Duplicated payment activity | 0.7862 | 0.9172 | 1.0000 | 0.9020 |
+| 19 | Related but incorrect action (verifyPayment) | 0.8365 | 0.9591 | 1.0000 | 1.0000 |
+| 20 | Redundant decision | 0.8518 | 0.8202 | 0.8611 | 0.8730 |
 
 ### Workflow Similarity components (new)
 
-| Case | Start | End | Decision | Fork | Join | a→a | a→o | o→a | o→o |
-|---|---|---|---|---|---|---|---|---|---|
-| 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
-| 11 | 0.0000 | 1.0000 | 1.0000 | 0.5000 | 0.5000 | 0.0000 | 0.0000 | 0.0818 | 0.3922 |
-| 12 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.7500 | 0.0000 |
-| 13 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.8985 | 0.9112 | 0.9493 |
-| 14 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 |
-| 15 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.6667 | 0.9375 | 0.7500 |
-| 16 | 1.0000 | 0.5000 | 1.0000 | 1.0000 | 0.2500 | 0.6667 | 0.5417 | 0.8571 | 1.0000 |
-| 17 | 1.0000 | 0.8000 | 1.0000 | 1.0000 | 0.8333 | 1.0000 | 0.7667 | 0.9792 | 1.0000 |
-| 18 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.6667 | 0.6250 | 0.9688 | 1.0000 |
-| 19 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.9276 | 0.9367 | 0.9638 |
-| 20 | 1.0000 | 1.0000 | 0.6667 | 1.0000 | 0.5000 | 1.0000 | 0.8333 | 0.6667 | 0.6667 |
+| Case | Start | End | Decision | Fork | Join | a→a |
+|---|---|---|---|---|---|---|
+| 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| 11 | 0.0000 | 1.0000 | 1.0000 | 0.5000 | 0.5000 | 0.0000 |
+| 12 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 0.7544 |
+| 13 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.7544 |
+| 14 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| 15 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| 16 | 1.0000 | 0.5000 | 1.0000 | 1.0000 | 0.2500 | 0.5029 |
+| 17 | 1.0000 | 0.8000 | 1.0000 | 1.0000 | 0.8333 | 0.7544 |
+| 18 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.5029 |
+| 19 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.7544 |
+| 20 | 1.0000 | 1.0000 | 0.6667 | 1.0000 | 0.5000 | 0.7544 |
 
 ### All 20 cases
 
 Cases 1–10 are scored against the study-1 reference and cases 11–20 against the study-2 reference.
 
-| Case | Modification | Action Similarity | Workflow Similarity (new, 9 components) | Workflow Similarity (previous, 6 components) | Structural Similarity |
+| Case | Modification | Action Similarity | Workflow Similarity (match-based, 6 components) | Workflow Similarity (previous, 6 components) | Structural Similarity |
 |---|---|---|---|---|---|
 | 0 | Golden compared with itself | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
-| 1 | Same workflow, different wording | 0.7687 | 0.9074 | 0.9953 | 1.0000 |
+| 1 | Same workflow, different wording | 0.8151 | 0.9543 | 0.9953 | 1.0000 |
 | 2 | Completely unrelated workflow | 0.0923 | 0.0000 | 0.0000 | 0.4444 |
-| 3 | Extra action at beginning | 0.9231 | 0.8519 | 0.8333 | 0.9310 |
-| 4 | Extra action at end | 0.9231 | 0.9074 | 0.9167 | 0.9020 |
-| 5 | Missing validity decision | 1.0000 | 0.5794 | 0.6389 | 0.7504 |
-| 6 | Parallel activities sequentialized | 1.0000 | 0.4144 | 0.5379 | 0.6571 |
-| 7 | Missing action | 0.9091 | 0.9101 | 0.9167 | 0.8613 |
-| 8 | Extra decision | 1.0000 | 0.8019 | 0.8278 | 0.8328 |
-| 9 | Extra fork/join | 1.0000 | 0.5728 | 0.6746 | 0.7222 |
-| 10 | Reversed execution order | 1.0000 | 0.3289 | 0.3333 | 0.7652 |
-| 11 | Same structure, different semantics | 0.1324 | 0.3860 | 0.5000 | 1.0000 |
-| 12 | Inverted decision branches | 1.0000 | 0.7500 | 0.8333 | 1.0000 |
-| 13 | Opposite action semantics (cancelPayment) | 0.9324 | 0.9732 | 1.0000 | 1.0000 |
-| 14 | Extra intermediate action | 0.9231 | 0.8889 | 1.0000 | 0.9310 |
-| 15 | Incorrect execution dependencies | 1.0000 | 0.7060 | 0.7222 | 1.0000 |
-| 16 | Notification inside parallel branch | 1.0000 | 0.7573 | 0.7765 | 0.7955 |
-| 17 | Incorrect synchronization | 1.0000 | 0.9310 | 0.9237 | 0.8813 |
-| 18 | Duplicated payment activity | 0.9231 | 0.9178 | 1.0000 | 0.9020 |
-| 19 | Related but incorrect action (verifyPayment) | 0.9517 | 0.9809 | 1.0000 | 1.0000 |
-| 20 | Redundant decision | 1.0000 | 0.8148 | 0.8611 | 0.8730 |
+| 3 | Extra action at beginning | 0.7862 | 0.7458 | 0.8286 | 0.9310 |
+| 4 | Extra action at end | 0.7862 | 0.8291 | 0.9119 | 0.9020 |
+| 5 | Missing validity decision | 0.8518 | 0.6116 | 0.6389 | 0.7504 |
+| 6 | Parallel activities sequentialized | 0.8518 | 0.4795 | 0.5379 | 0.6571 |
+| 7 | Missing action | 0.8518 | 0.7877 | 0.7953 | 0.8656 |
+| 8 | Extra decision | 0.8518 | 0.7837 | 0.8246 | 0.8328 |
+| 9 | Extra fork/join | 0.8518 | 0.5508 | 0.6699 | 0.7222 |
+| 10 | Reversed execution order | 0.8518 | 0.3333 | 0.3333 | 0.7652 |
+| 11 | Same structure, different semantics | 0.1324 | 0.5000 | 0.5000 | 1.0000 |
+| 12 | Inverted decision branches | 0.8518 | 0.7924 | 0.8333 | 1.0000 |
+| 13 | Opposite action semantics (cancelPayment) | 0.8171 | 0.9591 | 1.0000 | 1.0000 |
+| 14 | Extra intermediate action | 0.7862 | 0.8333 | 1.0000 | 0.9310 |
+| 15 | Incorrect execution dependencies | 0.8518 | 0.6667 | 0.7222 | 1.0000 |
+| 16 | Notification inside parallel branch | 0.8518 | 0.7088 | 0.7765 | 0.7955 |
+| 17 | Incorrect synchronization | 0.8518 | 0.8980 | 0.9237 | 0.8813 |
+| 18 | Duplicated payment activity | 0.7862 | 0.9172 | 1.0000 | 0.9020 |
+| 19 | Related but incorrect action (verifyPayment) | 0.8365 | 0.9591 | 1.0000 | 1.0000 |
+| 20 | Redundant decision | 0.8518 | 0.8202 | 0.8611 | 0.8730 |
 
 ### All 20 cases — components
 
-| Case | Start | End | Decision | Fork | Join | a→a | a→o | o→a | o→o |
-|---|---|---|---|---|---|---|---|---|---|
-| 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
-| 1 | 1.0000 | 1.0000 | 0.9717 | 1.0000 | 1.0000 | 0.7544 | 0.8049 | 0.8164 | 0.8191 |
-| 2 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
-| 3 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.6667 | 1.0000 | 1.0000 | 1.0000 |
-| 4 | 1.0000 | 0.5000 | 1.0000 | 1.0000 | 1.0000 | 0.6667 | 1.0000 | 1.0000 | 1.0000 |
-| 5 | 1.0000 | 0.6667 | 0.0000 | 0.5000 | 1.0000 | 0.6667 | 0.6667 | 0.7143 | 0.0000 |
-| 6 | 1.0000 | 1.0000 | 0.5000 | 0.0000 | 0.0000 | 0.5000 | 0.4375 | 0.2917 | 0.0000 |
-| 7 | 1.0000 | 0.5000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.8333 | 0.8571 | 1.0000 |
-| 8 | 1.0000 | 0.8000 | 0.6667 | 1.0000 | 0.5000 | 1.0000 | 0.8333 | 0.7500 | 0.6667 |
-| 9 | 0.0000 | 1.0000 | 1.0000 | 0.6667 | 0.6667 | 0.0000 | 0.5714 | 0.7500 | 0.5000 |
-| 10 | 0.0000 | 0.5000 | 0.5000 | 0.5000 | 0.5000 | 0.0000 | 0.4286 | 0.5312 | 0.0000 |
-| 11 | 0.0000 | 1.0000 | 1.0000 | 0.5000 | 0.5000 | 0.0000 | 0.0000 | 0.0818 | 0.3922 |
-| 12 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.7500 | 0.0000 |
-| 13 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.8985 | 0.9112 | 0.9493 |
-| 14 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 |
-| 15 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.6667 | 0.9375 | 0.7500 |
-| 16 | 1.0000 | 0.5000 | 1.0000 | 1.0000 | 0.2500 | 0.6667 | 0.5417 | 0.8571 | 1.0000 |
-| 17 | 1.0000 | 0.8000 | 1.0000 | 1.0000 | 0.8333 | 1.0000 | 0.7667 | 0.9792 | 1.0000 |
-| 18 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.6667 | 0.6250 | 0.9688 | 1.0000 |
-| 19 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.9276 | 0.9367 | 0.9638 |
-| 20 | 1.0000 | 1.0000 | 0.6667 | 1.0000 | 0.5000 | 1.0000 | 0.8333 | 0.6667 | 0.6667 |
+| Case | Start | End | Decision | Fork | Join | a→a |
+|---|---|---|---|---|---|---|
+| 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| 1 | 1.0000 | 1.0000 | 0.9717 | 1.0000 | 1.0000 | 0.7544 |
+| 2 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| 3 | 0.0000 | 1.0000 | 0.9717 | 1.0000 | 1.0000 | 0.5029 |
+| 4 | 1.0000 | 0.5000 | 0.9717 | 1.0000 | 1.0000 | 0.5029 |
+| 5 | 1.0000 | 0.6667 | 0.0000 | 0.5000 | 1.0000 | 0.5029 |
+| 6 | 1.0000 | 1.0000 | 0.5000 | 0.0000 | 0.0000 | 0.3772 |
+| 7 | 1.0000 | 0.5000 | 0.9717 | 1.0000 | 0.5000 | 0.7544 |
+| 8 | 1.0000 | 0.8000 | 0.6478 | 1.0000 | 0.5000 | 0.7544 |
+| 9 | 0.0000 | 1.0000 | 0.9717 | 0.6667 | 0.6667 | 0.0000 |
+| 10 | 0.0000 | 0.5000 | 0.5000 | 0.5000 | 0.5000 | 0.0000 |
+| 11 | 0.0000 | 1.0000 | 1.0000 | 0.5000 | 0.5000 | 0.0000 |
+| 12 | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 0.7544 |
+| 13 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.7544 |
+| 14 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| 15 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| 16 | 1.0000 | 0.5000 | 1.0000 | 1.0000 | 0.2500 | 0.5029 |
+| 17 | 1.0000 | 0.8000 | 1.0000 | 1.0000 | 0.8333 | 0.7544 |
+| 18 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.5029 |
+| 19 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.7544 |
+| 20 | 1.0000 | 1.0000 | 0.6667 | 1.0000 | 0.5000 | 0.7544 |
 
 <!-- PART D TABLES END -->
 ### Reading the new results
 
-- **Extra activities (14, 18):** the new Workflow Similarity is below 1 (0.8889, 0.9178). Only a→a drops (0.0000, 0.6667), because direct edges no longer skip the unmatched action.
-- **Inverted branches (12):** decision (0.0), o→o (0.0) and o→a (0.75) all respond, so the inversion is visible in three components.
-- **Same structure, different meaning (11):** 0.3860 instead of 0.5000. The cosine weights now flow through the edge components, so unrelated actions no longer receive full credit.
-- **Wording (case 1):** 0.9074 instead of 0.9953. This is a trade-off: paraphrases now cost Workflow Similarity through the cosine weights on edges, whereas the previous version was insensitive to wording.
-- **Substitutions (13, 19):** 0.9732 and 0.9809, driven by the cosine of `cancelPayment` and `verifyPayment`. The metric does not separate opposite from related meaning.
-- **Overlap:** decision, fork and join flow overlap with the object-edge components, so control-structure errors weigh more in the mean (see the formula discussion).
+The metric is the mean of six components (start, end, decision, fork, join, a→a). SysML v2 has no object nodes, so no object-edge components exist. Edges between actions and decisions, forks or joins are scored only inside the decision, fork and join components.
+
+- **Extra activities (14, 18):** 0.8333 and 0.9444, against 1.0000 for the previous metric. Only a→a drops (0.0000, 0.6667), because direct edges no longer skip the unmatched action.
+- **Inverted branches (12):** 0.8333, equal to the previous metric. Only the decision component responds (0.0).
+- **Same structure, different meaning (11):** 0.5000, equal to the previous metric. Start and a→a are 0 and fork/join are 0.5.
+- **Wording (case 1):** 0.9543 instead of 0.9953. Paraphrases cost a→a (0.7544) and decision (0.9717) through the cosine weights.
+- **Substitutions (13, 19):** 1.0000 for both. The only direct action→action edge in the study-2 reference does not involve the substituted action, so the metric does not detect them.
+- **Sparse a→a:** the study-2 reference has one direct action→action edge, so a→a is 0 or 1 in most cases of this study and weighs one sixth of the score.
 - Cases 1–10 use the study-1 reference and cases 11–20 the study-2 reference. These tables were computed with the unchanged Action and Structural Similarity; the benchmark runs were not re-scored.

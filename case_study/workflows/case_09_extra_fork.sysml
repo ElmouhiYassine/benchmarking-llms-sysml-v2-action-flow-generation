@@ -5,20 +5,20 @@ package ExtraForkWorkflow {
     action def ProcessRequest {
         solutionAgent : SolutionAgent;
 
-        action receiveRequest : Step {
+        action collectRequest : Step {
             agent = solutionAgent;
         }
-        action validateRequest : Step {
+        action verifyRequest : Step {
             out attribute isValid : Boolean;
             agent = solutionAgent;
         }
         action rejectRequest : Step {
             agent = solutionAgent;
         }
-        action processPayment : Step {
+        action handlePayment : Step {
             agent = solutionAgent;
         }
-        action arrangeShipment : Step {
+        action scheduleShipment : Step {
             agent = solutionAgent;
         }
         action notifyCustomer : Step {
@@ -28,25 +28,27 @@ package ExtraForkWorkflow {
         first start then initialFork;
 
         fork initialFork;
-        first initialFork then receiveRequest;
-        first initialFork then validateRequest;
+        first initialFork then collectRequest;
+        first initialFork then verifyRequest;
 
-        first receiveRequest then join initialJoin;
-        first validateRequest then initialJoin;
+        join initialJoin;
+        first collectRequest then initialJoin;
+        first verifyRequest then initialJoin;
 
-        first initialJoin then decide validityDecision;
-            if validateRequest.isValid then parallelFork;
+        decide validityDecision;
+        first initialJoin then validityDecision;
+        first validityDecision;
+            if verifyRequest.isValid then parallelFork;
             else rejectRequest;
-
         first rejectRequest then done;
 
         fork parallelFork;
-        first parallelFork then processPayment;
-        first parallelFork then arrangeShipment;
+        first parallelFork then handlePayment;
+        first parallelFork then scheduleShipment;
 
-        first processPayment then join parallelJoin;
-        first arrangeShipment then parallelJoin;
-
+        join parallelJoin;
+        first handlePayment then parallelJoin;
+        first scheduleShipment then parallelJoin;
         first parallelJoin then notifyCustomer;
         first notifyCustomer then done;
     }

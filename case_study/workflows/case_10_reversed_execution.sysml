@@ -1,24 +1,24 @@
 private import MOSAICO::*;
 private import ScalarValues::*;
 
-package ReversedWorkflow {
+package ReversedExecutionWorkflow {
     action def ProcessRequest {
         solutionAgent : SolutionAgent;
 
-        action receiveRequest : Step {
+        action collectRequest : Step {
             agent = solutionAgent;
         }
-        action validateRequest : Step {
+        action verifyRequest : Step {
             out attribute isValid : Boolean;
             agent = solutionAgent;
         }
         action rejectRequest : Step {
             agent = solutionAgent;
         }
-        action processPayment : Step {
+        action handlePayment : Step {
             agent = solutionAgent;
         }
-        action arrangeShipment : Step {
+        action scheduleShipment : Step {
             agent = solutionAgent;
         }
         action notifyCustomer : Step {
@@ -29,22 +29,20 @@ package ReversedWorkflow {
         first notifyCustomer then parallelFork;
 
         fork parallelFork;
-        first parallelFork then processPayment;
-        first parallelFork then arrangeShipment;
+        first parallelFork then handlePayment;
+        first parallelFork then scheduleShipment;
 
         join parallelJoin;
-        first processPayment then parallelJoin;
-        first arrangeShipment then parallelJoin;
-
-        first parallelJoin then validateRequest;
-        first validateRequest then receiveRequest;
+        first handlePayment then parallelJoin;
+        first scheduleShipment then parallelJoin;
+        first parallelJoin then verifyRequest;
+        first verifyRequest then collectRequest;
 
         decide validityDecision;
-        first receiveRequest then validityDecision;
+        first collectRequest then validityDecision;
         first validityDecision;
-            if validateRequest.isValid then done;
+            if verifyRequest.isValid then done;
             else rejectRequest;
-
         first rejectRequest then done;
     }
 }

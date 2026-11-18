@@ -1,33 +1,34 @@
 private import ScalarValues::*;
 
-package DependencyWorkflow {
+package IncorrectDependenciesWorkflow {
     action def ProcessRequest {
 
         attribute isValid : Boolean;
 
-        action receiveRequest;
-        action validateRequest;
+        action collectRequest;
+        action verifyRequest;
         action rejectRequest;
-        action processPayment;
-        action arrangeShipment;
+        action handlePayment;
+        action scheduleShipment;
         action notifyCustomer;
 
-        first start then validateRequest;
-        first validateRequest then receiveRequest;
+        first start then verifyRequest;
+        first verifyRequest then collectRequest;
 
-        first receiveRequest then decide validityDecision;
+        decide validityDecision;
+        first collectRequest then validityDecision;
+        first validityDecision;
             if isValid then parallelFork;
             else rejectRequest;
-
         first rejectRequest then done;
 
         fork parallelFork;
-        first parallelFork then processPayment;
-        first parallelFork then arrangeShipment;
+        first parallelFork then handlePayment;
+        first parallelFork then scheduleShipment;
 
-        first processPayment then join parallelJoin;
-        first arrangeShipment then parallelJoin;
-
+        join parallelJoin;
+        first handlePayment then parallelJoin;
+        first scheduleShipment then parallelJoin;
         first parallelJoin then notifyCustomer;
         first notifyCustomer then done;
     }

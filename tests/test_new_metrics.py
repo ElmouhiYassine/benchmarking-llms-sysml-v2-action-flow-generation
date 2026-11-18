@@ -86,23 +86,6 @@ def test_identical_workflow_scores_one_in_every_component():
     )
 
 
-def test_objects_are_matched_one_to_one_within_their_type():
-    result = evaluate_new_similarity(REFERENCE, REFERENCE)
-    matches = {
-        object_type: [
-            (m["gold"], m["generated"])
-            for m in result["object_matches"][object_type]["matches"]
-        ]
-        for object_type in ("decision", "fork", "join")
-    }
-
-    assert matches == {
-        "decision": [("validityDecision", "validityDecision")],
-        "fork": [("parallelFork", "parallelFork")],
-        "join": [("parallelJoin", "parallelJoin")],
-    }
-
-
 def test_extra_intermediate_action_is_penalized_by_direct_edges():
     result = evaluate_new_similarity(REFERENCE, EXTRA_INTERMEDIATE)
     scores = components(result)
@@ -114,33 +97,37 @@ def test_extra_intermediate_action_is_penalized_by_direct_edges():
     for name in COMPONENTS:
         if name != "action_to_action":
             assert scores[name] == pytest.approx(1.0)
-    assert result["workflow_similarity"] == pytest.approx(8 / 9)
+    assert result["workflow_similarity"] == pytest.approx(5 / 6)
 
 
-def test_inverted_decision_branches_are_detected_by_edge_components():
+def test_inverted_decision_branches_are_detected_by_the_decision_component():
     result = evaluate_new_similarity(REFERENCE, INVERTED)
     scores = components(result)
 
     assert scores["decision"] == pytest.approx(0.0)
-    assert scores["object_to_object"] == pytest.approx(0.0)
-    assert scores["object_to_action"] == pytest.approx(0.75)
-    assert scores["action_to_object"] == pytest.approx(1.0)
-    assert result["workflow_similarity"] == pytest.approx(6.75 / 9)
+    assert scores["action_to_action"] == pytest.approx(1.0)
+    assert result["workflow_similarity"] == pytest.approx(5 / 6)
 
 
-def test_object_components_are_excluded_when_neither_workflow_has_objects():
+def test_there_are_exactly_six_components_and_no_object_components():
+    assert COMPONENTS == (
+        "start", "end", "decision", "fork", "join", "action_to_action",
+    )
+    result = evaluate_new_similarity(REFERENCE, REFERENCE)
+    assert set(result["workflow_components"]) == set(COMPONENTS)
+    assert "object_matches" not in result
+
+
+def test_control_components_are_excluded_when_neither_workflow_has_them():
     result = evaluate_new_similarity(LINEAR, LINEAR)
     scores = components(result)
 
-    for name in (
-        "decision", "fork", "join",
-        "action_to_object", "object_to_action", "object_to_object",
-    ):
+    for name in ("decision", "fork", "join"):
         assert scores[name] is None
     assert result["workflow_similarity"] == pytest.approx(1.0)
 
 
-def test_object_component_scores_zero_when_only_the_reference_has_objects():
+def test_control_component_scores_zero_when_only_the_reference_has_it():
     result = evaluate_new_similarity(REFERENCE, LINEAR)
     scores = components(result)
 

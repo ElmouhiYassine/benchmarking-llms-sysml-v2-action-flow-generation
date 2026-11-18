@@ -1,12 +1,12 @@
 Case,Modification,KernelValidAsGiven,KernelValidCorrected,ActionSim,ActionPrecision,ActionRecall,RefActions,GenActions,MatchedSimilaritySum,WorkflowSim,StartFlowF1,EndFlowF1,ActionFlowF1,DecisionFlowF1,ForkFlowF1,JoinFlowF1,StructuralSim,NodeF1,EdgeF1,LocalTopologyF1
-0,Golden compared with itself,False,True,1.0,1.0,1.0,6,6,6.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-1,"Same workflow, different wording",False,True,0.7687,0.7687,0.7687,6,6,4.6125,0.9953,1.0,1.0,1.0,0.9717,1.0,1.0,1.0,1.0,1.0,1.0
+0,Golden compared with itself,True,True,1.0,1.0,1.0,6,6,6.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+1,"Same workflow, different wording",True,True,0.8151,0.8151,0.8151,6,6,4.8903,0.9953,1.0,1.0,1.0,0.9717,1.0,1.0,1.0,1.0,1.0,1.0
 2,Completely unrelated workflow,True,True,0.0923,0.1015,0.0846,6,5,0.5076,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4444,0.7778,0.3333,0.2222
-3,Extra action at beginning,False,True,0.9231,0.8571,1.0,6,7,6.0,0.8333,0.0,1.0,1.0,1.0,1.0,1.0,0.931,0.9565,0.88,0.9565
-4,Extra action at end,False,True,0.9231,0.8571,1.0,6,7,6.0,0.9167,1.0,0.5,1.0,1.0,1.0,1.0,0.902,0.9565,0.88,0.8696
-5,Missing validity decision,False,True,1.0,1.0,1.0,6,6,6.0,0.6389,1.0,0.6667,0.6667,0.0,0.5,1.0,0.7504,0.9524,0.7273,0.5714
-6,Parallel activities sequentialized,False,True,1.0,1.0,1.0,6,6,6.0,0.5379,1.0,1.0,0.7273,0.5,0.0,0.0,0.6571,0.9,0.5714,0.5
-7,Missing action,False,True,0.9091,1.0,0.8333,6,5,5.0,0.9167,1.0,0.5,1.0,1.0,1.0,1.0,0.8613,0.9524,0.8696,0.7619
-8,Extra decision,False,True,1.0,1.0,1.0,6,6,6.0,0.8278,1.0,0.8,1.0,0.6667,1.0,0.5,0.8328,0.9565,0.8462,0.6957
-9,Extra fork/join,False,True,1.0,1.0,1.0,6,6,6.0,0.6746,0.0,1.0,0.7143,1.0,0.6667,0.6667,0.7222,0.9167,0.6667,0.5833
-10,Reversed execution order,False,True,1.0,1.0,1.0,6,6,6.0,0.3333,0.0,0.5,0.0,0.5,0.5,0.5,0.7652,1.0,0.75,0.5455
+3,Extra action at beginning,True,True,0.7862,0.7301,0.8518,6,7,5.1106,0.8286,0.0,1.0,1.0,0.9717,1.0,1.0,0.931,0.9565,0.88,0.9565
+4,Extra action at end,True,True,0.7862,0.7301,0.8518,6,7,5.1106,0.9119,1.0,0.5,1.0,0.9717,1.0,1.0,0.902,0.9565,0.88,0.8696
+5,Missing validity decision,True,True,0.8518,0.8518,0.8518,6,6,5.1106,0.6389,1.0,0.6667,0.6667,0.0,0.5,1.0,0.7504,0.9524,0.7273,0.5714
+6,Parallel activities sequentialized,True,True,0.8518,0.8518,0.8518,6,6,5.1106,0.5379,1.0,1.0,0.7273,0.5,0.0,0.0,0.6571,0.9,0.5714,0.5
+7,Missing action,True,True,0.8518,0.8518,0.8518,6,6,5.1106,0.7953,1.0,0.5,0.8,0.9717,1.0,0.5,0.8656,1.0,0.8696,0.7273
+8,Extra decision,True,True,0.8518,0.8518,0.8518,6,6,5.1106,0.8246,1.0,0.8,1.0,0.6478,1.0,0.5,0.8328,0.9565,0.8462,0.6957
+9,Extra fork/join,True,True,0.8518,0.8518,0.8518,6,6,5.1106,0.6699,0.0,1.0,0.7143,0.9717,0.6667,0.6667,0.7222,0.9167,0.6667,0.5833
+10,Reversed execution order,True,True,0.8518,0.8518,0.8518,6,6,5.1106,0.3333,0.0,0.5,0.0,0.5,0.5,0.5,0.7652,1.0,0.75,0.5455

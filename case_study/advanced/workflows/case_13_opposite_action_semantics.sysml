@@ -1,36 +1,34 @@
 private import ScalarValues::*;
 
-package OppositeWorkflow {
+package OppositeActionSemanticsWorkflow {
     action def ProcessRequest {
 
         attribute isValid : Boolean;
 
-        action receiveRequest;
-        action validateRequest;
+        action collectRequest;
+        action verifyRequest;
         action rejectRequest;
         action cancelPayment;
-        action arrangeShipment;
+        action scheduleShipment;
         action notifyCustomer;
 
-        first start then receiveRequest;
-        first receiveRequest then validateRequest;
+        first start then collectRequest;
+        first collectRequest then verifyRequest;
 
         decide validityDecision;
-        first validateRequest then validityDecision;
+        first verifyRequest then validityDecision;
         first validityDecision;
             if isValid then parallelFork;
             else rejectRequest;
-
         first rejectRequest then done;
 
         fork parallelFork;
         first parallelFork then cancelPayment;
-        first parallelFork then arrangeShipment;
+        first parallelFork then scheduleShipment;
 
         join parallelJoin;
         first cancelPayment then parallelJoin;
-        first arrangeShipment then parallelJoin;
-
+        first scheduleShipment then parallelJoin;
         first parallelJoin then notifyCustomer;
         first notifyCustomer then done;
     }

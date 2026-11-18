@@ -15,16 +15,10 @@
       "modification": "Golden compared with itself",
       "file": "case_00_reference.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (2.sysml line : 18 column : 9)",
-            "ERROR:no viable alternative at input 'then' (2.sysml line : 18 column : 31)",
-            "ERROR:mismatched input 'if' expecting '}' (2.sysml line : 19 column : 13)",
-            "ERROR:no viable alternative at input 'then' (2.sysml line : 19 column : 24)",
-            "ERROR:missing EOF at 'else' (2.sysml line : 20 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -32,25 +26,7 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 18,
-          "original": "first validateRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first validateRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 28,
-          "original": "first processPayment then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first processPayment then parallelJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
           "arrangeShipment",
@@ -135,48 +111,7 @@
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "validateRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "rejectRequest"
-                ],
-                [
-                  "if",
-                  "parallelFork"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -473,6 +408,20 @@
           "local_topology_f1": 1.0,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -483,13 +432,6 @@
               "gold": "parallelFork",
               "generated": "parallelFork",
               "type": "__FORK__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
               "similarity": 1.0,
               "local_match": true
             },
@@ -539,13 +481,6 @@
               "gold": "start",
               "generated": "start",
               "type": "__START__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
               "similarity": 1.0,
               "local_match": true
             }
@@ -642,18 +577,12 @@
     "11": {
       "case": 11,
       "modification": "Same structure, different semantics",
-      "file": "case_11_same_structure_different_semantics.sysml",
+      "file": "case_11_same_topology_unrelated_semantics.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (3.sysml line : 18 column : 9)",
-            "ERROR:no viable alternative at input 'then' (3.sysml line : 18 column : 30)",
-            "ERROR:mismatched input 'if' expecting '}' (3.sysml line : 19 column : 13)",
-            "ERROR:no viable alternative at input 'then' (3.sysml line : 19 column : 24)",
-            "ERROR:missing EOF at 'else' (3.sysml line : 20 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -661,25 +590,7 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 18,
-          "original": "first inspectProduce then decide qualityDecision;",
-          "corrected": [
-            "decide qualityDecision;",
-            "first inspectProduce then qualityDecision;",
-            "first qualityDecision;"
-          ]
-        },
-        {
-          "line": 28,
-          "original": "first boilWater then join cookingJoin;",
-          "corrected": [
-            "join cookingJoin;",
-            "first boilWater then cookingJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
           "boilWater",
@@ -690,13 +601,13 @@
           "serveDinner"
         ],
         "decisions": [
-          "qualityDecision"
+          "validityDecision"
         ],
         "decision_branches": {
-          "qualityDecision": [
+          "validityDecision": [
             {
               "kind": "if",
-              "target": "cookingFork",
+              "target": "parallelFork",
               "condition": "isValid"
             },
             {
@@ -707,31 +618,19 @@
           ]
         },
         "forks": [
-          "cookingFork"
+          "parallelFork"
         ],
         "joins": [
-          "cookingJoin"
+          "parallelJoin"
         ],
         "edges": [
           [
             "boilWater",
-            "cookingJoin"
+            "parallelJoin"
           ],
           [
             "chopVegetables",
-            "cookingJoin"
-          ],
-          [
-            "cookingFork",
-            "boilWater"
-          ],
-          [
-            "cookingFork",
-            "chopVegetables"
-          ],
-          [
-            "cookingJoin",
-            "serveDinner"
+            "parallelJoin"
           ],
           [
             "discardProduce",
@@ -743,15 +642,19 @@
           ],
           [
             "inspectProduce",
-            "qualityDecision"
+            "validityDecision"
           ],
           [
-            "qualityDecision",
-            "cookingFork"
+            "parallelFork",
+            "boilWater"
           ],
           [
-            "qualityDecision",
-            "discardProduce"
+            "parallelFork",
+            "chopVegetables"
+          ],
+          [
+            "parallelJoin",
+            "serveDinner"
           ],
           [
             "serveDinner",
@@ -760,52 +663,19 @@
           [
             "start",
             "gatherIngredients"
+          ],
+          [
+            "validityDecision",
+            "discardProduce"
+          ],
+          [
+            "validityDecision",
+            "parallelFork"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "boilWater",
-              "cookingJoin"
-            ],
-            [
-              "inspectProduce",
-              "qualityDecision"
-            ],
-            [
-              "qualityDecision",
-              "cookingFork"
-            ],
-            [
-              "qualityDecision",
-              "discardProduce"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "qualityDecision": [
-                [
-                  "else",
-                  "discardProduce"
-                ],
-                [
-                  "if",
-                  "cookingFork"
-                ]
-              ]
-            },
-            "parsed": {
-              "qualityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -1067,21 +937,21 @@
           "decision_flow_matches": [
             {
               "gold": "validityDecision",
-              "generated": "qualityDecision",
+              "generated": "validityDecision",
               "similarity": 1.0
             }
           ],
           "fork_flow_matches": [
             {
               "gold": "parallelFork",
-              "generated": "cookingFork",
+              "generated": "parallelFork",
               "similarity": 0.5
             }
           ],
           "join_flow_matches": [
             {
               "gold": "parallelJoin",
-              "generated": "cookingJoin",
+              "generated": "parallelJoin",
               "similarity": 0.5
             }
           ]
@@ -1102,6 +972,20 @@
           "local_topology_f1": 1.0,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -1110,15 +994,8 @@
             },
             {
               "gold": "parallelFork",
-              "generated": "cookingFork",
+              "generated": "parallelFork",
               "type": "__FORK__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
-              "gold": "validityDecision",
-              "generated": "qualityDecision",
-              "type": "__DECISION__",
               "similarity": 1.0,
               "local_match": true
             },
@@ -1170,35 +1047,16 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "cookingJoin",
-              "type": "__JOIN__",
-              "similarity": 1.0,
-              "local_match": true
             }
           ],
           "edge_matches": [
             [
               "boilWater",
-              "cookingJoin"
+              "parallelJoin"
             ],
             [
               "chopVegetables",
-              "cookingJoin"
-            ],
-            [
-              "cookingFork",
-              "boilWater"
-            ],
-            [
-              "cookingFork",
-              "chopVegetables"
-            ],
-            [
-              "cookingJoin",
-              "serveDinner"
+              "parallelJoin"
             ],
             [
               "discardProduce",
@@ -1210,15 +1068,19 @@
             ],
             [
               "inspectProduce",
-              "qualityDecision"
+              "validityDecision"
             ],
             [
-              "qualityDecision",
-              "cookingFork"
+              "parallelFork",
+              "boilWater"
             ],
             [
-              "qualityDecision",
-              "discardProduce"
+              "parallelFork",
+              "chopVegetables"
+            ],
+            [
+              "parallelJoin",
+              "serveDinner"
             ],
             [
               "serveDinner",
@@ -1227,6 +1089,14 @@
             [
               "start",
               "gatherIngredients"
+            ],
+            [
+              "validityDecision",
+              "discardProduce"
+            ],
+            [
+              "validityDecision",
+              "parallelFork"
             ]
           ],
           "gold_node_count": 11,
@@ -1241,7 +1111,7 @@
           "decision_matches": [
             {
               "gold": "validityDecision",
-              "generated": "qualityDecision",
+              "generated": "validityDecision",
               "similarity": 1.0
             }
           ],
@@ -1251,7 +1121,7 @@
           "fork_matches": [
             {
               "gold": "parallelFork",
-              "generated": "cookingFork",
+              "generated": "parallelFork",
               "similarity": 1.0
             }
           ],
@@ -1261,7 +1131,7 @@
           "join_matches": [
             {
               "gold": "parallelJoin",
-              "generated": "cookingJoin",
+              "generated": "parallelJoin",
               "similarity": 1.0
             }
           ]
@@ -1271,18 +1141,12 @@
     "12": {
       "case": 12,
       "modification": "Inverted decision branches",
-      "file": "case_12_inverted_decision.sysml",
+      "file": "case_12_inverted_decision_branches.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (4.sysml line : 18 column : 9)",
-            "ERROR:no viable alternative at input 'then' (4.sysml line : 18 column : 31)",
-            "ERROR:mismatched input 'if' expecting '}' (4.sysml line : 19 column : 13)",
-            "ERROR:no viable alternative at input 'then' (4.sysml line : 19 column : 24)",
-            "ERROR:missing EOF at 'else' (4.sysml line : 20 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -1290,33 +1154,15 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 18,
-          "original": "first validateRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first validateRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 28,
-          "original": "first processPayment then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first processPayment then parallelJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
-          "arrangeShipment",
+          "collectRequest",
+          "handlePayment",
           "notifyCustomer",
-          "processPayment",
-          "receiveRequest",
           "rejectRequest",
-          "validateRequest"
+          "scheduleShipment",
+          "verifyRequest"
         ],
         "decisions": [
           "validityDecision"
@@ -1343,7 +1189,11 @@
         ],
         "edges": [
           [
-            "arrangeShipment",
+            "collectRequest",
+            "verifyRequest"
+          ],
+          [
+            "handlePayment",
             "parallelJoin"
           ],
           [
@@ -1352,35 +1202,27 @@
           ],
           [
             "parallelFork",
-            "arrangeShipment"
+            "handlePayment"
           ],
           [
             "parallelFork",
-            "processPayment"
+            "scheduleShipment"
           ],
           [
             "parallelJoin",
             "notifyCustomer"
           ],
           [
-            "processPayment",
-            "parallelJoin"
-          ],
-          [
-            "receiveRequest",
-            "validateRequest"
-          ],
-          [
             "rejectRequest",
             "done"
           ],
           [
-            "start",
-            "receiveRequest"
+            "scheduleShipment",
+            "parallelJoin"
           ],
           [
-            "validateRequest",
-            "validityDecision"
+            "start",
+            "collectRequest"
           ],
           [
             "validityDecision",
@@ -1389,52 +1231,15 @@
           [
             "validityDecision",
             "rejectRequest"
+          ],
+          [
+            "verifyRequest",
+            "validityDecision"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "validateRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "parallelFork"
-                ],
-                [
-                  "if",
-                  "rejectRequest"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -1448,11 +1253,11 @@
             "notifyCustomer": "notify customer"
           },
           "generated_texts": {
-            "receiveRequest": "receive request",
-            "validateRequest": "validate request",
+            "collectRequest": "collect request",
+            "verifyRequest": "verify request",
             "rejectRequest": "reject request",
-            "processPayment": "process payment",
-            "arrangeShipment": "arrange shipment",
+            "handlePayment": "handle payment",
+            "scheduleShipment": "schedule shipment",
             "notifyCustomer": "notify customer"
           },
           "similarity_matrix": {
@@ -1465,60 +1270,60 @@
               "notifyCustomer"
             ],
             "cols_generated": [
-              "receiveRequest",
-              "validateRequest",
+              "collectRequest",
+              "verifyRequest",
               "rejectRequest",
-              "processPayment",
-              "arrangeShipment",
+              "handlePayment",
+              "scheduleShipment",
               "notifyCustomer"
             ],
             "values": [
               [
-                1.0,
-                0.5535029768943787,
+                0.6977490186691284,
+                0.6683629751205444,
                 0.598484992980957,
-                0.36866700649261475,
-                0.19723999500274658,
+                0.24588200449943542,
+                0.1943099945783615,
                 0.37463000416755676
               ],
               [
-                0.5535029768943787,
-                1.0,
+                0.4446380138397217,
+                0.8110470175743103,
                 0.628616988658905,
-                0.2173140048980713,
-                0.05782900005578995,
+                0.10861299932003021,
+                0.0883679986000061,
                 0.19629499316215515
               ],
               [
-                0.598484992980957,
-                0.628616988658905,
+                0.4821929931640625,
+                0.6264070272445679,
                 1.0,
-                0.20750099420547485,
-                0.056070998311042786,
+                0.20946800708770752,
+                0.039409998804330826,
                 0.15995199978351593
               ],
               [
-                0.36866700649261475,
-                0.2173140048980713,
+                0.3689959943294525,
+                0.2907220125198364,
                 0.20750099420547485,
-                1.0,
-                0.17520299553871155,
+                0.8020150065422058,
+                0.13934199512004852,
                 0.20840199291706085
               ],
               [
-                0.19723999500274658,
-                0.05782900005578995,
+                0.21350300312042236,
+                0.07370299845933914,
                 0.056070998311042786,
-                0.17520299553871155,
-                1.0,
+                0.17358499765396118,
+                0.7997710108757019,
                 0.18014700710773468
               ],
               [
-                0.37463000416755676,
-                0.19629499316215515,
+                0.24049599468708038,
+                0.2631320059299469,
                 0.15995199978351593,
-                0.20840199291706085,
-                0.18014700710773468,
+                0.25021299719810486,
+                0.20451800525188446,
                 1.0
               ]
             ]
@@ -1526,13 +1331,13 @@
           "hungarian_pairs": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -1541,13 +1346,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -1558,13 +1363,13 @@
           "accepted_matches": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -1573,13 +1378,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -1587,10 +1392,10 @@
               "similarity": 1.0
             }
           ],
-          "matched_similarity_sum": 6.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
+          "matched_similarity_sum": 5.110581278800964,
+          "precision": 0.8517635464668274,
+          "recall": 0.8517635464668274,
+          "f1": 0.8517635464668274
         },
         "workflow": {
           "flow_similarity": 0.8333333333333334,
@@ -1620,7 +1425,7 @@
               "receiveRequest"
             ],
             "generated": [
-              "receiveRequest"
+              "collectRequest"
             ]
           },
           "end_flow_details": {
@@ -1642,54 +1447,54 @@
             "f1": 1.0,
             "gold_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ],
             "generated_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ]
           },
@@ -1725,6 +1530,20 @@
           "local_topology_f1": 1.0,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -1739,22 +1558,15 @@
               "local_match": true
             },
             {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
+              "generated": "collectRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
+              "generated": "verifyRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -1768,14 +1580,14 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
+              "generated": "handlePayment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
+              "generated": "scheduleShipment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -1793,18 +1605,15 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
-              "similarity": 1.0,
-              "local_match": true
             }
           ],
           "edge_matches": [
             [
-              "arrangeShipment",
+              "collectRequest",
+              "verifyRequest"
+            ],
+            [
+              "handlePayment",
               "parallelJoin"
             ],
             [
@@ -1813,35 +1622,27 @@
             ],
             [
               "parallelFork",
-              "arrangeShipment"
+              "handlePayment"
             ],
             [
               "parallelFork",
-              "processPayment"
+              "scheduleShipment"
             ],
             [
               "parallelJoin",
               "notifyCustomer"
             ],
             [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "receiveRequest",
-              "validateRequest"
-            ],
-            [
               "rejectRequest",
               "done"
             ],
             [
-              "start",
-              "receiveRequest"
+              "scheduleShipment",
+              "parallelJoin"
             ],
             [
-              "validateRequest",
-              "validityDecision"
+              "start",
+              "collectRequest"
             ],
             [
               "validityDecision",
@@ -1850,6 +1651,10 @@
             [
               "validityDecision",
               "rejectRequest"
+            ],
+            [
+              "verifyRequest",
+              "validityDecision"
             ]
           ],
           "gold_node_count": 11,
@@ -1894,18 +1699,12 @@
     "13": {
       "case": 13,
       "modification": "Opposite action semantics (cancelPayment)",
-      "file": "case_13_opposite_action.sysml",
+      "file": "case_13_opposite_action_semantics.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (5.sysml line : 18 column : 9)",
-            "ERROR:no viable alternative at input 'then' (5.sysml line : 18 column : 31)",
-            "ERROR:mismatched input 'if' expecting '}' (5.sysml line : 19 column : 13)",
-            "ERROR:no viable alternative at input 'then' (5.sysml line : 19 column : 24)",
-            "ERROR:missing EOF at 'else' (5.sysml line : 20 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -1913,33 +1712,15 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 18,
-          "original": "first validateRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first validateRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 28,
-          "original": "first cancelPayment then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first cancelPayment then parallelJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
-          "arrangeShipment",
           "cancelPayment",
+          "collectRequest",
           "notifyCustomer",
-          "receiveRequest",
           "rejectRequest",
-          "validateRequest"
+          "scheduleShipment",
+          "verifyRequest"
         ],
         "decisions": [
           "validityDecision"
@@ -1966,12 +1747,12 @@
         ],
         "edges": [
           [
-            "arrangeShipment",
+            "cancelPayment",
             "parallelJoin"
           ],
           [
-            "cancelPayment",
-            "parallelJoin"
+            "collectRequest",
+            "verifyRequest"
           ],
           [
             "notifyCustomer",
@@ -1979,31 +1760,27 @@
           ],
           [
             "parallelFork",
-            "arrangeShipment"
+            "cancelPayment"
           ],
           [
             "parallelFork",
-            "cancelPayment"
+            "scheduleShipment"
           ],
           [
             "parallelJoin",
             "notifyCustomer"
           ],
           [
-            "receiveRequest",
-            "validateRequest"
-          ],
-          [
             "rejectRequest",
             "done"
           ],
           [
-            "start",
-            "receiveRequest"
+            "scheduleShipment",
+            "parallelJoin"
           ],
           [
-            "validateRequest",
-            "validityDecision"
+            "start",
+            "collectRequest"
           ],
           [
             "validityDecision",
@@ -2012,52 +1789,15 @@
           [
             "validityDecision",
             "rejectRequest"
+          ],
+          [
+            "verifyRequest",
+            "validityDecision"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "cancelPayment",
-              "parallelJoin"
-            ],
-            [
-              "validateRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "rejectRequest"
-                ],
-                [
-                  "if",
-                  "parallelFork"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -2071,11 +1811,11 @@
             "notifyCustomer": "notify customer"
           },
           "generated_texts": {
-            "receiveRequest": "receive request",
-            "validateRequest": "validate request",
+            "collectRequest": "collect request",
+            "verifyRequest": "verify request",
             "rejectRequest": "reject request",
             "cancelPayment": "cancel payment",
-            "arrangeShipment": "arrange shipment",
+            "scheduleShipment": "schedule shipment",
             "notifyCustomer": "notify customer"
           },
           "similarity_matrix": {
@@ -2088,60 +1828,60 @@
               "notifyCustomer"
             ],
             "cols_generated": [
-              "receiveRequest",
-              "validateRequest",
+              "collectRequest",
+              "verifyRequest",
               "rejectRequest",
               "cancelPayment",
-              "arrangeShipment",
+              "scheduleShipment",
               "notifyCustomer"
             ],
             "values": [
               [
-                1.0,
-                0.5535029768943787,
+                0.6977490186691284,
+                0.6683629751205444,
                 0.598484992980957,
                 0.17934000492095947,
-                0.19723999500274658,
+                0.1943099945783615,
                 0.37463000416755676
               ],
               [
-                0.5535029768943787,
-                1.0,
+                0.4446380138397217,
+                0.8110470175743103,
                 0.628616988658905,
                 0.06720899790525436,
-                0.05782900005578995,
+                0.0883679986000061,
                 0.19629499316215515
               ],
               [
-                0.598484992980957,
-                0.628616988658905,
+                0.4821929931640625,
+                0.6264070272445679,
                 1.0,
                 0.29430699348449707,
-                0.056070998311042786,
+                0.039409998804330826,
                 0.15995199978351593
               ],
               [
-                0.36866700649261475,
-                0.2173140048980713,
+                0.3689959943294525,
+                0.2907220125198364,
                 0.20750099420547485,
                 0.5941399931907654,
-                0.17520299553871155,
+                0.13934199512004852,
                 0.20840199291706085
               ],
               [
-                0.19723999500274658,
-                0.05782900005578995,
+                0.21350300312042236,
+                0.07370299845933914,
                 0.056070998311042786,
                 0.09793400019407272,
-                1.0,
+                0.7997710108757019,
                 0.18014700710773468
               ],
               [
-                0.37463000416755676,
-                0.19629499316215515,
+                0.24049599468708038,
+                0.2631320059299469,
                 0.15995199978351593,
                 0.2891409993171692,
-                0.18014700710773468,
+                0.20451800525188446,
                 1.0
               ]
             ]
@@ -2149,13 +1889,13 @@
           "hungarian_pairs": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -2169,8 +1909,8 @@
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -2181,13 +1921,13 @@
           "accepted_matches": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -2201,8 +1941,8 @@
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -2210,10 +1950,10 @@
               "similarity": 1.0
             }
           ],
-          "matched_similarity_sum": 5.594140112400055,
-          "precision": 0.9323566854000092,
-          "recall": 0.9323566854000092,
-          "f1": 0.9323566854000092
+          "matched_similarity_sum": 4.902706801891327,
+          "precision": 0.8171178003152212,
+          "recall": 0.8171178003152212,
+          "f1": 0.8171178003152211
         },
         "workflow": {
           "flow_similarity": 1.0,
@@ -2243,7 +1983,7 @@
               "receiveRequest"
             ],
             "generated": [
-              "receiveRequest"
+              "collectRequest"
             ]
           },
           "end_flow_details": {
@@ -2265,54 +2005,54 @@
             "f1": 1.0,
             "gold_edges": [
               [
-                "arrangeShipment",
-                "notifyCustomer"
-              ],
-              [
                 "cancelPayment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "collectRequest",
+                "verifyRequest"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
+                "scheduleShipment",
+                "notifyCustomer"
               ],
               [
-                "validateRequest",
+                "verifyRequest",
                 "cancelPayment"
               ],
               [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ],
             "generated_edges": [
               [
-                "arrangeShipment",
-                "notifyCustomer"
-              ],
-              [
                 "cancelPayment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "collectRequest",
+                "verifyRequest"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
+                "scheduleShipment",
+                "notifyCustomer"
               ],
               [
-                "validateRequest",
+                "verifyRequest",
                 "cancelPayment"
               ],
               [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ]
           },
@@ -2354,6 +2094,20 @@
           "local_topology_f1": 1.0,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -2368,22 +2122,15 @@
               "local_match": true
             },
             {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
+              "generated": "collectRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
+              "generated": "verifyRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -2404,7 +2151,7 @@
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
+              "generated": "scheduleShipment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -2422,23 +2169,16 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
-              "similarity": 1.0,
-              "local_match": true
             }
           ],
           "edge_matches": [
             [
-              "arrangeShipment",
+              "cancelPayment",
               "parallelJoin"
             ],
             [
-              "cancelPayment",
-              "parallelJoin"
+              "collectRequest",
+              "verifyRequest"
             ],
             [
               "notifyCustomer",
@@ -2446,31 +2186,27 @@
             ],
             [
               "parallelFork",
-              "arrangeShipment"
+              "cancelPayment"
             ],
             [
               "parallelFork",
-              "cancelPayment"
+              "scheduleShipment"
             ],
             [
               "parallelJoin",
               "notifyCustomer"
             ],
             [
-              "receiveRequest",
-              "validateRequest"
-            ],
-            [
               "rejectRequest",
               "done"
             ],
             [
-              "start",
-              "receiveRequest"
+              "scheduleShipment",
+              "parallelJoin"
             ],
             [
-              "validateRequest",
-              "validityDecision"
+              "start",
+              "collectRequest"
             ],
             [
               "validityDecision",
@@ -2479,6 +2215,10 @@
             [
               "validityDecision",
               "rejectRequest"
+            ],
+            [
+              "verifyRequest",
+              "validityDecision"
             ]
           ],
           "gold_node_count": 11,
@@ -2523,18 +2263,12 @@
     "14": {
       "case": 14,
       "modification": "Extra intermediate action",
-      "file": "case_14_extra_intermediate.sysml",
+      "file": "case_14_extra_intermediate_action.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (6.sysml line : 20 column : 9)",
-            "ERROR:no viable alternative at input 'then' (6.sysml line : 20 column : 31)",
-            "ERROR:mismatched input 'if' expecting '}' (6.sysml line : 21 column : 13)",
-            "ERROR:no viable alternative at input 'then' (6.sysml line : 21 column : 24)",
-            "ERROR:missing EOF at 'else' (6.sysml line : 22 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -2542,34 +2276,16 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 20,
-          "original": "first validateRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first validateRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 30,
-          "original": "first processPayment then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first processPayment then parallelJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
-          "arrangeShipment",
+          "collectRequest",
+          "handlePayment",
           "notifyCustomer",
-          "processPayment",
-          "receiveRequest",
           "rejectRequest",
           "saveDocuments",
-          "validateRequest"
+          "scheduleShipment",
+          "verifyRequest"
         ],
         "decisions": [
           "validityDecision"
@@ -2596,7 +2312,11 @@
         ],
         "edges": [
           [
-            "arrangeShipment",
+            "collectRequest",
+            "saveDocuments"
+          ],
+          [
+            "handlePayment",
             "parallelJoin"
           ],
           [
@@ -2605,23 +2325,15 @@
           ],
           [
             "parallelFork",
-            "arrangeShipment"
+            "handlePayment"
           ],
           [
             "parallelFork",
-            "processPayment"
+            "scheduleShipment"
           ],
           [
             "parallelJoin",
             "notifyCustomer"
-          ],
-          [
-            "processPayment",
-            "parallelJoin"
-          ],
-          [
-            "receiveRequest",
-            "saveDocuments"
           ],
           [
             "rejectRequest",
@@ -2629,15 +2341,15 @@
           ],
           [
             "saveDocuments",
-            "validateRequest"
+            "verifyRequest"
+          ],
+          [
+            "scheduleShipment",
+            "parallelJoin"
           ],
           [
             "start",
-            "receiveRequest"
-          ],
-          [
-            "validateRequest",
-            "validityDecision"
+            "collectRequest"
           ],
           [
             "validityDecision",
@@ -2646,52 +2358,15 @@
           [
             "validityDecision",
             "rejectRequest"
+          ],
+          [
+            "verifyRequest",
+            "validityDecision"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "validateRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "rejectRequest"
-                ],
-                [
-                  "if",
-                  "parallelFork"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -2705,13 +2380,13 @@
             "notifyCustomer": "notify customer"
           },
           "generated_texts": {
-            "receiveRequest": "receive request",
-            "saveDocuments": "save documents",
-            "validateRequest": "validate request",
+            "collectRequest": "collect request",
+            "verifyRequest": "verify request",
             "rejectRequest": "reject request",
-            "processPayment": "process payment",
-            "arrangeShipment": "arrange shipment",
-            "notifyCustomer": "notify customer"
+            "handlePayment": "handle payment",
+            "scheduleShipment": "schedule shipment",
+            "notifyCustomer": "notify customer",
+            "saveDocuments": "save documents"
           },
           "similarity_matrix": {
             "rows_gold": [
@@ -2723,81 +2398,81 @@
               "notifyCustomer"
             ],
             "cols_generated": [
-              "receiveRequest",
-              "saveDocuments",
-              "validateRequest",
+              "collectRequest",
+              "verifyRequest",
               "rejectRequest",
-              "processPayment",
-              "arrangeShipment",
-              "notifyCustomer"
+              "handlePayment",
+              "scheduleShipment",
+              "notifyCustomer",
+              "saveDocuments"
             ],
             "values": [
               [
-                1.0,
-                0.010699000209569931,
-                0.5535029768943787,
+                0.6977490186691284,
+                0.6683629751205444,
                 0.598484992980957,
-                0.36866700649261475,
-                0.19723999500274658,
-                0.37463000416755676
-              ],
-              [
-                0.5535029768943787,
-                0.09170500189065933,
-                1.0,
-                0.628616988658905,
-                0.2173140048980713,
-                0.05782900005578995,
-                0.19629499316215515
-              ],
-              [
-                0.598484992980957,
-                0.0,
-                0.628616988658905,
-                1.0,
-                0.20750099420547485,
-                0.056070998311042786,
-                0.15995199978351593
-              ],
-              [
-                0.36866700649261475,
-                0.08692900091409683,
-                0.2173140048980713,
-                0.20750099420547485,
-                1.0,
-                0.17520299553871155,
-                0.20840199291706085
-              ],
-              [
-                0.19723999500274658,
-                0.09841799736022949,
-                0.05782900005578995,
-                0.056070998311042786,
-                0.17520299553871155,
-                1.0,
-                0.18014700710773468
-              ],
-              [
+                0.24588200449943542,
+                0.1943099945783615,
                 0.37463000416755676,
-                0.08315200358629227,
+                0.010699000209569931
+              ],
+              [
+                0.4446380138397217,
+                0.8110470175743103,
+                0.628616988658905,
+                0.10861299932003021,
+                0.0883679986000061,
                 0.19629499316215515,
+                0.09170500189065933
+              ],
+              [
+                0.4821929931640625,
+                0.6264070272445679,
+                1.0,
+                0.20946800708770752,
+                0.039409998804330826,
                 0.15995199978351593,
+                0.0
+              ],
+              [
+                0.3689959943294525,
+                0.2907220125198364,
+                0.20750099420547485,
+                0.8020150065422058,
+                0.13934199512004852,
                 0.20840199291706085,
+                0.08692900091409683
+              ],
+              [
+                0.21350300312042236,
+                0.07370299845933914,
+                0.056070998311042786,
+                0.17358499765396118,
+                0.7997710108757019,
                 0.18014700710773468,
-                1.0
+                0.09841799736022949
+              ],
+              [
+                0.24049599468708038,
+                0.2631320059299469,
+                0.15995199978351593,
+                0.25021299719810486,
+                0.20451800525188446,
+                1.0,
+                0.08315200358629227
               ]
             ]
           },
           "hungarian_pairs": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -2806,13 +2481,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -2823,13 +2498,13 @@
           "accepted_matches": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -2838,13 +2513,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -2852,10 +2527,10 @@
               "similarity": 1.0
             }
           ],
-          "matched_similarity_sum": 6.0,
-          "precision": 0.8571428571428571,
-          "recall": 1.0,
-          "f1": 0.923076923076923
+          "matched_similarity_sum": 5.110581278800964,
+          "precision": 0.7300830398287091,
+          "recall": 0.8517635464668274,
+          "f1": 0.7862432736616868
         },
         "workflow": {
           "flow_similarity": 1.0,
@@ -2885,7 +2560,7 @@
               "receiveRequest"
             ],
             "generated": [
-              "receiveRequest"
+              "collectRequest"
             ]
           },
           "end_flow_details": {
@@ -2907,54 +2582,54 @@
             "f1": 1.0,
             "gold_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ],
             "generated_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ]
           },
@@ -2996,6 +2671,20 @@
           "local_topology_f1": 0.9565217391304348,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -3010,22 +2699,15 @@
               "local_match": true
             },
             {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
+              "generated": "collectRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
+              "generated": "verifyRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -3039,14 +2721,14 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
+              "generated": "handlePayment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
+              "generated": "scheduleShipment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -3064,18 +2746,11 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
-              "similarity": 1.0,
-              "local_match": true
             }
           ],
           "edge_matches": [
             [
-              "arrangeShipment",
+              "handlePayment",
               "parallelJoin"
             ],
             [
@@ -3084,31 +2759,27 @@
             ],
             [
               "parallelFork",
-              "arrangeShipment"
+              "handlePayment"
             ],
             [
               "parallelFork",
-              "processPayment"
+              "scheduleShipment"
             ],
             [
               "parallelJoin",
               "notifyCustomer"
             ],
             [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
               "rejectRequest",
               "done"
             ],
             [
-              "start",
-              "receiveRequest"
+              "scheduleShipment",
+              "parallelJoin"
             ],
             [
-              "validateRequest",
-              "validityDecision"
+              "start",
+              "collectRequest"
             ],
             [
               "validityDecision",
@@ -3117,6 +2788,10 @@
             [
               "validityDecision",
               "rejectRequest"
+            ],
+            [
+              "verifyRequest",
+              "validityDecision"
             ]
           ],
           "gold_node_count": 11,
@@ -3163,16 +2838,10 @@
       "modification": "Incorrect execution dependencies",
       "file": "case_15_incorrect_dependencies.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (7.sysml line : 18 column : 9)",
-            "ERROR:no viable alternative at input 'then' (7.sysml line : 18 column : 30)",
-            "ERROR:mismatched input 'if' expecting '}' (7.sysml line : 19 column : 13)",
-            "ERROR:no viable alternative at input 'then' (7.sysml line : 19 column : 24)",
-            "ERROR:missing EOF at 'else' (7.sysml line : 20 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -3180,33 +2849,15 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 18,
-          "original": "first receiveRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first receiveRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 28,
-          "original": "first processPayment then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first processPayment then parallelJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
-          "arrangeShipment",
+          "collectRequest",
+          "handlePayment",
           "notifyCustomer",
-          "processPayment",
-          "receiveRequest",
           "rejectRequest",
-          "validateRequest"
+          "scheduleShipment",
+          "verifyRequest"
         ],
         "decisions": [
           "validityDecision"
@@ -3233,7 +2884,11 @@
         ],
         "edges": [
           [
-            "arrangeShipment",
+            "collectRequest",
+            "validityDecision"
+          ],
+          [
+            "handlePayment",
             "parallelJoin"
           ],
           [
@@ -3242,35 +2897,27 @@
           ],
           [
             "parallelFork",
-            "arrangeShipment"
+            "handlePayment"
           ],
           [
             "parallelFork",
-            "processPayment"
+            "scheduleShipment"
           ],
           [
             "parallelJoin",
             "notifyCustomer"
           ],
           [
-            "processPayment",
-            "parallelJoin"
-          ],
-          [
-            "receiveRequest",
-            "validityDecision"
-          ],
-          [
             "rejectRequest",
             "done"
           ],
           [
-            "start",
-            "validateRequest"
+            "scheduleShipment",
+            "parallelJoin"
           ],
           [
-            "validateRequest",
-            "receiveRequest"
+            "start",
+            "verifyRequest"
           ],
           [
             "validityDecision",
@@ -3279,52 +2926,15 @@
           [
             "validityDecision",
             "rejectRequest"
+          ],
+          [
+            "verifyRequest",
+            "collectRequest"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "receiveRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "rejectRequest"
-                ],
-                [
-                  "if",
-                  "parallelFork"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -3338,11 +2948,11 @@
             "notifyCustomer": "notify customer"
           },
           "generated_texts": {
-            "receiveRequest": "receive request",
-            "validateRequest": "validate request",
+            "collectRequest": "collect request",
+            "verifyRequest": "verify request",
             "rejectRequest": "reject request",
-            "processPayment": "process payment",
-            "arrangeShipment": "arrange shipment",
+            "handlePayment": "handle payment",
+            "scheduleShipment": "schedule shipment",
             "notifyCustomer": "notify customer"
           },
           "similarity_matrix": {
@@ -3355,60 +2965,60 @@
               "notifyCustomer"
             ],
             "cols_generated": [
-              "receiveRequest",
-              "validateRequest",
+              "collectRequest",
+              "verifyRequest",
               "rejectRequest",
-              "processPayment",
-              "arrangeShipment",
+              "handlePayment",
+              "scheduleShipment",
               "notifyCustomer"
             ],
             "values": [
               [
-                1.0,
-                0.5535029768943787,
+                0.6977490186691284,
+                0.6683629751205444,
                 0.598484992980957,
-                0.36866700649261475,
-                0.19723999500274658,
+                0.24588200449943542,
+                0.1943099945783615,
                 0.37463000416755676
               ],
               [
-                0.5535029768943787,
-                1.0,
+                0.4446380138397217,
+                0.8110470175743103,
                 0.628616988658905,
-                0.2173140048980713,
-                0.05782900005578995,
+                0.10861299932003021,
+                0.0883679986000061,
                 0.19629499316215515
               ],
               [
-                0.598484992980957,
-                0.628616988658905,
+                0.4821929931640625,
+                0.6264070272445679,
                 1.0,
-                0.20750099420547485,
-                0.056070998311042786,
+                0.20946800708770752,
+                0.039409998804330826,
                 0.15995199978351593
               ],
               [
-                0.36866700649261475,
-                0.2173140048980713,
+                0.3689959943294525,
+                0.2907220125198364,
                 0.20750099420547485,
-                1.0,
-                0.17520299553871155,
+                0.8020150065422058,
+                0.13934199512004852,
                 0.20840199291706085
               ],
               [
-                0.19723999500274658,
-                0.05782900005578995,
+                0.21350300312042236,
+                0.07370299845933914,
                 0.056070998311042786,
-                0.17520299553871155,
-                1.0,
+                0.17358499765396118,
+                0.7997710108757019,
                 0.18014700710773468
               ],
               [
-                0.37463000416755676,
-                0.19629499316215515,
+                0.24049599468708038,
+                0.2631320059299469,
                 0.15995199978351593,
-                0.20840199291706085,
-                0.18014700710773468,
+                0.25021299719810486,
+                0.20451800525188446,
                 1.0
               ]
             ]
@@ -3416,13 +3026,13 @@
           "hungarian_pairs": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -3431,13 +3041,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -3448,13 +3058,13 @@
           "accepted_matches": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -3463,13 +3073,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -3477,10 +3087,10 @@
               "similarity": 1.0
             }
           ],
-          "matched_similarity_sum": 6.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
+          "matched_similarity_sum": 5.110581278800964,
+          "precision": 0.8517635464668274,
+          "recall": 0.8517635464668274,
+          "f1": 0.8517635464668274
         },
         "workflow": {
           "flow_similarity": 0.7222222222222222,
@@ -3510,7 +3120,7 @@
               "receiveRequest"
             ],
             "generated": [
-              "validateRequest"
+              "verifyRequest"
             ]
           },
           "end_flow_details": {
@@ -3532,54 +3142,54 @@
             "f1": 0.3333333333333333,
             "gold_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ],
             "generated_edges": [
               [
-                "arrangeShipment",
-                "notifyCustomer"
+                "collectRequest",
+                "handlePayment"
               ],
               [
-                "processPayment",
-                "notifyCustomer"
-              ],
-              [
-                "receiveRequest",
-                "arrangeShipment"
-              ],
-              [
-                "receiveRequest",
-                "processPayment"
-              ],
-              [
-                "receiveRequest",
+                "collectRequest",
                 "rejectRequest"
               ],
               [
-                "validateRequest",
-                "receiveRequest"
+                "collectRequest",
+                "scheduleShipment"
+              ],
+              [
+                "handlePayment",
+                "notifyCustomer"
+              ],
+              [
+                "scheduleShipment",
+                "notifyCustomer"
+              ],
+              [
+                "verifyRequest",
+                "collectRequest"
               ]
             ]
           },
@@ -3621,6 +3231,20 @@
           "local_topology_f1": 1.0,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -3635,22 +3259,15 @@
               "local_match": true
             },
             {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
               "gold": "receiveRequest",
-              "generated": "validateRequest",
+              "generated": "verifyRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "validateRequest",
-              "generated": "receiveRequest",
+              "generated": "collectRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -3664,14 +3281,14 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
+              "generated": "handlePayment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
+              "generated": "scheduleShipment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -3689,18 +3306,15 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
-              "similarity": 1.0,
-              "local_match": true
             }
           ],
           "edge_matches": [
             [
-              "arrangeShipment",
+              "collectRequest",
+              "validityDecision"
+            ],
+            [
+              "handlePayment",
               "parallelJoin"
             ],
             [
@@ -3709,35 +3323,27 @@
             ],
             [
               "parallelFork",
-              "arrangeShipment"
+              "handlePayment"
             ],
             [
               "parallelFork",
-              "processPayment"
+              "scheduleShipment"
             ],
             [
               "parallelJoin",
               "notifyCustomer"
             ],
             [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "receiveRequest",
-              "validityDecision"
-            ],
-            [
               "rejectRequest",
               "done"
             ],
             [
-              "start",
-              "validateRequest"
+              "scheduleShipment",
+              "parallelJoin"
             ],
             [
-              "validateRequest",
-              "receiveRequest"
+              "start",
+              "verifyRequest"
             ],
             [
               "validityDecision",
@@ -3746,6 +3352,10 @@
             [
               "validityDecision",
               "rejectRequest"
+            ],
+            [
+              "verifyRequest",
+              "collectRequest"
             ]
           ],
           "gold_node_count": 11,
@@ -3790,18 +3400,12 @@
     "16": {
       "case": 16,
       "modification": "Notification inside parallel branch",
-      "file": "case_16_notification_in_branch.sysml",
+      "file": "case_16_notification_before_synchronization.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (8.sysml line : 18 column : 9)",
-            "ERROR:no viable alternative at input 'then' (8.sysml line : 18 column : 31)",
-            "ERROR:mismatched input 'if' expecting '}' (8.sysml line : 19 column : 13)",
-            "ERROR:no viable alternative at input 'then' (8.sysml line : 19 column : 24)",
-            "ERROR:missing EOF at 'else' (8.sysml line : 20 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -3809,33 +3413,15 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 18,
-          "original": "first validateRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first validateRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 29,
-          "original": "first notifyCustomer then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first notifyCustomer then parallelJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
-          "arrangeShipment",
+          "collectRequest",
+          "handlePayment",
           "notifyCustomer",
-          "processPayment",
-          "receiveRequest",
           "rejectRequest",
-          "validateRequest"
+          "scheduleShipment",
+          "verifyRequest"
         ],
         "decisions": [
           "validityDecision"
@@ -3862,8 +3448,12 @@
         ],
         "edges": [
           [
-            "arrangeShipment",
-            "parallelJoin"
+            "collectRequest",
+            "verifyRequest"
+          ],
+          [
+            "handlePayment",
+            "notifyCustomer"
           ],
           [
             "notifyCustomer",
@@ -3871,35 +3461,27 @@
           ],
           [
             "parallelFork",
-            "arrangeShipment"
+            "handlePayment"
           ],
           [
             "parallelFork",
-            "processPayment"
+            "scheduleShipment"
           ],
           [
             "parallelJoin",
             "done"
           ],
           [
-            "processPayment",
-            "notifyCustomer"
-          ],
-          [
-            "receiveRequest",
-            "validateRequest"
-          ],
-          [
             "rejectRequest",
             "done"
           ],
           [
-            "start",
-            "receiveRequest"
+            "scheduleShipment",
+            "parallelJoin"
           ],
           [
-            "validateRequest",
-            "validityDecision"
+            "start",
+            "collectRequest"
           ],
           [
             "validityDecision",
@@ -3908,52 +3490,15 @@
           [
             "validityDecision",
             "rejectRequest"
+          ],
+          [
+            "verifyRequest",
+            "validityDecision"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "notifyCustomer",
-              "parallelJoin"
-            ],
-            [
-              "validateRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "rejectRequest"
-                ],
-                [
-                  "if",
-                  "parallelFork"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -3967,11 +3512,11 @@
             "notifyCustomer": "notify customer"
           },
           "generated_texts": {
-            "receiveRequest": "receive request",
-            "validateRequest": "validate request",
+            "collectRequest": "collect request",
+            "verifyRequest": "verify request",
             "rejectRequest": "reject request",
-            "processPayment": "process payment",
-            "arrangeShipment": "arrange shipment",
+            "handlePayment": "handle payment",
+            "scheduleShipment": "schedule shipment",
             "notifyCustomer": "notify customer"
           },
           "similarity_matrix": {
@@ -3984,60 +3529,60 @@
               "notifyCustomer"
             ],
             "cols_generated": [
-              "receiveRequest",
-              "validateRequest",
+              "collectRequest",
+              "verifyRequest",
               "rejectRequest",
-              "processPayment",
-              "arrangeShipment",
+              "handlePayment",
+              "scheduleShipment",
               "notifyCustomer"
             ],
             "values": [
               [
-                1.0,
-                0.5535029768943787,
+                0.6977490186691284,
+                0.6683629751205444,
                 0.598484992980957,
-                0.36866700649261475,
-                0.19723999500274658,
+                0.24588200449943542,
+                0.1943099945783615,
                 0.37463000416755676
               ],
               [
-                0.5535029768943787,
-                1.0,
+                0.4446380138397217,
+                0.8110470175743103,
                 0.628616988658905,
-                0.2173140048980713,
-                0.05782900005578995,
+                0.10861299932003021,
+                0.0883679986000061,
                 0.19629499316215515
               ],
               [
-                0.598484992980957,
-                0.628616988658905,
+                0.4821929931640625,
+                0.6264070272445679,
                 1.0,
-                0.20750099420547485,
-                0.056070998311042786,
+                0.20946800708770752,
+                0.039409998804330826,
                 0.15995199978351593
               ],
               [
-                0.36866700649261475,
-                0.2173140048980713,
+                0.3689959943294525,
+                0.2907220125198364,
                 0.20750099420547485,
-                1.0,
-                0.17520299553871155,
+                0.8020150065422058,
+                0.13934199512004852,
                 0.20840199291706085
               ],
               [
-                0.19723999500274658,
-                0.05782900005578995,
+                0.21350300312042236,
+                0.07370299845933914,
                 0.056070998311042786,
-                0.17520299553871155,
-                1.0,
+                0.17358499765396118,
+                0.7997710108757019,
                 0.18014700710773468
               ],
               [
-                0.37463000416755676,
-                0.19629499316215515,
+                0.24049599468708038,
+                0.2631320059299469,
                 0.15995199978351593,
-                0.20840199291706085,
-                0.18014700710773468,
+                0.25021299719810486,
+                0.20451800525188446,
                 1.0
               ]
             ]
@@ -4045,13 +3590,13 @@
           "hungarian_pairs": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -4060,13 +3605,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -4077,13 +3622,13 @@
           "accepted_matches": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -4092,13 +3637,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -4106,10 +3651,10 @@
               "similarity": 1.0
             }
           ],
-          "matched_similarity_sum": 6.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
+          "matched_similarity_sum": 5.110581278800964,
+          "precision": 0.8517635464668274,
+          "recall": 0.8517635464668274,
+          "f1": 0.8517635464668274
         },
         "workflow": {
           "flow_similarity": 0.7765151515151515,
@@ -4139,7 +3684,7 @@
               "receiveRequest"
             ],
             "generated": [
-              "receiveRequest"
+              "collectRequest"
             ]
           },
           "end_flow_details": {
@@ -4161,50 +3706,50 @@
             "f1": 0.9090909090909091,
             "gold_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ],
             "generated_edges": [
               [
-                "processPayment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ]
           },
@@ -4246,6 +3791,20 @@
           "local_topology_f1": 0.6363636363636364,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 0.8,
+              "local_match": false
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -4260,22 +3819,15 @@
               "local_match": true
             },
             {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
+              "generated": "collectRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
+              "generated": "verifyRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -4289,14 +3841,14 @@
             },
             {
               "gold": "processPayment",
-              "generated": "arrangeShipment",
+              "generated": "scheduleShipment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "arrangeShipment",
-              "generated": "processPayment",
+              "generated": "handlePayment",
               "type": "ACTION",
               "similarity": 0.8,
               "local_match": false
@@ -4314,43 +3866,32 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
-              "similarity": 0.8,
-              "local_match": false
             }
           ],
           "edge_matches": [
             [
-              "arrangeShipment",
-              "parallelJoin"
+              "collectRequest",
+              "verifyRequest"
             ],
             [
               "parallelFork",
-              "arrangeShipment"
+              "handlePayment"
             ],
             [
               "parallelFork",
-              "processPayment"
-            ],
-            [
-              "receiveRequest",
-              "validateRequest"
+              "scheduleShipment"
             ],
             [
               "rejectRequest",
               "done"
             ],
             [
-              "start",
-              "receiveRequest"
+              "scheduleShipment",
+              "parallelJoin"
             ],
             [
-              "validateRequest",
-              "validityDecision"
+              "start",
+              "collectRequest"
             ],
             [
               "validityDecision",
@@ -4359,6 +3900,10 @@
             [
               "validityDecision",
               "rejectRequest"
+            ],
+            [
+              "verifyRequest",
+              "validityDecision"
             ]
           ],
           "gold_node_count": 11,
@@ -4405,16 +3950,10 @@
       "modification": "Incorrect synchronization",
       "file": "case_17_incorrect_synchronization.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (9.sysml line : 18 column : 9)",
-            "ERROR:no viable alternative at input 'then' (9.sysml line : 18 column : 31)",
-            "ERROR:mismatched input 'if' expecting '}' (9.sysml line : 19 column : 13)",
-            "ERROR:no viable alternative at input 'then' (9.sysml line : 19 column : 24)",
-            "ERROR:missing EOF at 'else' (9.sysml line : 20 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -4422,33 +3961,15 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 18,
-          "original": "first validateRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first validateRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 28,
-          "original": "first processPayment then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first processPayment then parallelJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
-          "arrangeShipment",
+          "collectRequest",
+          "handlePayment",
           "notifyCustomer",
-          "processPayment",
-          "receiveRequest",
           "rejectRequest",
-          "validateRequest"
+          "scheduleShipment",
+          "verifyRequest"
         ],
         "decisions": [
           "validityDecision"
@@ -4475,8 +3996,12 @@
         ],
         "edges": [
           [
-            "arrangeShipment",
-            "done"
+            "collectRequest",
+            "verifyRequest"
+          ],
+          [
+            "handlePayment",
+            "parallelJoin"
           ],
           [
             "notifyCustomer",
@@ -4484,35 +4009,27 @@
           ],
           [
             "parallelFork",
-            "arrangeShipment"
+            "handlePayment"
           ],
           [
             "parallelFork",
-            "processPayment"
+            "scheduleShipment"
           ],
           [
             "parallelJoin",
             "notifyCustomer"
           ],
           [
-            "processPayment",
-            "parallelJoin"
-          ],
-          [
-            "receiveRequest",
-            "validateRequest"
-          ],
-          [
             "rejectRequest",
             "done"
           ],
           [
-            "start",
-            "receiveRequest"
+            "scheduleShipment",
+            "done"
           ],
           [
-            "validateRequest",
-            "validityDecision"
+            "start",
+            "collectRequest"
           ],
           [
             "validityDecision",
@@ -4521,52 +4038,15 @@
           [
             "validityDecision",
             "rejectRequest"
+          ],
+          [
+            "verifyRequest",
+            "validityDecision"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "validateRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "rejectRequest"
-                ],
-                [
-                  "if",
-                  "parallelFork"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -4580,11 +4060,11 @@
             "notifyCustomer": "notify customer"
           },
           "generated_texts": {
-            "receiveRequest": "receive request",
-            "validateRequest": "validate request",
+            "collectRequest": "collect request",
+            "verifyRequest": "verify request",
             "rejectRequest": "reject request",
-            "processPayment": "process payment",
-            "arrangeShipment": "arrange shipment",
+            "handlePayment": "handle payment",
+            "scheduleShipment": "schedule shipment",
             "notifyCustomer": "notify customer"
           },
           "similarity_matrix": {
@@ -4597,60 +4077,60 @@
               "notifyCustomer"
             ],
             "cols_generated": [
-              "receiveRequest",
-              "validateRequest",
+              "collectRequest",
+              "verifyRequest",
               "rejectRequest",
-              "processPayment",
-              "arrangeShipment",
+              "handlePayment",
+              "scheduleShipment",
               "notifyCustomer"
             ],
             "values": [
               [
-                1.0,
-                0.5535029768943787,
+                0.6977490186691284,
+                0.6683629751205444,
                 0.598484992980957,
-                0.36866700649261475,
-                0.19723999500274658,
+                0.24588200449943542,
+                0.1943099945783615,
                 0.37463000416755676
               ],
               [
-                0.5535029768943787,
-                1.0,
+                0.4446380138397217,
+                0.8110470175743103,
                 0.628616988658905,
-                0.2173140048980713,
-                0.05782900005578995,
+                0.10861299932003021,
+                0.0883679986000061,
                 0.19629499316215515
               ],
               [
-                0.598484992980957,
-                0.628616988658905,
+                0.4821929931640625,
+                0.6264070272445679,
                 1.0,
-                0.20750099420547485,
-                0.056070998311042786,
+                0.20946800708770752,
+                0.039409998804330826,
                 0.15995199978351593
               ],
               [
-                0.36866700649261475,
-                0.2173140048980713,
+                0.3689959943294525,
+                0.2907220125198364,
                 0.20750099420547485,
-                1.0,
-                0.17520299553871155,
+                0.8020150065422058,
+                0.13934199512004852,
                 0.20840199291706085
               ],
               [
-                0.19723999500274658,
-                0.05782900005578995,
+                0.21350300312042236,
+                0.07370299845933914,
                 0.056070998311042786,
-                0.17520299553871155,
-                1.0,
+                0.17358499765396118,
+                0.7997710108757019,
                 0.18014700710773468
               ],
               [
-                0.37463000416755676,
-                0.19629499316215515,
+                0.24049599468708038,
+                0.2631320059299469,
                 0.15995199978351593,
-                0.20840199291706085,
-                0.18014700710773468,
+                0.25021299719810486,
+                0.20451800525188446,
                 1.0
               ]
             ]
@@ -4658,13 +4138,13 @@
           "hungarian_pairs": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -4673,13 +4153,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -4690,13 +4170,13 @@
           "accepted_matches": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -4705,13 +4185,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -4719,10 +4199,10 @@
               "similarity": 1.0
             }
           ],
-          "matched_similarity_sum": 6.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
+          "matched_similarity_sum": 5.110581278800964,
+          "precision": 0.8517635464668274,
+          "recall": 0.8517635464668274,
+          "f1": 0.8517635464668274
         },
         "workflow": {
           "flow_similarity": 0.9237373737373736,
@@ -4752,7 +4232,7 @@
               "receiveRequest"
             ],
             "generated": [
-              "receiveRequest"
+              "collectRequest"
             ]
           },
           "end_flow_details": {
@@ -4764,9 +4244,9 @@
               "rejectRequest"
             ],
             "generated": [
-              "arrangeShipment",
               "notifyCustomer",
-              "rejectRequest"
+              "rejectRequest",
+              "scheduleShipment"
             ]
           },
           "action_flow_details": {
@@ -4775,50 +4255,50 @@
             "f1": 0.9090909090909091,
             "gold_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ],
             "generated_edges": [
               [
-                "processPayment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ]
           },
@@ -4860,6 +4340,20 @@
           "local_topology_f1": 0.7272727272727273,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 0.6,
+              "local_match": false
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -4874,22 +4368,15 @@
               "local_match": true
             },
             {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
+              "generated": "collectRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
+              "generated": "verifyRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -4903,14 +4390,14 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
+              "generated": "handlePayment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
+              "generated": "scheduleShipment",
               "type": "ACTION",
               "similarity": 0.8,
               "local_match": false
@@ -4928,39 +4415,32 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
-              "similarity": 0.6,
-              "local_match": false
             }
           ],
           "edge_matches": [
+            [
+              "collectRequest",
+              "verifyRequest"
+            ],
+            [
+              "handlePayment",
+              "parallelJoin"
+            ],
             [
               "notifyCustomer",
               "done"
             ],
             [
               "parallelFork",
-              "arrangeShipment"
+              "handlePayment"
             ],
             [
               "parallelFork",
-              "processPayment"
+              "scheduleShipment"
             ],
             [
               "parallelJoin",
               "notifyCustomer"
-            ],
-            [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "receiveRequest",
-              "validateRequest"
             ],
             [
               "rejectRequest",
@@ -4968,11 +4448,7 @@
             ],
             [
               "start",
-              "receiveRequest"
-            ],
-            [
-              "validateRequest",
-              "validityDecision"
+              "collectRequest"
             ],
             [
               "validityDecision",
@@ -4981,6 +4457,10 @@
             [
               "validityDecision",
               "rejectRequest"
+            ],
+            [
+              "verifyRequest",
+              "validityDecision"
             ]
           ],
           "gold_node_count": 11,
@@ -5027,16 +4507,10 @@
       "modification": "Duplicated payment activity",
       "file": "case_18_duplicated_payment.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (10.sysml line : 19 column : 9)",
-            "ERROR:no viable alternative at input 'then' (10.sysml line : 19 column : 31)",
-            "ERROR:mismatched input 'if' expecting '}' (10.sysml line : 20 column : 13)",
-            "ERROR:no viable alternative at input 'then' (10.sysml line : 20 column : 24)",
-            "ERROR:missing EOF at 'else' (10.sysml line : 21 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -5044,34 +4518,16 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 19,
-          "original": "first validateRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first validateRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 30,
-          "original": "first reprocessPayment then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first reprocessPayment then parallelJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
-          "arrangeShipment",
+          "collectRequest",
+          "handlePayment",
           "notifyCustomer",
-          "processPayment",
-          "receiveRequest",
           "rejectRequest",
           "reprocessPayment",
-          "validateRequest"
+          "scheduleShipment",
+          "verifyRequest"
         ],
         "decisions": [
           "validityDecision"
@@ -5098,8 +4554,12 @@
         ],
         "edges": [
           [
-            "arrangeShipment",
-            "parallelJoin"
+            "collectRequest",
+            "verifyRequest"
+          ],
+          [
+            "handlePayment",
+            "reprocessPayment"
           ],
           [
             "notifyCustomer",
@@ -5107,23 +4567,15 @@
           ],
           [
             "parallelFork",
-            "arrangeShipment"
+            "handlePayment"
           ],
           [
             "parallelFork",
-            "processPayment"
+            "scheduleShipment"
           ],
           [
             "parallelJoin",
             "notifyCustomer"
-          ],
-          [
-            "processPayment",
-            "reprocessPayment"
-          ],
-          [
-            "receiveRequest",
-            "validateRequest"
           ],
           [
             "rejectRequest",
@@ -5134,12 +4586,12 @@
             "parallelJoin"
           ],
           [
-            "start",
-            "receiveRequest"
+            "scheduleShipment",
+            "parallelJoin"
           ],
           [
-            "validateRequest",
-            "validityDecision"
+            "start",
+            "collectRequest"
           ],
           [
             "validityDecision",
@@ -5148,52 +4600,15 @@
           [
             "validityDecision",
             "rejectRequest"
+          ],
+          [
+            "verifyRequest",
+            "validityDecision"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "reprocessPayment",
-              "parallelJoin"
-            ],
-            [
-              "validateRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "rejectRequest"
-                ],
-                [
-                  "if",
-                  "parallelFork"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -5207,13 +4622,13 @@
             "notifyCustomer": "notify customer"
           },
           "generated_texts": {
-            "receiveRequest": "receive request",
-            "validateRequest": "validate request",
+            "collectRequest": "collect request",
+            "verifyRequest": "verify request",
             "rejectRequest": "reject request",
-            "processPayment": "process payment",
-            "reprocessPayment": "reprocess payment",
-            "arrangeShipment": "arrange shipment",
-            "notifyCustomer": "notify customer"
+            "handlePayment": "handle payment",
+            "scheduleShipment": "schedule shipment",
+            "notifyCustomer": "notify customer",
+            "reprocessPayment": "reprocess payment"
           },
           "similarity_matrix": {
             "rows_gold": [
@@ -5225,81 +4640,81 @@
               "notifyCustomer"
             ],
             "cols_generated": [
-              "receiveRequest",
-              "validateRequest",
+              "collectRequest",
+              "verifyRequest",
               "rejectRequest",
-              "processPayment",
-              "reprocessPayment",
-              "arrangeShipment",
-              "notifyCustomer"
+              "handlePayment",
+              "scheduleShipment",
+              "notifyCustomer",
+              "reprocessPayment"
             ],
             "values": [
               [
-                1.0,
-                0.5535029768943787,
+                0.6977490186691284,
+                0.6683629751205444,
                 0.598484992980957,
-                0.36866700649261475,
-                0.20510099828243256,
-                0.19723999500274658,
-                0.37463000416755676
-              ],
-              [
-                0.5535029768943787,
-                1.0,
-                0.628616988658905,
-                0.2173140048980713,
-                0.0937580019235611,
-                0.05782900005578995,
-                0.19629499316215515
-              ],
-              [
-                0.598484992980957,
-                0.628616988658905,
-                1.0,
-                0.20750099420547485,
-                0.1678449958562851,
-                0.056070998311042786,
-                0.15995199978351593
-              ],
-              [
-                0.36866700649261475,
-                0.2173140048980713,
-                0.20750099420547485,
-                1.0,
-                0.6523000001907349,
-                0.17520299553871155,
-                0.20840199291706085
-              ],
-              [
-                0.19723999500274658,
-                0.05782900005578995,
-                0.056070998311042786,
-                0.17520299553871155,
-                0.09434899687767029,
-                1.0,
-                0.18014700710773468
-              ],
-              [
+                0.24588200449943542,
+                0.1943099945783615,
                 0.37463000416755676,
+                0.20510099828243256
+              ],
+              [
+                0.4446380138397217,
+                0.8110470175743103,
+                0.628616988658905,
+                0.10861299932003021,
+                0.0883679986000061,
                 0.19629499316215515,
+                0.0937580019235611
+              ],
+              [
+                0.4821929931640625,
+                0.6264070272445679,
+                1.0,
+                0.20946800708770752,
+                0.039409998804330826,
                 0.15995199978351593,
+                0.1678449958562851
+              ],
+              [
+                0.3689959943294525,
+                0.2907220125198364,
+                0.20750099420547485,
+                0.8020150065422058,
+                0.13934199512004852,
                 0.20840199291706085,
-                0.11122799664735794,
+                0.6523000001907349
+              ],
+              [
+                0.21350300312042236,
+                0.07370299845933914,
+                0.056070998311042786,
+                0.17358499765396118,
+                0.7997710108757019,
                 0.18014700710773468,
-                1.0
+                0.09434899687767029
+              ],
+              [
+                0.24049599468708038,
+                0.2631320059299469,
+                0.15995199978351593,
+                0.25021299719810486,
+                0.20451800525188446,
+                1.0,
+                0.11122799664735794
               ]
             ]
           },
           "hungarian_pairs": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -5308,13 +4723,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -5325,13 +4740,13 @@
           "accepted_matches": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -5340,13 +4755,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -5354,10 +4769,10 @@
               "similarity": 1.0
             }
           ],
-          "matched_similarity_sum": 6.0,
-          "precision": 0.8571428571428571,
-          "recall": 1.0,
-          "f1": 0.923076923076923
+          "matched_similarity_sum": 5.110581278800964,
+          "precision": 0.7300830398287091,
+          "recall": 0.8517635464668274,
+          "f1": 0.7862432736616868
         },
         "workflow": {
           "flow_similarity": 1.0,
@@ -5387,7 +4802,7 @@
               "receiveRequest"
             ],
             "generated": [
-              "receiveRequest"
+              "collectRequest"
             ]
           },
           "end_flow_details": {
@@ -5409,54 +4824,54 @@
             "f1": 1.0,
             "gold_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ],
             "generated_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ]
           },
@@ -5498,6 +4913,20 @@
           "local_topology_f1": 0.8695652173913043,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -5512,22 +4941,15 @@
               "local_match": true
             },
             {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
+              "generated": "collectRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
+              "generated": "verifyRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -5541,14 +4963,14 @@
             },
             {
               "gold": "processPayment",
-              "generated": "arrangeShipment",
+              "generated": "scheduleShipment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "arrangeShipment",
-              "generated": "processPayment",
+              "generated": "handlePayment",
               "type": "ACTION",
               "similarity": 0.8,
               "local_match": false
@@ -5566,19 +4988,12 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
-              "similarity": 1.0,
-              "local_match": true
             }
           ],
           "edge_matches": [
             [
-              "arrangeShipment",
-              "parallelJoin"
+              "collectRequest",
+              "verifyRequest"
             ],
             [
               "notifyCustomer",
@@ -5586,31 +5001,27 @@
             ],
             [
               "parallelFork",
-              "arrangeShipment"
+              "handlePayment"
             ],
             [
               "parallelFork",
-              "processPayment"
+              "scheduleShipment"
             ],
             [
               "parallelJoin",
               "notifyCustomer"
             ],
             [
-              "receiveRequest",
-              "validateRequest"
-            ],
-            [
               "rejectRequest",
               "done"
             ],
             [
-              "start",
-              "receiveRequest"
+              "scheduleShipment",
+              "parallelJoin"
             ],
             [
-              "validateRequest",
-              "validityDecision"
+              "start",
+              "collectRequest"
             ],
             [
               "validityDecision",
@@ -5619,6 +5030,10 @@
             [
               "validityDecision",
               "rejectRequest"
+            ],
+            [
+              "verifyRequest",
+              "validityDecision"
             ]
           ],
           "gold_node_count": 11,
@@ -5665,16 +5080,10 @@
       "modification": "Related but incorrect action (verifyPayment)",
       "file": "case_19_related_incorrect_action.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (11.sysml line : 18 column : 9)",
-            "ERROR:no viable alternative at input 'then' (11.sysml line : 18 column : 31)",
-            "ERROR:mismatched input 'if' expecting '}' (11.sysml line : 19 column : 13)",
-            "ERROR:no viable alternative at input 'then' (11.sysml line : 19 column : 24)",
-            "ERROR:missing EOF at 'else' (11.sysml line : 20 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -5682,33 +5091,15 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 18,
-          "original": "first validateRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first validateRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 28,
-          "original": "first verifyPayment then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first verifyPayment then parallelJoin;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
-          "arrangeShipment",
+          "collectRequest",
           "notifyCustomer",
-          "receiveRequest",
           "rejectRequest",
-          "validateRequest",
-          "verifyPayment"
+          "scheduleShipment",
+          "verifyPayment",
+          "verifyRequest"
         ],
         "decisions": [
           "validityDecision"
@@ -5735,8 +5126,8 @@
         ],
         "edges": [
           [
-            "arrangeShipment",
-            "parallelJoin"
+            "collectRequest",
+            "verifyRequest"
           ],
           [
             "notifyCustomer",
@@ -5744,7 +5135,7 @@
           ],
           [
             "parallelFork",
-            "arrangeShipment"
+            "scheduleShipment"
           ],
           [
             "parallelFork",
@@ -5755,20 +5146,16 @@
             "notifyCustomer"
           ],
           [
-            "receiveRequest",
-            "validateRequest"
-          ],
-          [
             "rejectRequest",
             "done"
           ],
           [
-            "start",
-            "receiveRequest"
+            "scheduleShipment",
+            "parallelJoin"
           ],
           [
-            "validateRequest",
-            "validityDecision"
+            "start",
+            "collectRequest"
           ],
           [
             "validityDecision",
@@ -5781,52 +5168,15 @@
           [
             "verifyPayment",
             "parallelJoin"
+          ],
+          [
+            "verifyRequest",
+            "validityDecision"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "validateRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ],
-            [
-              "verifyPayment",
-              "parallelJoin"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "rejectRequest"
-                ],
-                [
-                  "if",
-                  "parallelFork"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -5840,11 +5190,11 @@
             "notifyCustomer": "notify customer"
           },
           "generated_texts": {
-            "receiveRequest": "receive request",
-            "validateRequest": "validate request",
+            "collectRequest": "collect request",
+            "verifyRequest": "verify request",
             "rejectRequest": "reject request",
             "verifyPayment": "verify payment",
-            "arrangeShipment": "arrange shipment",
+            "scheduleShipment": "schedule shipment",
             "notifyCustomer": "notify customer"
           },
           "similarity_matrix": {
@@ -5857,60 +5207,60 @@
               "notifyCustomer"
             ],
             "cols_generated": [
-              "receiveRequest",
-              "validateRequest",
+              "collectRequest",
+              "verifyRequest",
               "rejectRequest",
               "verifyPayment",
-              "arrangeShipment",
+              "scheduleShipment",
               "notifyCustomer"
             ],
             "values": [
               [
-                1.0,
-                0.5535029768943787,
+                0.6977490186691284,
+                0.6683629751205444,
                 0.598484992980957,
                 0.33522099256515503,
-                0.19723999500274658,
+                0.1943099945783615,
                 0.37463000416755676
               ],
               [
-                0.5535029768943787,
-                1.0,
+                0.4446380138397217,
+                0.8110470175743103,
                 0.628616988658905,
                 0.42288199067115784,
-                0.05782900005578995,
+                0.0883679986000061,
                 0.19629499316215515
               ],
               [
-                0.598484992980957,
-                0.628616988658905,
+                0.4821929931640625,
+                0.6264070272445679,
                 1.0,
                 0.3013969957828522,
-                0.056070998311042786,
+                0.039409998804330826,
                 0.15995199978351593
               ],
               [
-                0.36866700649261475,
-                0.2173140048980713,
+                0.3689959943294525,
+                0.2907220125198364,
                 0.20750099420547485,
                 0.7104039788246155,
-                0.17520299553871155,
+                0.13934199512004852,
                 0.20840199291706085
               ],
               [
-                0.19723999500274658,
-                0.05782900005578995,
+                0.21350300312042236,
+                0.07370299845933914,
                 0.056070998311042786,
                 0.09790399670600891,
-                1.0,
+                0.7997710108757019,
                 0.18014700710773468
               ],
               [
-                0.37463000416755676,
-                0.19629499316215515,
+                0.24049599468708038,
+                0.2631320059299469,
                 0.15995199978351593,
                 0.29604700207710266,
-                0.18014700710773468,
+                0.20451800525188446,
                 1.0
               ]
             ]
@@ -5918,13 +5268,13 @@
           "hungarian_pairs": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -5938,8 +5288,8 @@
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -5950,13 +5300,13 @@
           "accepted_matches": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -5970,8 +5320,8 @@
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -5979,10 +5329,10 @@
               "similarity": 1.0
             }
           ],
-          "matched_similarity_sum": 5.710403501987457,
-          "precision": 0.9517339169979095,
-          "recall": 0.9517339169979095,
-          "f1": 0.9517339169979095
+          "matched_similarity_sum": 5.018970191478729,
+          "precision": 0.8364950319131216,
+          "recall": 0.8364950319131216,
+          "f1": 0.8364950319131216
         },
         "workflow": {
           "flow_similarity": 1.0,
@@ -6012,7 +5362,7 @@
               "receiveRequest"
             ],
             "generated": [
-              "receiveRequest"
+              "collectRequest"
             ]
           },
           "end_flow_details": {
@@ -6034,54 +5384,54 @@
             "f1": 1.0,
             "gold_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "scheduleShipment",
                 "notifyCustomer"
-              ],
-              [
-                "receiveRequest",
-                "validateRequest"
-              ],
-              [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "rejectRequest"
-              ],
-              [
-                "validateRequest",
-                "verifyPayment"
               ],
               [
                 "verifyPayment",
                 "notifyCustomer"
+              ],
+              [
+                "verifyRequest",
+                "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
+              ],
+              [
+                "verifyRequest",
+                "verifyPayment"
               ]
             ],
             "generated_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "scheduleShipment",
                 "notifyCustomer"
-              ],
-              [
-                "receiveRequest",
-                "validateRequest"
-              ],
-              [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "rejectRequest"
-              ],
-              [
-                "validateRequest",
-                "verifyPayment"
               ],
               [
                 "verifyPayment",
                 "notifyCustomer"
+              ],
+              [
+                "verifyRequest",
+                "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
+              ],
+              [
+                "verifyRequest",
+                "verifyPayment"
               ]
             ]
           },
@@ -6123,6 +5473,20 @@
           "local_topology_f1": 1.0,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -6137,22 +5501,15 @@
               "local_match": true
             },
             {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
+              "generated": "collectRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
+              "generated": "verifyRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -6173,7 +5530,7 @@
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
+              "generated": "scheduleShipment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -6191,19 +5548,12 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
-              "similarity": 1.0,
-              "local_match": true
             }
           ],
           "edge_matches": [
             [
-              "arrangeShipment",
-              "parallelJoin"
+              "collectRequest",
+              "verifyRequest"
             ],
             [
               "notifyCustomer",
@@ -6211,7 +5561,7 @@
             ],
             [
               "parallelFork",
-              "arrangeShipment"
+              "scheduleShipment"
             ],
             [
               "parallelFork",
@@ -6222,20 +5572,16 @@
               "notifyCustomer"
             ],
             [
-              "receiveRequest",
-              "validateRequest"
-            ],
-            [
               "rejectRequest",
               "done"
             ],
             [
-              "start",
-              "receiveRequest"
+              "scheduleShipment",
+              "parallelJoin"
             ],
             [
-              "validateRequest",
-              "validityDecision"
+              "start",
+              "collectRequest"
             ],
             [
               "validityDecision",
@@ -6248,6 +5594,10 @@
             [
               "verifyPayment",
               "parallelJoin"
+            ],
+            [
+              "verifyRequest",
+              "validityDecision"
             ]
           ],
           "gold_node_count": 11,
@@ -6294,16 +5644,10 @@
       "modification": "Redundant decision",
       "file": "case_20_redundant_decision.sysml",
       "kernel": {
-        "as_given": false,
+        "as_given": true,
         "corrected": true,
         "as_given_diagnostics": {
-          "errors": [
-            "ERROR:no viable alternative at input 'first' (12.sysml line : 18 column : 9)",
-            "ERROR:no viable alternative at input 'then' (12.sysml line : 18 column : 31)",
-            "ERROR:mismatched input 'if' expecting '}' (12.sysml line : 19 column : 13)",
-            "ERROR:no viable alternative at input 'then' (12.sysml line : 19 column : 24)",
-            "ERROR:missing EOF at 'else' (12.sysml line : 20 column : 13)"
-          ],
+          "errors": [],
           "warnings": []
         },
         "corrected_diagnostics": {
@@ -6311,42 +5655,15 @@
           "warnings": []
         }
       },
-      "corrections": [
-        {
-          "line": 18,
-          "original": "first validateRequest then decide validityDecision;",
-          "corrected": [
-            "decide validityDecision;",
-            "first validateRequest then validityDecision;",
-            "first validityDecision;"
-          ]
-        },
-        {
-          "line": 28,
-          "original": "first processPayment then join parallelJoin;",
-          "corrected": [
-            "join parallelJoin;",
-            "first processPayment then parallelJoin;"
-          ]
-        },
-        {
-          "line": 31,
-          "original": "first parallelJoin then decide notificationDecision;",
-          "corrected": [
-            "decide notificationDecision;",
-            "first parallelJoin then notificationDecision;",
-            "first notificationDecision;"
-          ]
-        }
-      ],
+      "corrections": [],
       "graph": {
         "actions": [
-          "arrangeShipment",
+          "collectRequest",
+          "handlePayment",
           "notifyCustomer",
-          "processPayment",
-          "receiveRequest",
           "rejectRequest",
-          "validateRequest"
+          "scheduleShipment",
+          "verifyRequest"
         ],
         "decisions": [
           "notificationDecision",
@@ -6386,7 +5703,11 @@
         ],
         "edges": [
           [
-            "arrangeShipment",
+            "collectRequest",
+            "verifyRequest"
+          ],
+          [
+            "handlePayment",
             "parallelJoin"
           ],
           [
@@ -6399,35 +5720,27 @@
           ],
           [
             "parallelFork",
-            "arrangeShipment"
+            "handlePayment"
           ],
           [
             "parallelFork",
-            "processPayment"
+            "scheduleShipment"
           ],
           [
             "parallelJoin",
             "notificationDecision"
           ],
           [
-            "processPayment",
-            "parallelJoin"
-          ],
-          [
-            "receiveRequest",
-            "validateRequest"
-          ],
-          [
             "rejectRequest",
             "done"
           ],
           [
-            "start",
-            "receiveRequest"
+            "scheduleShipment",
+            "parallelJoin"
           ],
           [
-            "validateRequest",
-            "validityDecision"
+            "start",
+            "collectRequest"
           ],
           [
             "validityDecision",
@@ -6436,71 +5749,15 @@
           [
             "validityDecision",
             "rejectRequest"
+          ],
+          [
+            "verifyRequest",
+            "validityDecision"
           ]
         ]
       },
       "graph_problems": [],
-      "graph_as_given_problems": [
-        {
-          "missing_edges": [
-            [
-              "notificationDecision",
-              "notifyCustomer"
-            ],
-            [
-              "parallelJoin",
-              "notificationDecision"
-            ],
-            [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "validateRequest",
-              "validityDecision"
-            ],
-            [
-              "validityDecision",
-              "parallelFork"
-            ],
-            [
-              "validityDecision",
-              "rejectRequest"
-            ]
-          ],
-          "unexpected_edges": []
-        },
-        {
-          "branches": {
-            "intended": {
-              "validityDecision": [
-                [
-                  "else",
-                  "rejectRequest"
-                ],
-                [
-                  "if",
-                  "parallelFork"
-                ]
-              ],
-              "notificationDecision": [
-                [
-                  "else",
-                  "notifyCustomer"
-                ],
-                [
-                  "if",
-                  "notifyCustomer"
-                ]
-              ]
-            },
-            "parsed": {
-              "validityDecision": [],
-              "notificationDecision": []
-            }
-          }
-        }
-      ],
+      "graph_as_given_problems": [],
       "metrics": {
         "action": {
           "gold_count": 6,
@@ -6514,11 +5771,11 @@
             "notifyCustomer": "notify customer"
           },
           "generated_texts": {
-            "receiveRequest": "receive request",
-            "validateRequest": "validate request",
+            "collectRequest": "collect request",
+            "verifyRequest": "verify request",
             "rejectRequest": "reject request",
-            "processPayment": "process payment",
-            "arrangeShipment": "arrange shipment",
+            "handlePayment": "handle payment",
+            "scheduleShipment": "schedule shipment",
             "notifyCustomer": "notify customer"
           },
           "similarity_matrix": {
@@ -6531,60 +5788,60 @@
               "notifyCustomer"
             ],
             "cols_generated": [
-              "receiveRequest",
-              "validateRequest",
+              "collectRequest",
+              "verifyRequest",
               "rejectRequest",
-              "processPayment",
-              "arrangeShipment",
+              "handlePayment",
+              "scheduleShipment",
               "notifyCustomer"
             ],
             "values": [
               [
-                1.0,
-                0.5535029768943787,
+                0.6977490186691284,
+                0.6683629751205444,
                 0.598484992980957,
-                0.36866700649261475,
-                0.19723999500274658,
+                0.24588200449943542,
+                0.1943099945783615,
                 0.37463000416755676
               ],
               [
-                0.5535029768943787,
-                1.0,
+                0.4446380138397217,
+                0.8110470175743103,
                 0.628616988658905,
-                0.2173140048980713,
-                0.05782900005578995,
+                0.10861299932003021,
+                0.0883679986000061,
                 0.19629499316215515
               ],
               [
-                0.598484992980957,
-                0.628616988658905,
+                0.4821929931640625,
+                0.6264070272445679,
                 1.0,
-                0.20750099420547485,
-                0.056070998311042786,
+                0.20946800708770752,
+                0.039409998804330826,
                 0.15995199978351593
               ],
               [
-                0.36866700649261475,
-                0.2173140048980713,
+                0.3689959943294525,
+                0.2907220125198364,
                 0.20750099420547485,
-                1.0,
-                0.17520299553871155,
+                0.8020150065422058,
+                0.13934199512004852,
                 0.20840199291706085
               ],
               [
-                0.19723999500274658,
-                0.05782900005578995,
+                0.21350300312042236,
+                0.07370299845933914,
                 0.056070998311042786,
-                0.17520299553871155,
-                1.0,
+                0.17358499765396118,
+                0.7997710108757019,
                 0.18014700710773468
               ],
               [
-                0.37463000416755676,
-                0.19629499316215515,
+                0.24049599468708038,
+                0.2631320059299469,
                 0.15995199978351593,
-                0.20840199291706085,
-                0.18014700710773468,
+                0.25021299719810486,
+                0.20451800525188446,
                 1.0
               ]
             ]
@@ -6592,13 +5849,13 @@
           "hungarian_pairs": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -6607,13 +5864,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -6624,13 +5881,13 @@
           "accepted_matches": [
             {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
-              "similarity": 1.0
+              "generated": "collectRequest",
+              "similarity": 0.697748601436615
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
-              "similarity": 1.0
+              "generated": "verifyRequest",
+              "similarity": 0.8110474348068237
             },
             {
               "gold": "rejectRequest",
@@ -6639,13 +5896,13 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
-              "similarity": 1.0
+              "generated": "handlePayment",
+              "similarity": 0.8020145893096924
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
-              "similarity": 1.0
+              "generated": "scheduleShipment",
+              "similarity": 0.7997706532478333
             },
             {
               "gold": "notifyCustomer",
@@ -6653,10 +5910,10 @@
               "similarity": 1.0
             }
           ],
-          "matched_similarity_sum": 6.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
+          "matched_similarity_sum": 5.110581278800964,
+          "precision": 0.8517635464668274,
+          "recall": 0.8517635464668274,
+          "f1": 0.8517635464668274
         },
         "workflow": {
           "flow_similarity": 0.861111111111111,
@@ -6686,7 +5943,7 @@
               "receiveRequest"
             ],
             "generated": [
-              "receiveRequest"
+              "collectRequest"
             ]
           },
           "end_flow_details": {
@@ -6708,54 +5965,54 @@
             "f1": 1.0,
             "gold_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ],
             "generated_edges": [
               [
-                "arrangeShipment",
+                "collectRequest",
+                "verifyRequest"
+              ],
+              [
+                "handlePayment",
                 "notifyCustomer"
               ],
               [
-                "processPayment",
+                "scheduleShipment",
                 "notifyCustomer"
               ],
               [
-                "receiveRequest",
-                "validateRequest"
+                "verifyRequest",
+                "handlePayment"
               ],
               [
-                "validateRequest",
-                "arrangeShipment"
-              ],
-              [
-                "validateRequest",
-                "processPayment"
-              ],
-              [
-                "validateRequest",
+                "verifyRequest",
                 "rejectRequest"
+              ],
+              [
+                "verifyRequest",
+                "scheduleShipment"
               ]
             ]
           },
@@ -6797,6 +6054,20 @@
           "local_topology_f1": 0.7826086956521738,
           "node_matches": [
             {
+              "gold": "validityDecision",
+              "generated": "validityDecision",
+              "type": "__DECISION__",
+              "similarity": 1.0,
+              "local_match": true
+            },
+            {
+              "gold": "parallelJoin",
+              "generated": "parallelJoin",
+              "type": "__JOIN__",
+              "similarity": 0.8,
+              "local_match": false
+            },
+            {
               "gold": "done",
               "generated": "done",
               "type": "__END__",
@@ -6811,22 +6082,15 @@
               "local_match": true
             },
             {
-              "gold": "validityDecision",
-              "generated": "validityDecision",
-              "type": "__DECISION__",
-              "similarity": 1.0,
-              "local_match": true
-            },
-            {
               "gold": "receiveRequest",
-              "generated": "receiveRequest",
+              "generated": "collectRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "validateRequest",
-              "generated": "validateRequest",
+              "generated": "verifyRequest",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -6840,14 +6104,14 @@
             },
             {
               "gold": "processPayment",
-              "generated": "processPayment",
+              "generated": "handlePayment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
             },
             {
               "gold": "arrangeShipment",
-              "generated": "arrangeShipment",
+              "generated": "scheduleShipment",
               "type": "ACTION",
               "similarity": 1.0,
               "local_match": true
@@ -6865,18 +6129,15 @@
               "type": "__START__",
               "similarity": 1.0,
               "local_match": true
-            },
-            {
-              "gold": "parallelJoin",
-              "generated": "parallelJoin",
-              "type": "__JOIN__",
-              "similarity": 0.8,
-              "local_match": false
             }
           ],
           "edge_matches": [
             [
-              "arrangeShipment",
+              "collectRequest",
+              "verifyRequest"
+            ],
+            [
+              "handlePayment",
               "parallelJoin"
             ],
             [
@@ -6885,31 +6146,23 @@
             ],
             [
               "parallelFork",
-              "arrangeShipment"
+              "handlePayment"
             ],
             [
               "parallelFork",
-              "processPayment"
-            ],
-            [
-              "processPayment",
-              "parallelJoin"
-            ],
-            [
-              "receiveRequest",
-              "validateRequest"
+              "scheduleShipment"
             ],
             [
               "rejectRequest",
               "done"
             ],
             [
-              "start",
-              "receiveRequest"
+              "scheduleShipment",
+              "parallelJoin"
             ],
             [
-              "validateRequest",
-              "validityDecision"
+              "start",
+              "collectRequest"
             ],
             [
               "validityDecision",
@@ -6918,6 +6171,10 @@
             [
               "validityDecision",
               "rejectRequest"
+            ],
+            [
+              "verifyRequest",
+              "validityDecision"
             ]
           ],
           "gold_node_count": 11,

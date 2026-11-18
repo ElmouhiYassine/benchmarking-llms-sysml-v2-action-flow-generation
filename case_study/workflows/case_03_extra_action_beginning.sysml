@@ -1,56 +1,51 @@
 private import MOSAICO::*;
 private import ScalarValues::*;
 
-package ExtraForkWorkflow {
+package ExtraActionBeginningWorkflow {
     action def ProcessRequest {
         solutionAgent : SolutionAgent;
 
-        action receiveRequest : Step {
+        action collectRequest : Step {
             agent = solutionAgent;
         }
-        action validateRequest : Step {
+        action verifyRequest : Step {
             out attribute isValid : Boolean;
             agent = solutionAgent;
         }
         action rejectRequest : Step {
             agent = solutionAgent;
         }
-        action processPayment : Step {
+        action handlePayment : Step {
             agent = solutionAgent;
         }
-        action arrangeShipment : Step {
+        action scheduleShipment : Step {
             agent = solutionAgent;
         }
         action notifyCustomer : Step {
             agent = solutionAgent;
         }
+        action recordSession : Step {
+            agent = solutionAgent;
+        }
 
-        first start then initialFork;
-
-        fork initialFork;
-        first initialFork then receiveRequest;
-        first initialFork then validateRequest;
-
-        join initialJoin;
-        first receiveRequest then initialJoin;
-        first validateRequest then initialJoin;
+        first start then recordSession;
+        first recordSession then collectRequest;
+        first collectRequest then verifyRequest;
 
         decide validityDecision;
-        first initialJoin then validityDecision;
+        first verifyRequest then validityDecision;
         first validityDecision;
-            if validateRequest.isValid then parallelFork;
+            if verifyRequest.isValid then parallelFork;
             else rejectRequest;
-
         first rejectRequest then done;
 
         fork parallelFork;
-        first parallelFork then processPayment;
-        first parallelFork then arrangeShipment;
+        first parallelFork then handlePayment;
+        first parallelFork then scheduleShipment;
 
         join parallelJoin;
-        first processPayment then parallelJoin;
-        first arrangeShipment then parallelJoin;
-
+        first handlePayment then parallelJoin;
+        first scheduleShipment then parallelJoin;
         first parallelJoin then notifyCustomer;
         first notifyCustomer then done;
     }

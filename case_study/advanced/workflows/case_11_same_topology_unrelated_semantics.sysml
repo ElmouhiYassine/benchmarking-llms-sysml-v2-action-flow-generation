@@ -15,20 +15,21 @@ package CookingWorkflow {
         first start then gatherIngredients;
         first gatherIngredients then inspectProduce;
 
-        first inspectProduce then decide qualityDecision;
-            if isValid then cookingFork;
+        decide validityDecision;
+        first inspectProduce then validityDecision;
+        first validityDecision;
+            if isValid then parallelFork;
             else discardProduce;
-
         first discardProduce then done;
 
-        fork cookingFork;
-        first cookingFork then boilWater;
-        first cookingFork then chopVegetables;
+        fork parallelFork;
+        first parallelFork then boilWater;
+        first parallelFork then chopVegetables;
 
-        first boilWater then join cookingJoin;
-        first chopVegetables then cookingJoin;
-
-        first cookingJoin then serveDinner;
+        join parallelJoin;
+        first boilWater then parallelJoin;
+        first chopVegetables then parallelJoin;
+        first parallelJoin then serveDinner;
         first serveDinner then done;
     }
 }

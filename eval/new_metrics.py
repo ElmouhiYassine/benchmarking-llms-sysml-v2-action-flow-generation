@@ -1,17 +1,19 @@
-"""Action Similarity plus a nine-component Workflow Similarity.
+"""Action Similarity plus a six-component, match-based Workflow Similarity.
 
 Independent of the existing metrics: nothing in the other `eval` modules is
 modified. Action Similarity and the five original flow components (start, end,
 decision, fork, join) are reused unchanged. The action-to-action component is
-replaced, and three object-edge components are added. An *object* is a
-decision, fork or join.
+replaced by one that uses direct edges only.
+
+SysML v2 has no object nodes, so the paper's object categories (action-to-object,
+object-to-action, object-to-object) do not exist here and are not scored.
+Decisions, forks and joins are control nodes, each with its own component.
 
 Workflow Similarity is the mean of the defined components of
 
-    start, end, decision, fork, join,
-    action->action, action->object, object->action, object->object
+    start, end, decision, fork, join, action->action
 
-The four edge components use direct edges only: an unmatched action is never
+The action->action component uses direct edges only: an unmatched action is never
 skipped, so an extra action leaves its edges unmatched and lowers precision.
 
 Every component follows one rule. With matched weight S over the reference
@@ -22,26 +24,20 @@ items G and generated items R:
 Both sides empty -> the component is undefined and excluded from the mean.
 One side empty   -> the component scores 0.
 
-Objects have no names, so they are matched first, one-to-one within their type
-(Hungarian), from their direct neighbours:
-
-    nu(o, o') = (F1(preds) + F1(succs)) / 2
-
-Neighbour actions are compared through the action matching and weighted by their
-cosine similarity; neighbour objects are compared by type. An edge (u, v) matches
-an edge (u', v') when u -> u' and v -> v'; its weight is
+An action->action edge (u, v) matches an edge (u', v') when u -> u' and v -> v'
+through the one-to-one action matching; its weight is
 
     (sigma_u + sigma_v) / 2 * cond
 
-where sigma is the action cosine or the object nu, and cond is the existing
-condition similarity for edges leaving a decision (1 otherwise).
+where sigma is the action cosine and cond is the existing condition similarity
+(1 for edges that do not leave a decision).
 """
 
-from collections import Counter, defaultdict
+from collections import defaultdict
 
 import numpy as np
 
-from eval.matching import best_one_to_one_matches, similarity_scores
+from eval.matching import best_one_to_one_matches
 from eval.semantic_flow_metrics import (
     condition_flow_similarity,
     weighted_available_average,
@@ -50,20 +46,14 @@ from eval.semantic_flow_metrics import (
 from eval.semantic_metrics import action_similarity, is_regular_action
 from eval.workflow_parser import parse_sysml_workflow
 
-OBJECT_TYPES = ("decision", "fork", "join")
-EDGE_COMPONENTS = (
-    "action_to_action",
-    "action_to_object",
-    "object_to_action",
-    "object_to_object",
-)
 COMPONENTS = (
     "start",
     "end",
     "decision",
     "fork",
     "join",
-) + EDGE_COMPONENTS
+    "action_to_action",
+)
 NU_THRESHOLD = 1e-6
 
 
@@ -150,157 +140,18 @@ def build_graph(workflow):
 
 
 # ============================================================
-# Object matching
+# Edge component
 # ============================================================
 
-def _weighted_f1(gold_items, generated_items):
-    """Set F1 over {item: weight}; the generated weight of a shared item counts."""
-    if not gold_items and not generated_items:
-        return 1.0
-    if not gold_items or not generated_items:
-        return 0.0
-    correct = sum(
-        generated_items[item]
-        for item in gold_items.keys() & generated_items.keys()
-    )
-    precision = correct / len(generated_items)
-    recall = correct / len(gold_items)
-    if precision + recall == 0:
-        return 0.0
-    return 2 * precision * recall / (precision + recall)
-
-
-def _neighbour_items(graph, node, direction, side, mapping, weights):
-    kinds = graph["kinds"]
-    matched_generated = set(mapping.values())
-    if direction == "out":
-        neighbours = [v for u, v, _ in graph["edges"] if u == node]
-    else:
-        neighbours = [u for u, v, _ in graph["edges"] if v == node]
-
-    counts = Counter()
-    items = {}
-    for neighbour in neighbours:
-        kind = kinds.get(neighbour)
-        if kind in ("start", "done"):
-            key, weight = ("boundary", neighbour), 1.0
-        elif kind == "action":
-            if side == "gold":
-                matched = neighbour in mapping
-                name = mapping.get(neighbour)
-            else:
-                matched = neighbour in matched_generated
-                name = neighbour
-            if matched:
-                key, weight = ("action", name), weights.get(name, 1.0)
-            else:
-                key, weight = ("unmatched", side, neighbour), 0.0
-        else:
-            key, weight = ("object", kind), 1.0
-        items[(key, counts[key])] = weight
-        counts[key] += 1
-    return items
-
-
-def object_pair_similarity(
-    gold_graph, generated_graph, gold_object, generated_object, mapping, weights
-):
-    def f1(direction):
-        return _weighted_f1(
-            _neighbour_items(
-                gold_graph, gold_object, direction, "gold", mapping, weights
-            ),
-            _neighbour_items(
-                generated_graph, generated_object, direction, "generated",
-                mapping, weights,
-            ),
-        )
-
-    return (f1("in") + f1("out")) / 2
-
-
-def match_objects(gold_graph, generated_graph, mapping):
-    """Match decisions, forks and joins one-to-one within their type."""
-    weights = getattr(mapping, "weights", {})
-    result = {}
-    for object_type in OBJECT_TYPES:
-        gold_objects = [
-            n for n, k in gold_graph["kinds"].items() if k == object_type
-        ]
-        generated_objects = [
-            n for n, k in generated_graph["kinds"].items() if k == object_type
-        ]
-
-        if not gold_objects and not generated_objects:
-            result[object_type] = {
-                "precision": None, "recall": None, "f1": None, "matches": [],
-            }
-            continue
-        if not gold_objects or not generated_objects:
-            result[object_type] = {
-                "precision": 0.0, "recall": 0.0, "f1": 0.0, "matches": [],
-            }
-            continue
-
-        matrix = np.array([
-            [
-                object_pair_similarity(
-                    gold_graph, generated_graph, g, r, mapping, weights
-                )
-                for r in generated_objects
-            ]
-            for g in gold_objects
-        ])
-        matches = best_one_to_one_matches(matrix, threshold=NU_THRESHOLD)
-        precision, recall, f1 = similarity_scores(
-            matches, len(gold_objects), len(generated_objects)
-        )
-        result[object_type] = {
-            "precision": precision,
-            "recall": recall,
-            "f1": f1,
-            "matches": [
-                {
-                    "gold": gold_objects[i],
-                    "generated": generated_objects[j],
-                    "similarity": float(score),
-                }
-                for i, j, score in matches
-            ],
-        }
-    return result
-
-
-# ============================================================
-# Edge components
-# ============================================================
-
-def edge_category(source_kind, target_kind):
-    source_action = source_kind == "action"
-    target_action = target_kind == "action"
-    source_object = source_kind in OBJECT_TYPES
-    target_object = target_kind in OBJECT_TYPES
-    if source_action and target_action:
-        return "action_to_action"
-    if source_action and target_object:
-        return "action_to_object"
-    if source_object and target_action:
-        return "object_to_action"
-    if source_object and target_object:
-        return "object_to_object"
-    return None
-
-
-def _category_edges(graph, category):
+def _action_edges(graph):
     kinds = graph["kinds"]
     return [
         edge for edge in graph["edges"]
-        if edge_category(kinds.get(edge[0]), kinds.get(edge[1])) == category
+        if kinds.get(edge[0]) == "action" and kinds.get(edge[1]) == "action"
     ]
 
 
 def edge_component_similarity(
-    category,
     gold_workflow,
     generated_workflow,
     gold_graph,
@@ -308,8 +159,8 @@ def edge_component_similarity(
     node_map,
     node_weights,
 ):
-    gold_edges = _category_edges(gold_graph, category)
-    generated_edges = _category_edges(generated_graph, category)
+    gold_edges = _action_edges(gold_graph)
+    generated_edges = _action_edges(generated_graph)
 
     if not gold_edges and not generated_edges:
         return {
@@ -405,35 +256,27 @@ def _original_flow_components(
 def new_workflow_similarity(
     gold_workflow, generated_workflow, action_mapping, weights=None
 ):
-    """Nine-component Workflow Similarity for parsed workflows."""
+    """Six-component Workflow Similarity for parsed workflows."""
     if weights is None:
         weights = {name: 1.0 for name in COMPONENTS}
 
     gold_graph = build_graph(gold_workflow)
     generated_graph = build_graph(generated_workflow)
 
-    objects = match_objects(gold_graph, generated_graph, action_mapping)
-
     node_map = dict(action_mapping)
     node_weights = dict(getattr(action_mapping, "weights", {}))
-    for object_result in objects.values():
-        for match in object_result["matches"]:
-            node_map[match["gold"]] = match["generated"]
-            node_weights[match["generated"]] = match["similarity"]
 
     components = _original_flow_components(
         gold_workflow, generated_workflow, action_mapping
     )
-    for category in EDGE_COMPONENTS:
-        components[category] = edge_component_similarity(
-            category,
-            gold_workflow,
-            generated_workflow,
-            gold_graph,
-            generated_graph,
-            node_map,
-            node_weights,
-        )
+    components["action_to_action"] = edge_component_similarity(
+        gold_workflow,
+        generated_workflow,
+        gold_graph,
+        generated_graph,
+        node_map,
+        node_weights,
+    )
 
     score = weighted_available_average(
         {name: components[name]["f1"] for name in COMPONENTS},
@@ -442,7 +285,6 @@ def new_workflow_similarity(
     return {
         "workflow_similarity": score,
         "components": components,
-        "object_matches": objects,
     }
 
 
@@ -479,7 +321,6 @@ def evaluate_new_similarity(
         "action_recall": actions["recall"],
         "action_matches": actions["matches"],
         "action_mapping": actions["mapping"],
-        "object_matches": workflow["object_matches"],
         "workflow_similarity": workflow["workflow_similarity"],
         "workflow_components": workflow["components"],
         "gold_workflow": gold_workflow,

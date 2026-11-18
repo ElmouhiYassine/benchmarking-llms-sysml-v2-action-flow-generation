@@ -1,33 +1,34 @@
 private import ScalarValues::*;
 
-package ReplacementWorkflow {
+package RelatedIncorrectActionWorkflow {
     action def ProcessRequest {
 
         attribute isValid : Boolean;
 
-        action receiveRequest;
-        action validateRequest;
+        action collectRequest;
+        action verifyRequest;
         action rejectRequest;
         action verifyPayment;
-        action arrangeShipment;
+        action scheduleShipment;
         action notifyCustomer;
 
-        first start then receiveRequest;
-        first receiveRequest then validateRequest;
+        first start then collectRequest;
+        first collectRequest then verifyRequest;
 
-        first validateRequest then decide validityDecision;
+        decide validityDecision;
+        first verifyRequest then validityDecision;
+        first validityDecision;
             if isValid then parallelFork;
             else rejectRequest;
-
         first rejectRequest then done;
 
         fork parallelFork;
         first parallelFork then verifyPayment;
-        first parallelFork then arrangeShipment;
+        first parallelFork then scheduleShipment;
 
-        first verifyPayment then join parallelJoin;
-        first arrangeShipment then parallelJoin;
-
+        join parallelJoin;
+        first verifyPayment then parallelJoin;
+        first scheduleShipment then parallelJoin;
         first parallelJoin then notifyCustomer;
         first notifyCustomer then done;
     }

@@ -1,8 +1,8 @@
 private import MOSAICO::*;
 private import ScalarValues::*;
 
-package ParaphrasedWorkflow {
-    action def HandleRequest {
+package ParaphrasedEquivalentWorkflow {
+    action def ProcessRequest {
         solutionAgent : SolutionAgent;
 
         action collectRequest : Step {
@@ -12,7 +12,7 @@ package ParaphrasedWorkflow {
             out attribute isValid : Boolean;
             agent = solutionAgent;
         }
-        action declineRequest : Step {
+        action rejectRequest : Step {
             agent = solutionAgent;
         }
         action handlePayment : Step {
@@ -32,9 +32,8 @@ package ParaphrasedWorkflow {
         first verifyRequest then validityDecision;
         first validityDecision;
             if verifyRequest.isValid then parallelFork;
-            else declineRequest;
-
-        first declineRequest then done;
+            else rejectRequest;
+        first rejectRequest then done;
 
         fork parallelFork;
         first parallelFork then handlePayment;
@@ -43,7 +42,6 @@ package ParaphrasedWorkflow {
         join parallelJoin;
         first handlePayment then parallelJoin;
         first scheduleShipment then parallelJoin;
-
         first parallelJoin then informCustomer;
         first informCustomer then done;
     }

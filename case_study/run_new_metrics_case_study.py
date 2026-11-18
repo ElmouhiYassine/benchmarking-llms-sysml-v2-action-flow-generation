@@ -1,4 +1,4 @@
-"""Score both case studies with the nine-component metric in eval/new_metrics.py.
+"""Score both case studies with the six-component match-based metric in eval/new_metrics.py.
 
 Each study is compared with its own reference, using the syntax-corrected workflows.
 Outputs (per study, in its results directory): new_metrics.csv, new_metrics_details.json,
@@ -26,8 +26,7 @@ START_MARK = "<!-- PART D TABLES START -->"
 END_MARK = "<!-- PART D TABLES END -->"
 HEADERS = {
     "start": "Start", "end": "End", "decision": "Decision", "fork": "Fork", "join": "Join",
-    "action_to_action": "a→a", "action_to_object": "a→o",
-    "object_to_action": "o→a", "object_to_object": "o→o",
+    "action_to_action": "a→a",
 }
 
 
@@ -66,7 +65,6 @@ def score_study(cases, workflows_dir, results_dir):
         details[case] = {
             "label": label,
             "action_matches": result["action_matches"],
-            "object_matches": result["object_matches"],
             "components": {
                 name: {k: (r4(v) if isinstance(v, float) else v) for k, v in components[name].items()}
                 for name in COMPONENTS
@@ -89,7 +87,7 @@ def headline_table(rows):
     return table(
         rows,
         ["Case", "Modification", "ActionSim", "WorkflowSimNew", "WorkflowSimPrevious", "StructuralSim"],
-        ["Case", "Modification", "Action Similarity", "Workflow Similarity (new, 9 components)",
+        ["Case", "Modification", "Action Similarity", "Workflow Similarity (match-based, 6 components)",
          "Workflow Similarity (previous, 6 components)", "Structural Similarity"],
     )
 
@@ -125,7 +123,7 @@ def write_analysis(path, block):
         _, after = rest.split(END_MARK, 1)
         text = before + block + after.lstrip("\n")
     else:
-        text = text.rstrip("\n") + "\n\n# Part D — New metric: nine-component Workflow Similarity\n\n" + block
+        text = text.rstrip("\n") + "\n\n# Part D — New metric: six-component match-based Workflow Similarity\n\n" + block
     path.write_text(text, encoding="utf-8")
 
 
