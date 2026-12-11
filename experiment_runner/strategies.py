@@ -1,6 +1,6 @@
 """Prompt construction for zero-shot, few-shot and RAG generation.
 
-Prompt text is produced by the builders in prompts/few_shot_detailed_description.py (separate system and user prompts);
+Prompt text is produced by the builders in prompts/prompt.py (separate system and user prompts);
 this module only records what was used (examples, scores, snapshots) and adds leakage guards.
 """
 from __future__ import annotations
@@ -9,7 +9,7 @@ import threading
 from dataclasses import dataclass
 from typing import Optional
 
-from prompts.few_shot_detailed_description import (
+from prompts.prompt import (
     FIXED_EXAMPLES,
     build_prompts,
 )
@@ -17,7 +17,7 @@ from prompts.few_shot_detailed_description import (
 from .dataset import check_leakage, resolve_path
 from .util import ROOT, fingerprint, sha256_file
 
-PROMPT_SOURCE = ROOT / "prompts" / "few_shot_detailed_description.py"
+PROMPT_SOURCE = ROOT / "prompts" / "prompt.py"
 USER_PLACEHOLDER = "<<WORKFLOW_DESCRIPTION>>"
 STRATEGIES = ("zero_shot", "few_shot", "rag")
 
@@ -45,7 +45,7 @@ def _example_record(order, ex):
 def _base_snapshot(prompts: tuple) -> dict:
     system, template = prompts
     return {
-        "builder": "prompts.few_shot_detailed_description",
+        "builder": "prompts.prompt",
         "source_file": PROMPT_SOURCE.relative_to(ROOT).as_posix(),
         "source_sha256": sha256_file(PROMPT_SOURCE),
         "system_prompt": system,

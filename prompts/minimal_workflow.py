@@ -1,6 +1,6 @@
 """Minimal SysML prompt for experiments without MOSAICO agents or Step."""
-from prompts.few_shot_detailed_description import FIXED_EXAMPLES as DETAILED_EXAMPLES
-from prompts.few_shot_detailed_description import build_system_prompt, build_user_prompt
+from prompts.prompt import FIXED_EXAMPLES as DETAILED_EXAMPLES
+from prompts.prompt import build_system_prompt, build_user_prompt
 from scripts.strip_workflows_minimal import strip_sysml
 
 SYSTEM_PROMPT = build_system_prompt()

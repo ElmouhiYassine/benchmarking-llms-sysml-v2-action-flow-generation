@@ -1,0 +1,79 @@
+{
+  "test_file": "dataset/test/test.csv",
+  "original_sha256": "c1d20c327b0b86257709885175ca313837a6c2d09ee866ccbf6c6a0ac08ee08f",
+  "new_sha256": "241996f787f54e5d0ca17b7ae4b4509873231d7e68f56cfe4a71c951802e3f45",
+  "rag_file": "dataset/rag/rag_historical_536_minimal.csv",
+  "rag_sha256": "db0f67c47617cc997cfa6bb8502b1cc4d473ca3f45690a0b67f8d2b409ea0d00",
+  "policy": "Exact description or SysML match after casefolding and whitespace normalization",
+  "original_count": 64977,
+  "removed_count": 6,
+  "remaining_count": 64971,
+  "removed": [
+    {
+      "test_id": "sapsam::170000::4032",
+      "matches": [
+        {
+          "field": "sysml_model",
+          "rag_ids": [
+            "sapsam::440000::4425"
+          ]
+        }
+      ]
+    },
+    {
+      "test_id": "sapsam::210000::1417",
+      "matches": [
+        {
+          "field": "sysml_model",
+          "rag_ids": [
+            "sapsam::960000::2804"
+          ]
+        }
+      ]
+    },
+    {
+      "test_id": "sapsam::400000::1658",
+      "matches": [
+        {
+          "field": "sysml_model",
+          "rag_ids": [
+            "sapsam::180000::7314"
+          ]
+        }
+      ]
+    },
+    {
+      "test_id": "sapsam::410000::8142",
+      "matches": [
+        {
+          "field": "detailed_description",
+          "rag_ids": [
+            "sapsam::490000::6269"
+          ]
+        }
+      ]
+    },
+    {
+      "test_id": "sapsam::490000::2291",
+      "matches": [
+        {
+          "field": "sysml_model",
+          "rag_ids": [
+            "sapsam::960000::2804"
+          ]
+        }
+      ]
+    },
+    {
+      "test_id": "worfbench::environment/webshop::train::8382",
+      "matches": [
+        {
+          "field": "sysml_model",
+          "rag_ids": [
+            "worfbench::environment/webshop::train::10601"
+          ]
+        }
+      ]
+    }
+  ]
+}

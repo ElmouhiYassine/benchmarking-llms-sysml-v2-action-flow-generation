@@ -12,12 +12,11 @@ except in case 1 where the notification is also renamed to ``informCustomer``),
 so no case benefits from reusing the reference wording.
 
 The workflows are written in the repository's canonical syntax (``decide D; first X then D;
-first D; ...`` and ``join J; first X then J;``), which the SysML kernel accepts and the project
-parser reads fully. ``correct_syntax`` is kept as a safeguard: it would rewrite the unsupported
-inline forms ``first X then decide D;`` / ``first X then join J;`` and reports every change
-(none are expected). Copies are written to ``workflows_corrected/``.
+first D; ...`` and ``join J; first X then J;``). The script checks this syntax
+without rewriting or duplicating the input workflows.
 
-Usage: python case_study/run_case_study.py [--skip-kernel]
+Usage: python case_study/run_case_study.py --mosaico /path/to/MOSAICO.sysml
+       python case_study/run_case_study.py --skip-kernel
 """
 
 from __future__ import annotations
@@ -35,9 +34,7 @@ sys.path.insert(0, str(ROOT))
 
 HERE = Path(__file__).resolve().parent
 WORKFLOWS = HERE / "workflows"
-CORRECTED = HERE / "workflows_corrected"
 RESULTS = HERE / "results"
-MOSAICO = ROOT / "library" / "MOSAICO.sysml"
 
 CASES = [
     (0, "Golden compared with itself", "case_00_reference"),
@@ -169,13 +166,13 @@ def correct_syntax(text):
 # Kernel validation
 # --------------------------------------------------------------------------
 
-def kernel_validate(texts):
+def kernel_validate(texts, mosaico_path):
     """Validate every text in one fresh kernel; returns {key: result dict}."""
     from utils.sysml import check_sysml, load_mosaico_library, start_sysml_kernel
 
     km, kc = start_sysml_kernel()
     try:
-        load_mosaico_library(kc, MOSAICO)
+        load_mosaico_library(kc, mosaico_path)
         return {key: check_sysml(kc, text, timeout=120) for key, text in texts.items()}
     finally:
         kc.stop_channels()
@@ -397,23 +394,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-kernel", action="store_true",
                         help="Skip SysML kernel validation (validity reported as null)")
+    parser.add_argument("--mosaico", type=Path, help="Path to the external MOSAICO.sysml library")
     args = parser.parse_args()
+    if not args.skip_kernel and (args.mosaico is None or not args.mosaico.is_file()):
+        parser.error("--mosaico must point to an existing MOSAICO.sysml unless --skip-kernel is used")
 
     RESULTS.mkdir(exist_ok=True)
-    CORRECTED.mkdir(exist_ok=True)
     originals = {stem: (WORKFLOWS / f"{stem}.sysml").read_text(encoding="utf-8")
                  for _, _, stem in CASES}
     corrected, corrections = {}, {}
     for stem, text in originals.items():
         corrected[stem], corrections[stem] = correct_syntax(text)
-        (CORRECTED / f"{stem}.sysml").write_text(corrected[stem], encoding="utf-8")
+        if corrections[stem]:
+            raise ValueError(f"{stem} is not in canonical syntax")
 
     if args.skip_kernel:
         kernel_given = kernel_fixed = {stem: None for stem in originals}
         kernel_detail = {}
     else:
-        given_results = kernel_validate(originals)
-        fixed_results = kernel_validate(corrected)
+        given_results = kernel_validate(originals, args.mosaico)
+        fixed_results = given_results
         kernel_given = {k: v["valid"] for k, v in given_results.items()}
         kernel_fixed = {k: v["valid"] for k, v in fixed_results.items()}
         kernel_detail = {k: {"as_given_diagnostics": {"errors": given_results[k]["errors"],

@@ -6,7 +6,7 @@ from experiments.rag_retrieval.corpus import exclude_test_leakage
 from experiment_runner.evaluators import SyntacticValidity
 from experiments.rag_retrieval.prompt import build_rag_prompts
 from prompts import minimal_workflow
-from prompts.few_shot_detailed_description import build_system_prompt
+from prompts.prompt import build_system_prompt
 from rag_experiments import run_experiment, run_replication
 
 

@@ -27,7 +27,7 @@ METHODS = ("zero_shot", "few_shot", "minilm", "dense", "hybrid", "hybrid_rerank"
 
 
 def frozen_tasks(method, tests, *, current_few_shot_prompt=False):
-    from prompts.few_shot_detailed_description import FIXED_EXAMPLES, build_prompts
+    from prompts.prompt import FIXED_EXAMPLES, build_prompts
     if current_few_shot_prompt and method != "few_shot":
         raise ValueError("Current few-shot prompt is only supported for few_shot")
     sources = {
@@ -158,7 +158,7 @@ def main(argv=None):
         if cfg.get("prompt_variant") == "minimal":
             from prompts.minimal_workflow import FIXED_EXAMPLES, build_prompts
         elif cfg.get("prompt_variant") is None:
-            from prompts.few_shot_detailed_description import FIXED_EXAMPLES, build_prompts
+            from prompts.prompt import FIXED_EXAMPLES, build_prompts
         else:
             raise ValueError(f"Unknown prompt variant: {cfg['prompt_variant']}")
         examples = [{"id": f"fixed_example_{i}", "input": example["input"],

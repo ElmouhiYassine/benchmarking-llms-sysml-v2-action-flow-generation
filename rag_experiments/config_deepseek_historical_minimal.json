@@ -1,5 +1,5 @@
 {
-  "dataset": "dataset/test/test_historical_64977_minimal.csv",
+  "dataset": "dataset/test/test.csv",
   "evaluation_size": 64971,
   "fresh_cohort": true,
   "corpus": "dataset/rag/rag_historical_536_minimal.csv",

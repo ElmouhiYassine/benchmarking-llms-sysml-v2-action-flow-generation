@@ -14,6 +14,8 @@ Similarity compares normalized node, directed-edge and local-topology profiles
 independently of action meaning. See the implementation for exact formulas,
 matching, boundary and continuous-scoring behavior.
 
-`different_approach_metrics.py` and `new_metrics.py` are separate alternative
-implementations, **not** the metric used for the reported full benchmark.
-They remain present because existing code and tests reference them.
+The evaluation fingerprint includes every Python file in this directory.
+Removing experimental metric files changed that fingerprint even though the
+benchmark metric implementation did not change. Historical evaluation
+checkpoints cannot be resumed or rechecked under the new fingerprint; retain
+the original code version for those checkpoints, or run a fresh evaluation.

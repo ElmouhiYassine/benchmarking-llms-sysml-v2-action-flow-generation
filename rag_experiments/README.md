@@ -43,6 +43,11 @@ without paid generation. It still creates output files. A RAG run may download
 the embedding model. See each script's `--help` for resume and concurrency
 options. New calls are not guaranteed to reproduce historical outputs.
 
+The prompt module was renamed to `prompts/prompt.py` without changing its
+contents; minimal-format examples are derived by `prompts/minimal_workflow.py`.
+The renamed module/path and dataset path may prevent resuming runs whose
+snapshots include the old paths.
+
 ## Evaluation
 
 Install and configure the SysML kernel first. The historical benchmark skipped

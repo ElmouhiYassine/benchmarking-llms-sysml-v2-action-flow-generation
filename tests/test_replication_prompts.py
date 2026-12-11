@@ -3,7 +3,7 @@ import json
 import pytest
 
 from rag_experiments import run_replication
-from prompts import few_shot_detailed_description
+from prompts import prompt
 
 
 @pytest.fixture
@@ -29,10 +29,10 @@ def test_current_few_shot_records_actual_prompt_and_examples(frozen_source):
         "few_shot", frozen_source, current_few_shot_prompt=True)
     task = tasks[0]
     assert (task["system_prompt"], task["user_prompt"]) == (
-        few_shot_detailed_description.build_prompts("description 0", include_examples=True))
+        prompt.build_prompts("description 0", include_examples=True))
     assert task["retrieved_examples"] == [
         {"id": f"fixed_example_{i}", "input": example["input"], "sysml": example["target"]}
-        for i, example in enumerate(few_shot_detailed_description.FIXED_EXAMPLES, start=1)]
+        for i, example in enumerate(prompt.FIXED_EXAMPLES, start=1)]
     assert task["reference_sysml"] == frozen_source[0]["reference_sysml"]
 
 

@@ -1,11 +1,10 @@
-"""Advanced case study (cases 11-20): our metrics first, then Fauzan et al. (2018).
+"""Advanced case study (cases 11-20) using the benchmark metrics.
 
 Reuses the unchanged helpers of ``case_study/run_case_study.py`` and the unchanged metrics
-(``eval.metrics.evaluate_sysml_similarity`` defaults; ``eval.different_approach_metrics``).
+(``eval.metrics.evaluate_sysml_similarity`` defaults).
 Workflows live in ``case_study/advanced/workflows`` and use the paraphrased vocabulary of
 profile A (see ``run_case_study.py``), so no case reuses the reference wording. They are
-already in canonical syntax; ``correct_syntax`` is a safeguard whose output goes to
-``workflows_corrected`` (no corrections are expected). Outputs: ``case_study/advanced/results/``.
+already in canonical syntax. Outputs: ``case_study/advanced/results/``.
 
 Usage: python case_study/advanced/run_advanced_case_study.py [--skip-kernel]
 """
@@ -24,10 +23,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE.parent))
 
 import run_case_study as base  # noqa: E402
-import run_fauzan_case_study as fz_study  # noqa: E402
 
 WORKFLOWS = HERE / "workflows"
-CORRECTED = HERE / "workflows_corrected"
 RESULTS = HERE / "results"
 REFERENCE_FILE = "case_00_reference"
 
@@ -123,61 +120,28 @@ def verify_graph(case, summary):
     return problems
 
 
-def write_fauzan(records_fz):
-    cats = fz_study.CATEGORIES
-    with (RESULTS / "fauzan_metrics.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(["Case", "Modification", "ActivitySim", "PropertySim", "FlowSim"]
-                        + [f"{c}_sim" for c in cats] + [f"{c}_weight" for c in cats])
-        for case, rec in records_fz.items():
-            writer.writerow([case, rec["label"], rec["activity_similarity"], rec["property_similarity"],
-                             rec["flow_similarity"]]
-                            + [rec["category_similarities"].get(c) for c in cats]
-                            + [rec["category_weights"].get(c) for c in cats])
-    (RESULTS / "fauzan_details.json").write_text(json.dumps(records_fz, indent=2), encoding="utf-8")
-    lines = ["# Fauzan et al. (2018) — advanced case-study diagnostics", ""]
-    for case, rec in records_fz.items():
-        lines += [f"## Case {case} — {rec['label']}", "",
-                  f"activitySim = {rec['activity_similarity']:.4f} (propSim = "
-                  f"{rec['property_similarity']:.4f}, flSim = {rec['flow_similarity']:.4f})", "",
-                  "| category | ref / gen elements | similarity | weight |", "|---|---|---|---|"]
-        for c in cats:
-            ref_n, gen_n = rec["category_counts"][c]
-            s, w = rec["category_similarities"].get(c), rec["category_weights"].get(c)
-            lines.append(f"| {c} | {ref_n} / {gen_n} | {'-' if s is None else f'{s:.4f}'} | "
-                         f"{'-' if w is None else f'{w:.4f}'} |")
-        if rec["ignored_categories"]:
-            lines += ["", "Categories present in only one diagram (no weight, not penalized): "
-                          + ", ".join(rec["ignored_categories"])]
-        lines += ["", "Best matches (reference -> generated):", ""]
-        lines += [f"- {m['from']} -> {m['best']} ({m['similarity']:.4f})"
-                  for m in rec["action_best_matches"]["reference_to_generated"]]
-        lines += ["", "Best matches (generated -> reference):", ""]
-        lines += [f"- {m['from']} -> {m['best']} ({m['similarity']:.4f})"
-                  for m in rec["action_best_matches"]["generated_to_reference"]]
-        lines.append("")
-    (RESULTS / "fauzan_report.md").write_text("\n".join(lines), encoding="utf-8")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-kernel", action="store_true")
+    parser.add_argument("--mosaico", type=Path, help="Path to the external MOSAICO.sysml library")
     args = parser.parse_args()
+    if not args.skip_kernel and (args.mosaico is None or not args.mosaico.is_file()):
+        parser.error("--mosaico must point to an existing MOSAICO.sysml unless --skip-kernel is used")
 
     RESULTS.mkdir(exist_ok=True)
-    CORRECTED.mkdir(exist_ok=True)
     originals = {stem: (WORKFLOWS / f"{stem}.sysml").read_text(encoding="utf-8") for _, _, stem in CASES}
     corrected, corrections = {}, {}
     for stem, text in originals.items():
         corrected[stem], corrections[stem] = base.correct_syntax(text)
-        (CORRECTED / f"{stem}.sysml").write_text(corrected[stem], encoding="utf-8")
+        if corrections[stem]:
+            raise ValueError(f"{stem} is not in canonical syntax")
 
     if args.skip_kernel:
         kernel_given = kernel_fixed = {stem: None for stem in originals}
         kernel_detail = {}
     else:
-        given_results = base.kernel_validate(originals)
-        fixed_results = base.kernel_validate(corrected)
+        given_results = base.kernel_validate(originals, args.mosaico)
+        fixed_results = given_results
         kernel_given = {k: v["valid"] for k, v in given_results.items()}
         kernel_fixed = {k: v["valid"] for k, v in fixed_results.items()}
         kernel_detail = {k: {"as_given_diagnostics": {"errors": given_results[k]["errors"],
@@ -193,7 +157,7 @@ def main():
                 inspect.signature(evaluate_sysml_similarity).parameters.items()
                 if p.default is not inspect.Parameter.empty}
     reference_text = corrected[REFERENCE_FILE]
-    records, rows, records_fz = {}, [], {}
+    records, rows = {}, []
     for case, label, stem in CASES:
         summary = base.graph_summary(parse_sysml_workflow(corrected[stem]))
         as_given = base.graph_summary(parse_sysml_workflow(originals[stem]))
@@ -208,7 +172,6 @@ def main():
         }
         records[case] = record
         rows.append(base.summary_row(case, label, record["kernel"], record["metrics"]))
-        records_fz[case] = {"label": label, **fz_study.score(reference_text, corrected[stem])}
         print(f"case {case:2d} done", flush=True)
 
     with (RESULTS / "metrics.csv").open("w", newline="", encoding="utf-8") as stream:
@@ -224,13 +187,7 @@ def main():
               "## Summary\n", base.markdown_table(rows), ""]
     report += [base.case_section(case, label, records[case]) for case, label, _ in CASES]
     (RESULTS / "diagnostic_report.md").write_text("\n".join(report), encoding="utf-8")
-    write_fauzan(records_fz)
-
     print(base.markdown_table(rows))
-    print("\n| Case | Modification | ActivitySim | PropertySim | FlowSim |\n|---|---|---|---|---|")
-    for case, rec in records_fz.items():
-        print(f"| {case} | {rec['label']} | {rec['activity_similarity']:.4f} | "
-              f"{rec['property_similarity']:.4f} | {rec['flow_similarity']:.4f} |")
     print("\nsyntax-corrected files:", sum(1 for c in corrections.values() if c))
     print("kernel valid as given:", {k: v for k, v in kernel_given.items() if v})
     print("kernel invalid after correction:", [k for k, v in kernel_fixed.items() if v is False])

@@ -1,7 +1,7 @@
 """Prompt augmentation using the project's canonical SysML v2 prompt."""
 from __future__ import annotations
 
-from prompts.few_shot_detailed_description import build_prompts
+from prompts.prompt import build_prompts
 
 
 def build_rag_prompts(description, examples, *, system_prompt=None, prompt_variant=None):

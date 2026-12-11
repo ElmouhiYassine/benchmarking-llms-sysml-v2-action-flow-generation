@@ -284,7 +284,7 @@ def run(args):
         "embedding_model": cfg["embedding_model"], "seed": cfg["seed"],
         "near_duplicate_tfidf_threshold": cfg["near_duplicate_tfidf_threshold"],
         "model_key": model["model_key"], "model_config_sha256": canonical_hash(model),
-        "prompt_source_sha256": sha256_file(ROOT / "prompts/few_shot_detailed_description.py"),
+        "prompt_source_sha256": sha256_file(ROOT / "prompts/prompt.py"),
         "compare_baseline": args.compare_baseline,
         "generation_mode": "mock_retrieved_example" if args.mock_generation else "openrouter",
     }

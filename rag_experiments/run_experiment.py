@@ -62,7 +62,7 @@ def inputs(cfg):
 
 def baseline_model(cfg, tests):
     from experiment_runner.config import get_model, load_models
-    from prompts.few_shot_detailed_description import build_system_prompt
+    from prompts.prompt import build_system_prompt
     if cfg.get("fresh_cohort"):
         model = get_model({cfg["model_key"]: cfg["replication_model"]}, cfg["model_key"])
         expected = {

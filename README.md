@@ -5,30 +5,29 @@ zero-shot, fixed few-shot, and retrieval-augmented generation of SysML v2
 action flows from natural-language workflow descriptions. The reported models
 are Ministral 3 14B, Gemma 4 31B, and DeepSeek V4.1 Flash.
 
-**Release status:** redistribution rights, environment capture, and the original
-workflow-to-SysML conversion remain unresolved. Frozen input
-datasets and raw experimental records are not included or hosted here. They
+Frozen input datasets and raw experimental records are not included here. They
 are required to rerun the benchmark or independently reconstruct its tables.
-Several benchmark code files are currently untracked and must be reviewed
-before publication.
+See [`dataset/README.md`](dataset/README.md) for data provenance and
+[`dataset_generation/README.md`](dataset_generation/README.md) for SAP-SAM
+construction and enrichment.
 
 ## Repository
 
 | Path | Purpose |
 |---|---|
 | `dataset/` | Split specifications and provenance; input CSVs are external. |
+| `dataset_generation/` | SAP-SAM conversion and dataset enrichment. |
 | `eval/` | SysML parser and benchmark similarity metrics. |
 | `prompts/` | System prompt and fixed examples. |
 | `rag_experiments/` | Generation, evaluation and historical model configurations. |
 | `experiments/rag_retrieval/`, `retrieval/` | RAG prompt and retrieval implementation. |
-| `experiment_runner/`, `utils/` | Model clients, validation and evaluation helpers. |
+| `experiment_runner/`, `utils/` | Model clients, validation and evaluation helpers; see `experiment_runner/README.md`. |
 | `scripts/` | Dataset preparation, rechecks and paper aggregation. |
 | `case_study/` | Controlled workflows and metric results. |
 | `results/` | Compact benchmark aggregates. |
 | `tests/` | Benchmark regression tests. |
 
-The packages retain their original names and relative paths to preserve the
-evaluation fingerprint and experimental behavior. See
+See
 [`rag_experiments/README.md`](rag_experiments/README.md)
 and [`results/README.md`](results/README.md) for details.
 
@@ -72,8 +71,7 @@ responses.
 For syntactically valid outputs, the benchmark computes action-name similarity,
 six workflow-flow components, and graph-structural similarity. The full results
 report overall means with invalid outputs contributing zero. The benchmark uses
-`eval.metrics.evaluate_sysml_similarity`, **not** the separate Fauzan-style or
-experimental metric implementations. See
+`eval.metrics.evaluate_sysml_similarity`. See
 [`eval/README.md`](eval/README.md).
 
 ## Running and reproducing

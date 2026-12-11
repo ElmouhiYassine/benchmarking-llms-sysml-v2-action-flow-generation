@@ -46,6 +46,9 @@ phase.lock
 /dataset/full/
 /dataset/test/*.csv
 /dataset/rag/*.csv
+/dataset_generation/data/
+/dataset_generation/sapsam/sap_sam_2022/
+/dataset_generation/sapsam/sap_sam_sysmlv2/
 eval_500/
 
 # Local experiment outputs, historical datasets and retrieval caches.

@@ -17,8 +17,6 @@ treated as a verified 0/1,000.
 
 The controlled benchmark-metric case-study outputs are in
 `case_study/results/metrics.csv` and `case_study/advanced/results/metrics.csv`.
-Files named `fauzan_*` and `new_metrics*` are alternative metrics and must not
-be substituted for the benchmark values.
 
 The original raw generation and evaluation artifacts, including prompt/task
 snapshots, rechecks, provider audits, and session-only analyses, are preserved
