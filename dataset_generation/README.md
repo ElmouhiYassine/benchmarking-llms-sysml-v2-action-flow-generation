@@ -15,11 +15,10 @@ any data. Code licensing does not grant rights to the datasets.
 | `enrich_sapsam.py`, `enrich_sopbench.py`, `enrich_worfbench.py` | Source-specific prompts; local Ollama alternatives. |
 | `enrich_detailed_description.py` | Shared local enrichment helper. |
 
-The SAP-SAM parser and converter originate from
-[ParseDatasets](https://github.com/ElmouhiYassine/ParseDatasets), commit
-`4ef54f09a3ba8fa7d6ecd89254a9dcf51af135cd`, and are distributed under their
-[MIT license](sapsam/LICENSE). The batch converter was adapted to reject missing
-source files and existing outputs.
+The full workflow transformation project is available in
+[sysmlv2-workflow-construction](https://github.com/ElmouhiYassine/sysmlv2-workflow-construction).
+The SAP-SAM parser and converter are distributed under their
+[MIT license](sapsam/LICENSE).
 
 ## Generate SAP-SAM workflows
 
