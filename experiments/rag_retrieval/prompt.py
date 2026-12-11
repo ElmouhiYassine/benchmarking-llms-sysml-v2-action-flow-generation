@@ -4,14 +4,20 @@ from __future__ import annotations
 from prompts.few_shot_detailed_description import build_prompts
 
 
-def build_rag_prompts(description, examples, *, system_prompt=None):
+def build_rag_prompts(description, examples, *, system_prompt=None, prompt_variant=None):
     if not examples:
         raise ValueError("RAG prompt requires retrieved examples")
     if len({example["id"] for example in examples}) != len(examples):
         raise ValueError("Retrieved example IDs must be unique")
     # Existing prompt explicitly says demonstrations are syntax/format examples,
     # not behavior to copy into the target workflow.
-    system, user = build_prompts(
+    if prompt_variant == "minimal":
+        from prompts.minimal_workflow import build_prompts as prompt_builder
+    elif prompt_variant is None:
+        prompt_builder = build_prompts
+    else:
+        raise ValueError(f"Unknown prompt variant: {prompt_variant}")
+    system, user = prompt_builder(
         user_input=description,
         examples=[{"input": row["input"], "target": row["target"]} for row in examples],
         include_examples=True,

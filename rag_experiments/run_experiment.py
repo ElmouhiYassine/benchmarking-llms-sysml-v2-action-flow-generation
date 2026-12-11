@@ -4,7 +4,9 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import threading
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -39,7 +41,12 @@ def inputs(cfg):
     expected_count = cfg.get("evaluation_size", 500)
     if len(tests) != expected_count:
         raise ValueError(f"Expected {expected_count} complete evaluation cases, got {len(tests)}")
-    eligible, exclusions = exclude_test_leakage(corpus, tests, threshold=cfg["near_duplicate_threshold"])
+    leakage_policy = cfg.get("leakage_policy", "lexical_threshold")
+    if leakage_policy not in ("lexical_threshold", "exact_only"):
+        raise ValueError(f"Unknown leakage policy: {leakage_policy}")
+    eligible, exclusions = exclude_test_leakage(
+        corpus, tests, threshold=cfg["near_duplicate_threshold"],
+        exact_only=leakage_policy == "exact_only")
     # Do not silently change the approved corpus composition for a new comparison.
     if exclusions:
         raise ValueError(f"Corpus overlaps evaluation set ({len(exclusions)} cases); resolve before running")
@@ -60,6 +67,7 @@ def baseline_model(cfg, tests):
         model = get_model({cfg["model_key"]: cfg["replication_model"]}, cfg["model_key"])
         expected = {
             "deepseek_relace": ("deepseek/deepseek-v4.1-flash", "relace"),
+            "deepseek_baidu": ("deepseek/deepseek-v4.1-flash", "baidu"),
             "gemma4_31b_deepinfra": ("google/gemma-4-31b-it", "deepinfra"),
             "gemma3_12b_deepinfra": ("google/gemma-3-12b-it", "deepinfra"),
             "claude_haiku55_anthropic": ("anthropic/claude-haiku-5.5", "anthropic"),
@@ -118,16 +126,29 @@ def baseline_model(cfg, tests):
     return current
 
 
-def evaluate_outputs(directory, cfg):
+def evaluate_outputs(directory, cfg, *, load_mosaico_library=None, workers=1):
     from experiment_runner.evaluation import code_fingerprint
     from experiment_runner.evaluators import SemanticSimilarity, SyntacticValidity
     from experiment_runner.extract import extract_sysml
+    from tqdm import tqdm
+
+    if type(workers) is not int or workers < 1:
+        raise ValueError("workers must be a positive integer")
     directory = inside(directory)
     if not (directory / "configuration.json").exists():
         raise FileNotFoundError("Run configuration missing")
+    if load_mosaico_library is None:
+        load_mosaico_library = cfg.get("load_mosaico_library", True)
+    if type(load_mosaico_library) is not bool:
+        raise TypeError("load_mosaico_library must be a bool")
     options = {"scoring": "continuous", "post_repair": False,
                "validation_timeout": cfg["validation_timeout"],
+               "load_mosaico_library": load_mosaico_library,
                "code_fingerprint": code_fingerprint()}
+    if workers > 1:
+        options["validation_execution"] = {
+            "mode": "parallel_persistent_kernels", "workers": workers,
+        }
     run_configuration = load_json(directory / "configuration.json")
     if run_configuration.get("postprocessing"):
         options["post_repair"] = True
@@ -137,34 +158,70 @@ def evaluate_outputs(directory, cfg):
     with run_lock(directory):
         write_json(output / "configuration.json", options)
         done = {r["workflow_id"]: r for r in latest_rows(output / "results.jsonl")}
-        syntax = SyntacticValidity(validation_timeout=cfg["validation_timeout"])
+        rows = latest_rows(directory / "results.jsonl")
+        for row in rows:
+            wid = row["workflow_id"]
+            if wid in done and done[wid]["generation_sha256"] != canonical_hash(row):
+                raise ValueError(f"Generation changed after evaluation: {wid}")
+        source_ids = {row["workflow_id"] for row in rows}
+        if set(done) - source_ids:
+            raise ValueError("Saved evaluation contains workflows missing from generation results")
+        pending = [row for row in rows if row["workflow_id"] not in done]
+        local = threading.local()
+        validators = []
+        validators_lock = threading.Lock()
+        semantic_lock = threading.Lock()
         semantic = SemanticSimilarity(scoring="continuous")
-        try:
-            for row in latest_rows(directory / "results.jsonl"):
-                wid, digest = row["workflow_id"], canonical_hash(row)
-                if wid in done:
-                    if done[wid]["generation_sha256"] != digest:
-                        raise ValueError(f"Generation changed after evaluation: {wid}")
-                    continue
-                raw = extract_sysml(row["generated_sysml_raw"])
-                validation, status = syntax.evaluate({"generated_sysml": raw, "raw_response": raw}, {})
-                if status != "ok" or validation["raw_status"] == "exception":
-                    raise RuntimeError(f"Validator infrastructure error: {validation}")
-                similarity = {"action_similarity": 0.0, "workflow_similarity": 0.0}
-                if validation["valid"] is True:
+
+        def evaluate_row(row):
+            if not hasattr(local, "syntax"):
+                local.syntax = SyntacticValidity(
+                    validation_timeout=cfg["validation_timeout"],
+                    load_mosaico_library=load_mosaico_library)
+                with validators_lock:
+                    validators.append(local.syntax)
+            syntax = local.syntax
+            digest = canonical_hash(row)
+            raw = extract_sysml(row["generated_sysml_raw"])
+            validation, status = syntax.evaluate({"generated_sysml": raw, "raw_response": raw}, {})
+            if status != "ok" or validation["raw_status"] == "exception":
+                raise RuntimeError(f"Validator infrastructure error: {validation}")
+            similarity = {"action_similarity": 0.0, "workflow_similarity": 0.0}
+            if validation["valid"] is True:
+                # The embedding model is shared; serialize its initialization and inference.
+                with semantic_lock:
                     similarity, status = semantic.evaluate(
                         {"generated_sysml": raw, "reference_sysml": row["reference_sysml"]}, {"valid": True})
-                    if status != "ok":
-                        raise RuntimeError(f"Semantic evaluation failed: {similarity}")
+                if status != "ok":
+                    raise RuntimeError(f"Semantic evaluation failed: {similarity}")
+            else:
+                status = "skipped"
+            return {**row, "generation_sha256": digest, "valid": validation["valid"],
+                    "validation": validation, "similarity": similarity, "similarity_status": status}
+
+        try:
+            with tqdm(total=len(rows), initial=len(done), desc="Evaluating", unit="workflow") as progress:
+                if workers == 1:
+                    for row in pending:
+                        append_jsonl(output / "results.jsonl", evaluate_row(row))
+                        progress.update()
                 else:
-                    status = "skipped"
-                append_jsonl(output / "results.jsonl", {
-                    **row, "generation_sha256": digest, "valid": validation["valid"],
-                    "validation": validation, "similarity": similarity, "similarity_status": status})
-                print(f"Evaluated {wid}: valid={validation['valid']}, status={validation['raw_status']}",
-                      flush=True)
+                    with ThreadPoolExecutor(max_workers=workers) as pool:
+                        iterator = iter(pending)
+                        active = set()
+                        for _ in range(min(workers, len(pending))):
+                            active.add(pool.submit(evaluate_row, next(iterator)))
+                        while active:
+                            finished, active = wait(active, return_when=FIRST_COMPLETED)
+                            for future in finished:
+                                append_jsonl(output / "results.jsonl", future.result())
+                                progress.update()
+                                row = next(iterator, None)
+                                if row is not None:
+                                    active.add(pool.submit(evaluate_row, row))
         finally:
-            syntax.close()
+            for syntax in validators:
+                syntax.close()
         export_results(output)
         records = latest_rows(output / "results.jsonl")
         summary = summarize_rows(records)
@@ -186,7 +243,9 @@ def validate_corpus(cfg):
     path = corpus_audit_path(info, cfg)
     path.parent.mkdir(parents=True, exist_ok=True)
     done = {r["id"] for r in latest_rows_by_id(path)}
-    validator = SyntacticValidity(validation_timeout=cfg["validation_timeout"])
+    validator = SyntacticValidity(
+        validation_timeout=cfg["validation_timeout"],
+        load_mosaico_library=cfg.get("load_mosaico_library", True))
     with run_lock(path.parent):
         try:
             for i, example in enumerate(corpus, 1):
@@ -308,6 +367,27 @@ def check_resume(directory, config, *, accept_window_fix=False):
     write_json(existing, {"fingerprint": fingerprint, **config})
 
 
+def corpus_validation_attestation(cfg, info):
+    attestation = cfg.get("corpus_validation_attestation")
+    if not attestation:
+        return None
+    if attestation.get("corpus_sha256") != info["sha256"]:
+        raise ValueError("Corpus validation attestation fingerprint differs")
+    if attestation.get("policy") not in ("user_confirmed_prevalidated", "skip_parser_validation"):
+        raise ValueError("Unknown corpus validation attestation policy")
+    return {**attestation, "parser_validation_performed_by_this_run": False}
+
+
+def select_cohort(tests, cfg, limit):
+    offset = cfg.get("evaluation_offset", 0)
+    if type(offset) is not int or offset < 0:
+        raise ValueError("evaluation_offset must be a non-negative integer")
+    count = len(tests) - offset if limit is None else limit
+    if type(count) is not int or count < 1 or offset + count > len(tests):
+        raise ValueError("Requested evaluation cohort is outside the dataset")
+    return tests[offset:offset + count]
+
+
 def run(args, cfg):
     from importlib.metadata import version
     from rag_experiments.retrieval import DenseCache, LocalReranker, Retriever
@@ -315,9 +395,11 @@ def run(args, cfg):
     model = baseline_model(cfg, tests)
     if not args.allow_paid:
         raise ValueError("Paid generation is disabled. First --estimate, obtain approval, then --allow-paid.")
-    if args.limit not in (None, 3, 20, 50, cfg.get("evaluation_size", 500)):
+    if args.limit not in (None, 3, 10, 20, 30, 50, cfg.get("evaluation_size", 500)):
         raise ValueError("Use a predefined pilot size or the complete evaluation cohort")
-    selected = tests[:args.limit] if args.limit else tests
+    if cfg.get("generation_limit") is not None and args.limit != cfg["generation_limit"]:
+        raise ValueError(f"This configuration requires --limit {cfg['generation_limit']}")
+    selected = select_cohort(tests, cfg, args.limit)
     result_root = inside(cfg.get("results_dir", HERE / "results"))
     directory = inside(args.output_dir or result_root / f"{args.method}_{len(selected)}")
     directory.mkdir(parents=True, exist_ok=True)
@@ -325,21 +407,17 @@ def run(args, cfg):
               "test_ids": [r["workflow_id"] for r in selected],
               "dataset_sha256": sha256_file(ROOT / cfg["dataset"]), "corpus_sha256": info["sha256"],
               "prompt_sha256": canonical_hash(build_rag_prompts(
-                  "TARGET", corpus[:2], system_prompt=cfg.get("system_prompt"))),
+                  "TARGET", corpus[:2], system_prompt=cfg.get("system_prompt"),
+                  prompt_variant=cfg.get("prompt_variant"))),
               "implementation": {p.name: sha256_file(p) for p in sorted(HERE.glob("*.py"))},
               "software": {"python": sys.version, **{
                   name: version(name) for name in (
                       "numpy", "scipy", "sentence-transformers", "transformers",
                       "torch", "rank-bm25", "networkx", "tiktoken", "requests")}},
               "post_repair": False}
-    if cfg.get("corpus_validation_attestation"):
-        attestation = cfg["corpus_validation_attestation"]
-        if attestation.get("corpus_sha256") != info["sha256"]:
-            raise ValueError("User-confirmed corpus validation fingerprint differs")
-        if attestation.get("policy") != "user_confirmed_prevalidated":
-            raise ValueError("Unknown corpus validation attestation policy")
-        config["corpus_validation"] = {
-            **attestation, "parser_validation_performed_by_this_run": False}
+    attestation = corpus_validation_attestation(cfg, info)
+    if attestation:
+        config["corpus_validation"] = attestation
     fingerprint = canonical_hash(config)
     with run_lock(directory):
         existing = directory / "configuration.json"
@@ -352,9 +430,8 @@ def run(args, cfg):
         else:
             write_json(existing, {"fingerprint": fingerprint, **config})
         # All corpus examples must be validated; never silently filter failures.
-        if cfg.get("corpus_validation_attestation"):
-            print("Using explicitly user-confirmed prevalidated corpus; skipping corpus parsing.",
-                  flush=True)
+        if attestation:
+            print(f"Skipping corpus parser validation (policy: {attestation['policy']}).", flush=True)
         else:
             audit_path = corpus_audit_path(info, cfg)
             audit = latest_rows_by_id(audit_path)
@@ -374,7 +451,8 @@ def run(args, cfg):
         indexing_seconds = time.perf_counter() - started
         reranker = LocalReranker(cfg) if args.method == "hybrid_rerank" else None
         retriever = Retriever(corpus, matrix, cfg, reranker)
-        saved = {r["workflow_id"] for r in latest_rows(directory / "results.jsonl")}
+        saved = {r["workflow_id"] for r in latest_rows(directory / "results.jsonl")
+                 if not (args.retry_failed and r.get("generation_error"))}
         prepared_path = directory / "prepared.jsonl"
         prepared = {r["workflow_id"]: r for r in latest_rows(prepared_path)}
 
@@ -393,7 +471,8 @@ def run(args, cfg):
                 embedding_seconds = time.perf_counter() - started
                 examples, audit = retriever.retrieve(row["description"], vector, args.method, wid)
                 system, user = build_rag_prompts(
-                    row["description"], examples, system_prompt=cfg.get("system_prompt"))
+                    row["description"], examples, system_prompt=cfg.get("system_prompt"),
+                    prompt_variant=cfg.get("prompt_variant"))
                 # Byte-count bound exceeds any normal tokenizer's token count; no truncation.
                 if len((system + user).encode("utf-8")) + model["max_output_tokens"] > cfg["context_window"]:
                     raise ValueError("Conservative context budget exceeded; prompt is not truncated")
@@ -419,6 +498,7 @@ def run(args, cfg):
         start = time.perf_counter()
         try:
             generate_tasks(tasks(), model, directory, concurrency=args.concurrency,
+                           retry_failed=args.retry_failed,
                            progress_total=len(selected))
         finally:
             export_results(directory)
@@ -433,6 +513,8 @@ def main(argv=None):
     parser.add_argument("--method", choices=("dense", "hybrid", "hybrid_rerank"))
     parser.add_argument("--limit", type=int)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--retry-failed", action="store_true",
+                        help="With --resume, retry saved generation errors")
     parser.add_argument("--accept-reranker-window-fix", action="store_true",
                         help="With --resume, migrate only the known reranker window-overflow fix")
     parser.add_argument("--config", type=Path, default=HERE / "config.json")
@@ -442,11 +524,21 @@ def main(argv=None):
     parser.add_argument("--estimate", action="store_true")
     parser.add_argument("--validate-corpus", action="store_true")
     parser.add_argument("--evaluate", action="store_true")
+    parser.add_argument("--workers", type=int, default=1,
+                        help="Number of evaluation workers (each uses a separate SysML kernel)")
+    parser.add_argument("--skip-mosaico-library", action="store_true",
+                        help="Evaluate generated SysML without loading the MOSAICO library")
     parser.add_argument("--check-reranker", action="store_true")
     args = parser.parse_args(argv)
     cfg = load_json(args.config)
+    if args.skip_mosaico_library and not args.evaluate:
+        parser.error("--skip-mosaico-library requires --evaluate")
+    if args.workers < 1 or (args.workers != 1 and not args.evaluate):
+        parser.error("--workers must be positive and is only used with --evaluate")
     if args.concurrency < 1:
         parser.error("--concurrency must be positive")
+    if args.retry_failed and not args.resume:
+        parser.error("--retry-failed requires --resume")
     if args.accept_reranker_window_fix and (not args.resume or args.method != "hybrid_rerank"):
         parser.error("--accept-reranker-window-fix requires --resume --method hybrid_rerank")
     if args.estimate:
@@ -466,7 +558,16 @@ def main(argv=None):
     if args.evaluate:
         if not args.output_dir:
             parser.error("--evaluate requires --output-dir")
-        return evaluate_outputs(inside(args.output_dir), cfg)
+        if cfg.get("require_complete_evaluation"):
+            directory = inside(args.output_dir)
+            rows = latest_rows(directory / "results.jsonl")
+            expected = cfg["require_complete_evaluation"]
+            if len(rows) != expected or any(r.get("generation_error") for r in rows):
+                raise ValueError(f"Expected {expected} completed generations with no errors")
+        return evaluate_outputs(
+            inside(args.output_dir), cfg,
+            load_mosaico_library=False if args.skip_mosaico_library else None,
+            workers=args.workers)
     if not args.method:
         parser.error("--method is required for generation")
     return run(args, cfg)

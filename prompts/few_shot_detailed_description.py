@@ -8,6 +8,7 @@ from typing import Dict, List, Optional
 #
 
 
+
 FIXED_EXAMPLES = [
     {
         "input": """
@@ -15,28 +16,13 @@ The process starts by collecting a set of notes. Next, the notes are organized i
 """.strip(),
 
         "target": """
-private import MOSAICO::*;
-
 package NotesWorkflow {
 
     action def ProcessNotes {
 
-        solutionAgent : SolutionAgent;
-
-        action collectNotes : Step {
-            ::> description = "Collect a set of notes.";
-            agent = solutionAgent;
-        }
-
-        action organizeNotes : Step {
-            ::> description = "Organize the collected notes into categories.";
-            agent = solutionAgent;
-        }
-
-        action writeSummary : Step {
-            ::> description = "Write a summary based on the organized notes.";
-            agent = solutionAgent;
-        }
+        action collectNotes;
+        action organizeNotes;
+        action writeSummary;
 
         first start then collectNotes;
         first collectNotes then organizeNotes;
@@ -53,33 +39,14 @@ The process begins by selecting an image. Then, the image is cropped to remove u
 """.strip(),
 
         "target": """
-private import MOSAICO::*;
-
 package ImageWorkflow {
 
     action def EditImage {
 
-        solutionAgent : SolutionAgent;
-
-        action selectImage : Step {
-            ::> description = "Select an image for editing.";
-            agent = solutionAgent;
-        }
-
-        action cropImage : Step {
-            ::> description = "Crop the image to remove unnecessary areas.";
-            agent = solutionAgent;
-        }
-
-        action adjustBrightness : Step {
-            ::> description = "Adjust the brightness of the image.";
-            agent = solutionAgent;
-        }
-
-        action saveImage : Step {
-            ::> description = "Save the modified image.";
-            agent = solutionAgent;
-        }
+        action selectImage;
+        action cropImage;
+        action adjustBrightness;
+        action saveImage;
 
         first start then selectImage;
         first selectImage then cropImage;
@@ -97,45 +64,22 @@ The process begins by receiving a sample. Next, two activities are performed in 
 """.strip(),
 
         "target": """
-private import MOSAICO::*;
 private import ScalarValues::*;
 
 package SampleInspectionWorkflow {
 
     action def InspectSample {
 
-        solutionAgent : SolutionAgent;
+        action receiveSample;
+        action checkDimensions;
+        action examineSurface;
 
-        action receiveSample : Step {
-            ::> description = "Receive the sample for inspection.";
-            agent = solutionAgent;
-        }
-
-        action checkDimensions : Step {
-            ::> description = "Check the dimensions of the sample.";
-            agent = solutionAgent;
-        }
-
-        action examineSurface : Step {
-            ::> description = "Examine the surface of the sample.";
-            agent = solutionAgent;
-        }
-
-        action evaluateResults : Step {
-            ::> description = "Evaluate whether the sample meets the requirements.";
-            agent = solutionAgent;
+        action evaluateResults {
             out acceptable : Boolean;
         }
 
-        action acceptSample : Step {
-            ::> description = "Accept the sample.";
-            agent = solutionAgent;
-        }
-
-        action rejectSample : Step {
-            ::> description = "Reject the sample.";
-            agent = solutionAgent;
-        }
+        action acceptSample;
+        action rejectSample;
 
         fork inspectionFork;
         join inspectionJoin;
@@ -164,6 +108,116 @@ package SampleInspectionWorkflow {
 """.strip(),
     },
 ]
+
+
+
+# FIXED_EXAMPLES = [
+#     {
+#         "input": """
+# The process starts by collecting a set of notes. Next, the notes are organized into categories. The organized notes are then reviewed to ensure they are complete and clear. Finally, a summary is written based on the reviewed notes, and the process ends.
+# """.strip(),
+#
+#         "target": """
+# package NotesWorkflow {
+#
+#     action def ProcessNotes {
+#
+#         action collectNotes;
+#         action organizeNotes;
+#         action reviewNotes;
+#         action writeSummary;
+#
+#         first start then collectNotes;
+#         first collectNotes then organizeNotes;
+#         first organizeNotes then reviewNotes;
+#         first reviewNotes then writeSummary;
+#         first writeSummary then done;
+#     }
+# }
+# """.strip(),
+#     },
+#
+#     {
+#         "input": """
+# The process begins by selecting an image. Then, the image is cropped to remove unnecessary areas. Next, its brightness is adjusted. After that, the modified image is saved, and the process finishes.
+# """.strip(),
+#
+#         "target": """
+# package ImageWorkflow {
+#
+#     action def EditImage {
+#
+#         action selectImage;
+#         action cropImage;
+#         action adjustBrightness;
+#         action saveImage;
+#
+#         first start then selectImage;
+#         first selectImage then cropImage;
+#         first cropImage then adjustBrightness;
+#         first adjustBrightness then saveImage;
+#         first saveImage then done;
+#     }
+# }
+# """.strip(),
+#     },
+#
+#     {
+#         "input": """
+# The process begins by receiving a sample. Next, two branches of activities are performed in parallel. In the first branch, the sample's dimensions are checked, and the dimensional measurements are recorded. In the second branch, the sample's surface is examined, and the surface findings are documented. Once both branches are completed, the results are evaluated. If the sample meets the requirements, it is accepted. Otherwise, it is rejected. The process then ends.
+# """.strip(),
+#
+#         "target": """
+# private import ScalarValues::*;
+#
+# package SampleInspectionWorkflow {
+#
+#     action def InspectSample {
+#
+#         action receiveSample;
+#         action checkDimensions;
+#         action recordDimensions;
+#         action examineSurface;
+#         action recordSurfaceFindings;
+#
+#         action evaluateResults {
+#             out acceptable : Boolean;
+#         }
+#
+#         action acceptSample;
+#         action rejectSample;
+#
+#         fork inspectionFork;
+#         join inspectionJoin;
+#         decide inspectionDecision;
+#
+#         first start then receiveSample;
+#         first receiveSample then inspectionFork;
+#
+#         first inspectionFork then checkDimensions;
+#         first inspectionFork then examineSurface;
+#
+#         first checkDimensions then recordDimensions;
+#         first examineSurface then recordSurfaceFindings;
+#
+#         first recordDimensions then inspectionJoin;
+#         first recordSurfaceFindings then inspectionJoin;
+#
+#         first inspectionJoin then evaluateResults;
+#         first evaluateResults then inspectionDecision;
+#
+#         first inspectionDecision;
+#             if evaluateResults.acceptable then acceptSample;
+#             else rejectSample;
+#
+#         first acceptSample then done;
+#         first rejectSample then done;
+#     }
+# }
+# """.strip(),
+#     },
+# ]
+
 
 
 

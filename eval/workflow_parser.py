@@ -166,6 +166,37 @@ def add_edge(
             )
 
 
+def _leading_anonymous_fork(text):
+    """
+    Parse an anonymous fork at the start of ``text``:
+
+        then fork; then A; then B;
+
+    Returns the branch names, or None when ``text`` does not start with
+    an anonymous fork.
+    """
+
+    prefix = re.match(r"\s*then\s+fork\s*;", text)
+
+    if not prefix:
+        return None
+
+    branches = []
+    position = prefix.end()
+
+    while True:
+        branch = re.match(
+            r"\s*then\s+([A-Za-z_]\w*)\s*;",
+            text[position:],
+        )
+
+        if not branch:
+            return branches
+
+        branches.append(branch.group(1))
+        position += branch.end()
+
+
 # ============================================================
 # Decision condition parser
 # ============================================================
@@ -533,30 +564,47 @@ def parse_sysml_workflow(
             "end": declaration_end,
         })
 
-        tail = masked[declaration_end:declaration_end + 1599]
-        anonymous_fork = re.match(
-            r"\s*then\s+fork\s*;",
-            tail,
+        branches = _leading_anonymous_fork(
+            masked[declaration_end:declaration_end + 1599]
         )
-        if anonymous_fork:
+        if branches is not None:
             fork_name = f"__FORK_{anonymous_fork_index}__"
             anonymous_fork_index += 1
             workflow["forks"].append(fork_name)
             add_edge(workflow, action_name, fork_name)
-            position = anonymous_fork.end()
-            while True:
-                branch = re.match(
-                    r"\s*then\s+([A-Za-z_]\w*)\s*;",
-                    tail[position:],
-                )
-                if not branch:
-                    break
-                add_edge(workflow, fork_name, branch.group(1))
-                position += branch.end()
+            for branch in branches:
+                add_edge(workflow, fork_name, branch)
 
         # Continue from the declaration so nested action declarations are
         # discovered as well as their containing action.
         search_position = match.end()
+
+    # ========================================================
+    # Anonymous fork after an initial succession
+    #
+    # first start;
+    # then fork; then A; then B;
+    #
+    # -> start -> fork, fork -> A, fork -> B
+    # ========================================================
+
+    for match in re.finditer(
+        r"\bfirst\s+"
+        r"([A-Za-z_]\w*)"
+        r"\s*;"
+        r"(?=\s*then\s+fork\s*;)",
+        masked,
+    ):
+
+        branches = _leading_anonymous_fork(masked[match.end():])
+
+        fork_name = f"__FORK_{anonymous_fork_index}__"
+        anonymous_fork_index += 1
+        workflow["forks"].append(fork_name)
+        add_edge(workflow, match.group(1), fork_name)
+
+        for branch in branches:
+            add_edge(workflow, fork_name, branch)
 
     # ========================================================
     # Decisions

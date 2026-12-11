@@ -4,7 +4,7 @@
 !.env.example
 !**/.env.example
 key.txt
-/utils/uti.txt
+**/utils/uti.txt
 *.pem
 *.key
 
@@ -42,6 +42,18 @@ run.lock
 phase.lock
 *.sqlite-journal
 
-# Existing local data/archive policy; see README publication checklist.
-dataset/full/all_workflows.csv
+# Benchmark inputs are kept locally, not distributed in the code repository.
+/dataset/full/
+/dataset/test/*.csv
+/dataset/rag/*.csv
 eval_500/
+
+# Local experiment outputs, historical datasets and retrieval caches.
+/rag_experiments/results/
+/rag_experiments/cache/
+/rag_experiments/data/
+/experiments/rag_retrieval/data/
+/experiments/rag_retrieval/results/
+/experiments/rag_retrieval/index/
+/scripts/rag_stratified/
+/scripts/embedding_benchmark_results/

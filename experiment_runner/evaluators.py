@@ -32,19 +32,23 @@ class Evaluator:
 class SyntacticValidity(Evaluator):
     """Kernel validity of the raw and post-repair SysML.
 
-    Two persistent kernels, each loading MOSAICO once and started lazily on first use: one only
-    ever sees raw texts, the other only repaired texts. Like the original single-kernel
-    evaluation, definitions accumulate within a kernel across workflows, but raw and repaired
-    variants can never contaminate each other. A kernel is restarted only after an exception.
+    Two persistent kernels are started lazily on first use: one only ever sees raw texts, the
+    other only repaired texts. Like the original single-kernel evaluation, definitions accumulate
+    within a kernel across workflows, but raw and repaired variants can never contaminate each
+    other. A kernel is restarted only after an exception.
     """
     name = "syntactic_validity"
     VARIANTS = ("repaired", "raw")
 
-    def __init__(self, mosaico_path=ROOT / "library" / "MOSAICO.sysml", validation_timeout=60):
+    def __init__(self, mosaico_path=ROOT / "library" / "MOSAICO.sysml", validation_timeout=60,
+                 load_mosaico_library=True):
         if validation_timeout <= 0:
             raise ValueError("validation_timeout must be positive")
+        if type(load_mosaico_library) is not bool:
+            raise TypeError("load_mosaico_library must be a bool")
         self.mosaico_path = Path(mosaico_path)
         self.validation_timeout = validation_timeout
+        self.load_mosaico_library = load_mosaico_library
         self._kernels = {}
 
     def open(self):
@@ -55,14 +59,16 @@ class SyntacticValidity(Evaluator):
             self._stop(variant)
 
     def _start(self, variant):
-        from utils.sysml import load_mosaico_library, start_sysml_kernel
+        from utils.sysml import start_sysml_kernel
 
         km, kc = start_sysml_kernel()
-        try:
-            load_mosaico_library(kc, self.mosaico_path)
-        except Exception:
-            km.shutdown_kernel(now=True)
-            raise
+        if self.load_mosaico_library:
+            from utils.sysml import load_mosaico_library
+            try:
+                load_mosaico_library(kc, self.mosaico_path)
+            except Exception:
+                km.shutdown_kernel(now=True)
+                raise
         self._kernels[variant] = (km, kc)
         return kc
 

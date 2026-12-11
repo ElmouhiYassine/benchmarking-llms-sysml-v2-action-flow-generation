@@ -85,11 +85,8 @@ def load_corpus(path, *, id_field=None, description_field=None, sysml_field=None
     }
 
 
-def exclude_test_leakage(corpus, test_rows, *, threshold=0.8):
-    """Exclude ID/source identity, exact text/code, and lexical near-duplicate leakage."""
-    import numpy as np
-    from sklearn.feature_extraction.text import TfidfVectorizer
-
+def exclude_test_leakage(corpus, test_rows, *, threshold=0.8, exact_only=False):
+    """Exclude identity and exact text/code matches; optionally exclude lexical near-duplicates."""
     test_ids, test_texts, test_targets = set(), set(), set()
     for row in test_rows:
         wid = str(row["workflow_id"]).strip()
@@ -103,10 +100,13 @@ def exclude_test_leakage(corpus, test_rows, *, threshold=0.8):
     descriptions = [r["input"] for r in corpus]
     if not queries:
         raise ValueError("Leakage filtering requires non-empty test descriptions")
-    vectorizer = TfidfVectorizer(lowercase=True, ngram_range=(1, 2), sublinear_tf=True)
-    vectors = vectorizer.fit_transform(descriptions + queries)
-    similarities = (vectors[:len(corpus)] @ vectors[len(corpus):].T).toarray()
-    max_scores = similarities.max(axis=1) if len(corpus) else np.array([])
+    if not exact_only:
+        import numpy as np
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        vectorizer = TfidfVectorizer(lowercase=True, ngram_range=(1, 2), sublinear_tf=True)
+        vectors = vectorizer.fit_transform(descriptions + queries)
+        similarities = (vectors[:len(corpus)] @ vectors[len(corpus):].T).toarray()
+        max_scores = similarities.max(axis=1) if len(corpus) else np.array([])
 
     kept, excluded = [], []
     for index, row in enumerate(corpus):
@@ -117,9 +117,10 @@ def exclude_test_leakage(corpus, test_rows, *, threshold=0.8):
             reasons.append("exact_test_description")
         if normalize(row["target"]) in test_targets:
             reasons.append("exact_test_target")
-        score = float(max_scores[index])
-        if score >= threshold:
+        score = None if exact_only else float(max_scores[index])
+        if score is not None and score >= threshold:
             reasons.append("tfidf_near_duplicate")
-        audit = {"max_test_description_tfidf": score, "threshold": threshold, "reasons": reasons}
+        audit = {"max_test_description_tfidf": score,
+                 "threshold": None if exact_only else threshold, "reasons": reasons}
         (excluded if reasons else kept).append(({**row, "leakage": audit}, audit))
     return [r for r, _ in kept], [{"id": r["id"], **audit} for r, audit in excluded]
