@@ -42,10 +42,12 @@ run.lock
 phase.lock
 *.sqlite-journal
 
-# Benchmark inputs are kept locally, not distributed in the code repository.
+# Full benchmark inputs remain local; redacted copies can be published.
 /dataset/full/
 /dataset/test/*.csv
 /dataset/rag/*.csv
+!/dataset/test/test_without-sapsam.csv
+!/dataset/rag/rag_without-sapsam.csv
 /dataset_generation/data/
 /dataset_generation/sapsam/sap_sam_2022/
 /dataset_generation/sapsam/sap_sam_sysmlv2/

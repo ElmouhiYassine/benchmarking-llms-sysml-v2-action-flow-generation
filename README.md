@@ -5,8 +5,8 @@ zero-shot, fixed few-shot, and retrieval-augmented generation of SysML v2
 action flows from natural-language workflow descriptions. The reported models
 are Ministral 3 14B, Gemma 4 31B, and DeepSeek V4.1 Flash.
 
-Frozen input datasets and raw experimental records are not included here. They
-are required to rerun the benchmark or independently reconstruct its tables.
+Redacted benchmark inputs are included; complete inputs and raw experimental
+records are not. The complete inputs are required to rerun the full benchmark.
 See [`dataset/README.md`](dataset/README.md) for data provenance and
 [`dataset_generation/README.md`](dataset_generation/README.md) for SAP-SAM
 construction and enrichment.
@@ -15,7 +15,7 @@ construction and enrichment.
 
 | Path | Purpose |
 |---|---|
-| `dataset/` | Split specifications and provenance; input CSVs are external. |
+| `dataset/` | Redacted benchmark inputs, split specifications and provenance. |
 | `dataset_generation/` | SAP-SAM conversion and dataset enrichment. |
 | `eval/` | SysML parser and benchmark similarity metrics. |
 | `prompts/` | System prompt and fixed examples. |
@@ -57,9 +57,9 @@ workflows**. Full comparable results use **64,970** tests after excluding one
 failed DeepSeek few-shot generation. The preliminary cohort has 1,000 fixed
 IDs. [`dataset/README.md`](dataset/README.md) describes the versions, hashes,
 and gaps in the construction provenance.
-The test and retrieval CSVs are reference inputs, not LLM-generated outputs;
-place them at the paths documented there to run the experiment. No public
-download location has been established.
+The test and retrieval CSVs are reference inputs, not LLM-generated outputs.
+The included copies omit SAP-SAM content; see the dataset guide for obtaining
+or regenerating data and the full-input paths required for experiments.
 
 RAG retrieves three examples: two from the sequential stratum and one from the
 complex stratum, using local MiniLM embeddings. Few-shot uses three fixed

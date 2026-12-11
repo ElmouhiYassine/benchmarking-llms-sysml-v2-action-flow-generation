@@ -1,9 +1,23 @@
 # Dataset
 
-The benchmark uses two frozen minimal-format CSV files. These are inputs
-(descriptions and reference workflows), not LLM-generated outputs. They are
-excluded from Git to keep the repository lightweight. Obtain them separately
-and place them at these paths before running the benchmark:
+The repository includes redacted copies of the benchmark inputs. SAP-SAM rows
+retain only their `origin` IDs; all other fields are empty. SOPBench and
+WorFBench rows are retained. The rows and their order match the full files.
+
+| Published file | Rows | SAP-SAM rows redacted |
+|---|---:|---:|
+| `test/test_without-sapsam.csv` | 64,971 | 47,350 |
+| `rag/rag_without-sapsam.csv` | 536 | 293 |
+
+These copies cannot run the full benchmark: SAP-SAM descriptions, workflows,
+and RAG strata are missing. Due to licensing restrictions, the full dataset
+may be requested from the authors, subject to applicable permissions.
+
+The [`dataset_generation/`](../dataset_generation/README.md) guide describes
+how to regenerate SAP-SAM-derived workflows and enrich them. This process has
+not been shown to reconstruct the exact historical split and descriptions.
+To reproduce the published benchmark on the complete frozen inputs, obtain
+the full files separately and place them at these paths:
 
 | File | Rows | SHA-256 |
 |---|---:|---|
@@ -16,14 +30,5 @@ IDs are disjoint. The 1,000-workflow preliminary cohort is in
 `rag_experiments/set_for_zero_shots.txt`; the 64,970-case full comparison
 additionally excludes `sapsam::510000::3956`, a failed DeepSeek generation.
 
-The dataset derives from SAP-SAM, SOPBench and WorFBench. The
-[`dataset_generation/`](../dataset_generation/README.md) guide describes
-SAP-SAM conversion and enrichment for all three sources. Saved records support
-Nemotron/Together for most, but not all, final descriptions. The available
-construction scripts have **not** been shown to reconstruct this exact frozen
-split from upstream data.
-
-No public download location has been established. The exact frozen split
-cannot currently be reconstructed from the available code alone, and
-redistribution permissions remain unresolved. Neither the source data nor the
-frozen benchmark has been assigned a license by this repository.
+The full input files are ignored by Git. Neither the source data nor the frozen
+benchmark has been assigned a license by this repository.
