@@ -2,7 +2,7 @@
   "test_file": "dataset/test/test.csv",
   "original_sha256": "c1d20c327b0b86257709885175ca313837a6c2d09ee866ccbf6c6a0ac08ee08f",
   "new_sha256": "241996f787f54e5d0ca17b7ae4b4509873231d7e68f56cfe4a71c951802e3f45",
-  "rag_file": "dataset/rag/rag_historical_536_minimal.csv",
+  "rag_file": "dataset/rag/rag.csv",
   "rag_sha256": "db0f67c47617cc997cfa6bb8502b1cc4d473ca3f45690a0b67f8d2b409ea0d00",
   "policy": "Exact description or SysML match after casefolding and whitespace normalization",
   "original_count": 64977,

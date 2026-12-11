@@ -2,7 +2,7 @@
   "dataset": "dataset/test/test.csv",
   "evaluation_size": 64971,
   "fresh_cohort": true,
-  "corpus": "dataset/rag/rag_historical_536_minimal.csv",
+  "corpus": "dataset/rag/rag.csv",
   "corpus_validation_attestation": {
     "policy": "skip_parser_validation",
     "corpus_sha256": "db0f67c47617cc997cfa6bb8502b1cc4d473ca3f45690a0b67f8d2b409ea0d00"

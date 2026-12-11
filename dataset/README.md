@@ -8,7 +8,7 @@ and place them at these paths before running the benchmark:
 | File | Rows | SHA-256 |
 |---|---:|---|
 | `test/test.csv` | 64,971 | `241996f787f54e5d0ca17b7ae4b4509873231d7e68f56cfe4a71c951802e3f45` |
-| `rag/rag_historical_536_minimal.csv` | 536 | `db0f67c47617cc997cfa6bb8502b1cc4d473ca3f45690a0b67f8d2b409ea0d00` |
+| `rag/rag.csv` | 536 | `db0f67c47617cc997cfa6bb8502b1cc4d473ca3f45690a0b67f8d2b409ea0d00` |
 
 `test.exclusions.json` records six exclusions for
 normalized exact description or SysML overlap with the RAG corpus. The split
